@@ -32,7 +32,7 @@ When both lanes pass every test, the page agrees everywhere and no status has tw
 
 ## Writing judge pack tests
 
-The judge packs are written in the git-ignored `facilitator/source/` and sealed into the vault. Each pack is flat:
+The judge packs are written in the git-ignored `facilitator/source/judge/` and [sealed into the vault](facilitator-guide.md#vault). Each pack is flat:
 
 - **Files:** `step_NN_<topic>.py`, ordinary pytest, one file per step, with every earlier step's files included. Any folder inside the zip is ignored; only the file name is kept.
 - **The fixture:** `api`, an `httpx.Client` bound to a fresh copy of the lane's app, freshly seeded. Tests take no other fixture, and no `conftest.py` is read.

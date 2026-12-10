@@ -40,6 +40,8 @@ flowchart LR
     judge -->|score line, pasted by phone| board
     judge --> results
     source --> build
+    steps -->|rung templates| build
+    build -->|checks with the real judge| judge
     build -->|zips| vault
     dryrun -->|drives| laneA
     dryrun -->|drives| laneB

@@ -21,3 +21,6 @@ selfcheck-result.txt
 
 # scratch
 tmp/
+
+# vault passwords: they open every committed zip
+facilitator/passwords.env
