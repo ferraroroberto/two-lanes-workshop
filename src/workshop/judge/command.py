@@ -138,7 +138,8 @@ def explain_text(label: str, line: str, text: str, lanes: list[LaneScore]) -> st
 
 
 def judge(shop: Workshop, step_text: str, *, explain: bool = False, ask: Ask = ask_password,
-          answer: Answer = ask_prompt_count) -> int:
+          answer: Answer = ask_prompt_count, copy: bool = True) -> int:
+    """Score both lanes; `copy=False` leaves the clipboard alone, for a run with nobody at the keyboard."""
     label = parse_step(step_text)
     for name in LANES:
         require_lane(shop, name)
@@ -154,7 +155,7 @@ def judge(shop: Workshop, step_text: str, *, explain: bool = False, ask: Ask = a
     for lane in lanes:
         log.info("\n".join(numbers(lane)))
     pasted = label not in ("0", FINAL)
-    if pasted and copy_to_clipboard(line):
+    if pasted and copy and copy_to_clipboard(line):
         log.info("✅ the score line is on the clipboard: paste it into the board.")
     elif not pasted:
         log.info("ℹ️ step %s is not pasted into the board, so nothing was copied.", label)

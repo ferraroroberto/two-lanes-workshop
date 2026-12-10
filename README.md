@@ -62,6 +62,7 @@ It runs every stage, even after a failure, and ends with `GATE-RESULT: PASS` or 
 - [Judge](docs/judge.md): what `judge.bat` measures and how it scores; the [score line](docs/score-line.md) it prints.
 - [Workshop lanes](docs/lanes.md): what `setup.bat` creates and the VS Code settings of each lane.
 - [Facilitator guide](docs/facilitator-guide.md): the vault, its passwords and how to rebuild it.
+- [Dry run](docs/dry-run.md): agents run both lanes on the Copilot CLI, with the pinned model id.
 - [Layout](docs/layout.md): where each kind of file goes.
 - [Glossary](GLOSSARY.md): the words this repo uses.
 - [Architecture](docs/architecture.mmd): how the parts connect.

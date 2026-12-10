@@ -1,0 +1,170 @@
+"""The dry-run harness with a stand-in for the Copilot CLI: sessions, records, budget and resume."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Optional
+
+import pytest
+
+from src.workshop import setup_command
+from src.workshop.dryrun import copilot, run
+from src.workshop.dryrun.copilot import ACCEPT, UNKNOWN, Call, Prompt
+from src.workshop.dryrun.records import load_json
+from src.workshop.lanes import git
+from src.workshop.shop import WorkshopError
+
+
+class Killed(Exception):
+    """Stands for the harness being stopped mid-run."""
+
+
+class FakeAgent:
+    """Edits the lane a little and reports cumulative session usage, as the CLI does."""
+
+    def __init__(self, kill_at: Optional[str] = None) -> None:
+        self.kill_at = kill_at
+        self.calls: list[tuple[str, Prompt]] = []
+        self.totals: dict[str, int] = {}
+
+    def __call__(self, prompt: Prompt, *, name: str, lane: Path, folder: Path, env: dict, model: str,
+                 timeout: float) -> Call:
+        if name == self.kill_at:
+            raise Killed(name)
+        self.calls.append((name, prompt))
+        (lane / f"{name}.txt").write_text(prompt.text, encoding="utf-8")
+        total = self.totals.get(prompt.session, 0) + 2
+        self.totals[prompt.session] = total
+        usage = {"requests": total // 2, "premium_requests": total, "nano_aiu": UNKNOWN}
+        return Call(name=name, session_sent=prompt.session, session_reported=prompt.session, seconds=1.0,
+                    exit_code=0, timed_out=False, usage=usage)
+
+
+@pytest.fixture
+def isolated(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    (tmp_path / "gitconfig").write_text("", encoding="utf-8")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(tmp_path / "gitconfig"))
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    monkeypatch.setattr(setup_command, "ensure_venv", lambda venv, requirements: None)
+    monkeypatch.setattr(run, "facilitator_passwords", lambda: {f"STEP_{n}": f"pw-{n}" for n in range(1, 8)})
+    monkeypatch.setattr(run, "cli_version", lambda: "1.0.124")
+
+    def fake_judge(shop, step, **options):
+        assert options["copy"] is False, "the dry run must leave the clipboard alone"
+        tests = [{"outcome": "passed"}, {"outcome": "failed"}]
+        record = {"step": step, "score_line": f"STEP {step} fake", "summary": "fake",
+                  "lanes": {"a": {"tests": tests}, "b": {"tests": tests}}}
+        with (shop.home / "results.jsonl").open("a", encoding="utf-8") as results:
+            results.write(json.dumps(record) + "\n")
+        return 0
+
+    monkeypatch.setattr(run, "judge", fake_judge)
+    return tmp_path
+
+
+def _options(root: Path, steps: str, *, resume: bool = False, budget: float = 200) -> run.Options:
+    return run.Options(steps=run.parse_steps(steps), name="t", resume=resume, budget=budget,
+                       model=copilot.MODEL_ID, timeout_s=60, runs=root / "runs", lanes_root=root / "lanes")
+
+
+def test_lane_a_keeps_one_session_and_lane_b_gets_a_new_one_per_step(isolated: Path) -> None:
+    agent = FakeAgent()
+    assert run.dry_run(_options(isolated, "1-2"), agent=agent) == 0
+
+    record = load_json(isolated / "runs" / "t" / "run.json")
+    lane_a = [prompt for name, prompt in agent.calls if name.startswith("a-")]
+    assert [p.resume for p in lane_a] == [False, True]
+    assert {p.session for p in lane_a} == {record["lane_a_session"]}
+    assert all(p.autopilot for p in lane_a)
+
+    lane_b = [(name, prompt) for name, prompt in agent.calls if name.startswith("b-")]
+    assert [name for name, _ in lane_b] == ["b-01.questions", "b-01", "b-02.questions", "b-02"]
+    assert [p.resume for _, p in lane_b] == [False, True, False, True]
+    assert lane_b[1][1].text == ACCEPT and not any(p.autopilot for _, p in lane_b)
+    assert lane_b[0][1].session == lane_b[1][1].session != lane_b[2][1].session
+
+    for number in ("1", "2"):
+        step = record["steps"][number]
+        assert step["done"] and step["a"]["same_session"] and step["b"]["new_session"]
+        assert step["judge"]["passed"] == {"a": 1, "b": 1} and step["judge"]["tests"] == 2
+        for lane in ("a", "b"):
+            diff = (isolated / "runs" / "t" / step[lane]["diff"]).read_text(encoding="utf-8")
+            assert f"{lane}-0{number}" in diff
+    # Lane A's usage is the session total minus what earlier steps spent; what the CLI did not say stays unknown.
+    assert record["steps"]["2"]["a"]["usage"] == {"requests": 1, "premium_requests": 2, "nano_aiu": UNKNOWN}
+    assert record["steps"]["2"]["b"]["usage"]["premium_requests"] == 4
+    # Lane B's diff holds the agent's work, not the rung it was given.
+    assert ".github/copilot-instructions.md" not in (isolated / "runs" / "t" / "b-01.diff").read_text(encoding="utf-8")
+
+
+def test_a_killed_run_continues_without_redoing_finished_work(isolated: Path) -> None:
+    with pytest.raises(Killed):
+        run.dry_run(_options(isolated, "1-2"), agent=FakeAgent(kill_at="b-02"))
+    record = load_json(isolated / "runs" / "t" / "run.json")
+    assert record["steps"]["1"]["done"] and record["steps"]["2"]["a"]["done"]
+    lane_b = Path(record["lanes"]) / "lane-b"
+    assert (lane_b / "b-02.questions.txt").exists(), "the interrupted phase left its work behind"
+
+    agent = FakeAgent()
+    assert run.dry_run(_options(isolated, "1-2", resume=True), agent=agent) == 0
+    assert [name for name, _ in agent.calls] == ["b-02.questions", "b-02"]
+    record = load_json(isolated / "runs" / "t" / "run.json")
+    assert record["steps"]["2"]["done"]
+    assert git(lane_b, "status", "--porcelain").strip() == ""
+
+
+def test_the_budget_guard_refuses_before_anything_runs(isolated: Path) -> None:
+    agent = FakeAgent()
+    assert run.estimate(7) == 7 * 2 * run.CALLS_PER_LANE_STEP * copilot.MULTIPLIER
+    assert run.dry_run(_options(isolated, "1-7", budget=run.estimate(7) - 1), agent=agent) == 1
+    assert agent.calls == [] and not (isolated / "runs").exists() and not (isolated / "lanes").exists()
+
+
+def test_a_later_step_needs_the_ones_before_it(isolated: Path) -> None:
+    with pytest.raises(WorkshopError, match="step 1 has not run"):
+        run.dry_run(_options(isolated, "3-4"), agent=FakeAgent())
+
+
+def test_steps_parse_as_a_range_within_the_day() -> None:
+    assert run.parse_steps("1-4") == [1, 2, 3, 4]
+    assert run.parse_steps("3") == [3]
+    for wrong in ("0-2", "5-3", "8", "x"):
+        with pytest.raises(WorkshopError):
+            run.parse_steps(wrong)
+
+
+def test_the_command_line_matches_the_lane(tmp_path: Path) -> None:
+    lane_a = copilot.command(Prompt("hola", "s-1", resume=True, autopilot=True), model="m",
+                             share=tmp_path / "a.md", usage=tmp_path / "a.json")
+    assert lane_a[:3] == ["copilot", "-p", "hola"]
+    assert {"--yolo", "--autopilot"} <= set(lane_a) and "--no-ask-user" not in lane_a
+    assert lane_a[lane_a.index("--resume") + 1] == "s-1" and "--session-id" not in lane_a
+    lane_b = copilot.command(Prompt("hola", "s-2", resume=False, autopilot=False), model="m",
+                             share=tmp_path / "b.md", usage=tmp_path / "b.json")
+    assert "--autopilot" not in lane_b and "--no-ask-user" in lane_b
+    assert lane_b[lane_b.index("--session-id") + 1] == "s-2"
+
+
+def test_usage_the_cli_does_not_report_is_unknown_not_zero(tmp_path: Path) -> None:
+    assert copilot.read_usage(tmp_path / "missing.json") == dict.fromkeys(copilot.USAGE_FIELDS, UNKNOWN)
+    (tmp_path / "u.json").write_text(json.dumps({"totalPremiumRequestCost": 3, "totalUserRequests": 2}),
+                                     encoding="utf-8")
+    assert copilot.read_usage(tmp_path / "u.json") == {"requests": 2, "premium_requests": 3, "nano_aiu": UNKNOWN}
+    assert run.delta({"premium_requests": 5, "requests": UNKNOWN}, {"premium_requests": 3}) == {
+        "premium_requests": 2, "requests": UNKNOWN}
+
+
+def test_the_session_id_comes_from_the_result_event(tmp_path: Path) -> None:
+    events = tmp_path / "e.jsonl"
+    events.write_text('not json\n{"type": "session.start"}\n{"type": "result", "sessionId": "abc"}\n',
+                      encoding="utf-8")
+    assert copilot.reported_session(events) == "abc"
+    assert copilot.reported_session(tmp_path / "none.jsonl") is None
+
+
+def test_records_refuse_a_code_folder() -> None:
+    from src.workshop.dryrun.records import save_text
+    from src.workshop.shop import CLONE_ROOT
+
+    with pytest.raises(WorkshopError, match="code folder"):
+        save_text(CLONE_ROOT / "src" / "workshop" / "x.txt", "no")

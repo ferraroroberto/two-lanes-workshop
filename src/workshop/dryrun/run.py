@@ -1,0 +1,283 @@
+"""Drive both workshop lanes through the steps on the Copilot CLI and record every number.
+
+Lane A keeps one session for the whole run, on autopilot. Lane B gets its rung, then a new
+session per step: the question round, then "acepto tus recomendaciones". After each step:
+the diff per lane, the judge, the time and the usage. `run.json` is saved after every phase,
+so a killed run continues where it stopped (docs/dry-run.md).
+"""
+from __future__ import annotations
+
+import logging
+import tempfile
+import time
+import uuid
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from typing import Callable, Optional
+
+from scripts.vault_material import passwords_file, read_passwords
+from src.workshop.dryrun import copilot
+from src.workshop.dryrun.copilot import ACCEPT, MULTIPLIER, UNKNOWN, Call, Prompt
+from src.workshop.dryrun.records import RUNS, load_json, save_json, save_text
+from src.workshop.judge.command import judge, load_results
+from src.workshop.judge.model import PASSED
+from src.workshop.judge.packs import LAST_STEP
+from src.workshop.lanes import commit_all, git
+from src.workshop.rung import copy_rung
+from src.workshop.setup_command import setup
+from src.workshop.shop import (
+    CLONE_ROOT,
+    EXIT_NOT_CONFIRMED,
+    LANES,
+    Workshop,
+    WorkshopError,
+    run,
+)
+from src.workshop.vault import store_key
+
+log = logging.getLogger("workshop")
+
+#: Model calls one lane is expected to make in one step, for the budget estimate.
+CALLS_PER_LANE_STEP = 5
+DEFAULT_BUDGET = 200.0
+#: Long enough for an agent that has lost its way; the room's hard stop is 7 minutes of agent time.
+DEFAULT_TIMEOUT_MIN = 30.0
+LANES_ROOT = Path(tempfile.gettempdir()) / "two-lanes-dryrun"
+MULTIPLIER_SOURCE = "probe of 2026-12-10, docs/dry-run.md"
+
+Agent = Callable[..., Call]
+
+
+@dataclass(frozen=True)
+class Options:
+    steps: list[int]
+    name: Optional[str]
+    resume: bool
+    budget: float
+    model: str
+    timeout_s: float
+    runs: Path = RUNS
+    lanes_root: Path = LANES_ROOT
+
+
+def parse_steps(text: str) -> list[int]:
+    """'1-4' or '3' as a list of steps, each 1 to LAST_STEP."""
+    first, _, last = text.strip().partition("-")
+    try:
+        low, high = int(first), int(last or first)
+    except ValueError as exc:
+        raise WorkshopError(f"--steps takes a step or a range such as 1-4; got {text!r}.") from exc
+    if not 1 <= low <= high <= LAST_STEP:
+        raise WorkshopError(f"--steps must lie within 1-{LAST_STEP}; got {text!r}.")
+    return list(range(low, high + 1))
+
+
+def estimate(steps: int, multiplier: float = MULTIPLIER) -> float:
+    """Premium requests the run is expected to spend: steps × lanes × calls × the model's multiplier."""
+    return steps * len(LANES) * CALLS_PER_LANE_STEP * multiplier
+
+
+def delta(now: dict, before: Optional[dict]) -> dict:
+    """What one step spent, from the session's totals after it and before it."""
+    spent: dict[str, object] = {}
+    for name, value in now.items():
+        earlier = (before or {}).get(name, 0)
+        known = isinstance(value, (int, float)) and isinstance(earlier, (int, float))
+        spent[name] = round(value - earlier, 6) if known else UNKNOWN
+    return spent
+
+
+def cli_version() -> str:
+    try:
+        done = run(["copilot", "--version"], timeout=60)
+    except WorkshopError:
+        return UNKNOWN
+    words = [word.rstrip(".") for word in done.stdout.split() if word[:1].isdigit()]
+    return words[0] if done.returncode == 0 and words else UNKNOWN
+
+
+def facilitator_passwords() -> dict[str, str]:
+    found = passwords_file(CLONE_ROOT)
+    if found is None:
+        raise WorkshopError("no vault passwords file, so the judge cannot run: docs/facilitator-guide.md#vault.")
+    return read_passwords(found)
+
+
+class DryRun:
+    """One run: its record, its lanes and the agents that work them."""
+
+    def __init__(self, record: dict, folder: Path, options: Options, passwords: dict[str, str],
+                 agent: Agent = copilot.call) -> None:
+        self.record, self.folder, self.options = record, folder, options
+        self.passwords, self.agent = passwords, agent
+        self.shop = Workshop(clone=CLONE_ROOT, home=Path(record["lanes"]))
+
+    def save(self) -> None:
+        save_json(self.folder / "run.json", self.record)
+
+    def prepare(self) -> None:
+        if self.record.get("setup_done"):
+            return
+        log.info("ℹ️ creating fresh lanes in %s", self.shop.home)
+        setup(self.shop, force=any(self.shop.lane(name).exists() for name in LANES), open_windows=False)
+        self.record["setup_done"] = True
+        self.save()
+
+    def ask(self, prompt: Prompt, name: str, lane: str) -> Call:
+        env = copilot.isolated_env(self.shop.home / "copilot-profile", self.shop.venv)
+        log.info("ℹ️ %s: sending %s", name, "the reply" if prompt.text == ACCEPT else "the prompt")
+        done = self.agent(prompt, name=name, lane=self.shop.lane(lane), folder=self.folder, env=env,
+                          model=self.record["model"], timeout=self.options.timeout_s)
+        state = "timed out" if done.timed_out else f"exit {done.exit_code}"
+        log.info("ℹ️ %s: %s after %.0f s", name, state, done.seconds)
+        return done
+
+    def step(self, number: int) -> None:
+        step = self.record["steps"].setdefault(str(number), {})
+        if step.get("done"):
+            log.info("ℹ️ step %s is already recorded; skipped", number)
+            return
+        if "start" not in step:
+            step["start"] = {name: head(self.shop.lane(name)) for name in LANES}
+            self.save()
+        if not step.get("a", {}).get("done"):
+            self.lane_a(number, step)
+        if not step.get("b", {}).get("done"):
+            self.lane_b(number, step)
+        if not step.get("judge", {}).get("done"):
+            self.judge(number, step)
+        step["done"] = True
+        self.save()
+
+    def lane_a(self, number: int, step: dict) -> None:
+        lane = self.shop.lane("a")
+        reset(lane, step["start"]["a"])
+        session = self.record["lane_a_session"]
+        prompt = Prompt(text=step_text(number, "prompt-a.es.md"), session=session,
+                        resume=bool(self.record.get("lane_a_started")), autopilot=True)
+        done = self.ask(prompt, f"a-{number:02d}", "a")
+        if done.session_reported == session:
+            self.record["lane_a_started"] = True
+        diff, commit = self.close(number, "a", step["start"]["a"])
+        spent = delta(done.usage, self.record.get("lane_a_totals"))
+        self.record["lane_a_totals"] = done.usage
+        step["a"] = {"done": True, "calls": [asdict(done)], "seconds": done.seconds, "usage": spent,
+                     "session": done.session_reported, "resumed": prompt.resume,
+                     "same_session": done.session_reported == session, "diff": diff, "commit": commit}
+        self.save()
+
+    def lane_b(self, number: int, step: dict) -> None:
+        lane = self.shop.lane("b")
+        if "rung" not in step:
+            reset(lane, step["start"]["b"])
+            copy_rung(self.shop, number)
+            commit_all(lane, f"rung {number}")
+            step["rung"] = head(lane)
+            self.save()
+        reset(lane, step["rung"])
+        session = str(uuid.uuid4())
+        questions = self.ask(Prompt(text=step_text(number, "prompt-b.es.md"), session=session, resume=False,
+                                    autopilot=False), f"b-{number:02d}.questions", "b")
+        build = self.ask(Prompt(text=ACCEPT, session=session, resume=True, autopilot=False), f"b-{number:02d}", "b")
+        earlier = {self.record["steps"][str(n)].get("b", {}).get("session") for n in range(1, number)
+                   if str(n) in self.record["steps"]}
+        diff, commit = self.close(number, "b", step["rung"])
+        step["b"] = {"done": True, "calls": [asdict(questions), asdict(build)],
+                     "seconds": round(questions.seconds + build.seconds, 1), "usage": build.usage,
+                     "session": session, "new_session": session not in earlier
+                     and questions.session_reported == session and build.session_reported == session,
+                     "diff": diff, "commit": commit}
+        self.save()
+
+    def close(self, number: int, name: str, base: str) -> tuple[str, str]:
+        """Save what the lane's agent changed since `base`, then commit it."""
+        lane = self.shop.lane(name)
+        git(lane, "add", "-A")
+        diff = f"{name}-{number:02d}.diff"
+        save_text(self.folder / diff, git(lane, "diff", "--cached", base))
+        commit_all(lane, f"dry run step {number}")
+        return diff, head(lane)
+
+    def judge(self, number: int, step: dict) -> None:
+        store_key(self.shop.keys, f"judge-{number:02d}.zip", self.passwords[f"STEP_{number}"])
+        judge(self.shop, str(number), ask=_nobody_types, answer=lambda: None, copy=False)
+        results = load_results(self.shop.home / "results.jsonl")
+        if not results or results[-1].get("step") != str(number):
+            raise WorkshopError(f"the judge left no record for step {number}.")
+        result = results[-1]
+        name = f"judge-{number:02d}.json"
+        save_json(self.folder / name, result)
+        passed = {lane: sum(test["outcome"] == PASSED for test in score["tests"])
+                  for lane, score in result["lanes"].items()}
+        step["judge"] = {"done": True, "score_line": result["score_line"], "summary": result["summary"],
+                         "passed": passed, "tests": len(result["lanes"]["a"]["tests"]), "file": name}
+        log.info("\n%s\n", result["score_line"])
+        self.save()
+
+
+def _nobody_types(prompt: str) -> str:
+    raise WorkshopError(f"the judge asked for a password ({prompt.strip()}) that the dry run should have stored.")
+
+
+def step_text(number: int, file_name: str) -> str:
+    return (CLONE_ROOT / "steps" / f"{number:02d}" / file_name).read_text(encoding="utf-8").strip()
+
+
+def head(lane: Path) -> str:
+    return git(lane, "rev-parse", "HEAD").strip()
+
+
+def reset(lane: Path, commit: str) -> None:
+    """Put the lane back at `commit`, dropping what an interrupted agent left behind."""
+    if head(lane) == commit and not git(lane, "status", "--porcelain").strip():
+        return
+    log.warning("⚠️ %s: undoing an unfinished attempt, back to %s", lane.name, commit[:8])
+    git(lane, "reset", "-q", "--hard", commit)
+    git(lane, "clean", "-q", "-fd")
+
+
+def new_record(options: Options) -> tuple[dict, Path]:
+    name = options.name or time.strftime("%Y%m%d-%H%M%S")
+    folder, lanes = options.runs / name, options.lanes_root / name
+    if folder.exists() or lanes.exists():
+        raise WorkshopError(f"run {name} already exists; continue it with --resume-run {name}.")
+    record = {"run": name, "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "cli_version": cli_version(),
+              "model": options.model, "multiplier": MULTIPLIER, "multiplier_source": MULTIPLIER_SOURCE,
+              "lanes": str(lanes), "lane_a_session": str(uuid.uuid4()), "steps": {}}
+    return record, folder
+
+
+def dry_run(options: Options, *, agent: Agent = copilot.call) -> int:
+    if options.resume:
+        if not options.name:
+            raise WorkshopError("--resume-run needs the run's name.")
+        folder = options.runs / options.name
+        record = load_json(folder / "run.json")
+    else:
+        record, folder = new_record(options)
+    done = {int(number) for number, step in record["steps"].items() if step.get("done")}
+    missing = [n for n in range(1, options.steps[0]) if n not in done]
+    if missing:
+        raise WorkshopError(f"step {missing[0]} has not run yet; every step builds on the ones before it.")
+    todo = [n for n in options.steps if n not in done]
+    expected = estimate(len(todo))
+    log.info("ℹ️ estimate: %s steps × %s lanes × about %s calls × multiplier %s = %.0f premium requests (cap %.0f)",
+             len(todo), len(LANES), CALLS_PER_LANE_STEP, MULTIPLIER, expected, options.budget)
+    if expected > options.budget:
+        log.error("❌ the estimate is over the --budget cap, so nothing was run.")
+        return 1
+    try:
+        passwords = facilitator_passwords()
+    except WorkshopError as exc:
+        log.error("❌ not confirmed: %s", exc)
+        return EXIT_NOT_CONFIRMED
+    record.setdefault("budget", options.budget)
+    trip = DryRun(record, folder, options, passwords, agent)
+    trip.save()
+    log.info("ℹ️ run %s: records in %s, lanes in %s", record["run"], folder, record["lanes"])
+    trip.prepare()
+    for number in todo:
+        log.info("ℹ️ step %s", number)
+        trip.step(number)
+    log.info("✅ run %s recorded steps %s", record["run"], ", ".join(map(str, options.steps)))
+    return 0

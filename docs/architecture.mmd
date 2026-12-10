@@ -43,6 +43,13 @@ flowchart LR
     steps -->|rung templates| build
     build -->|checks with the real judge| judge
     build -->|zips| vault
-    dryrun -->|drives| laneA
-    dryrun -->|drives| laneB
-    dryrun --> runs
+    copilotcli["Copilot CLI<br/>own profile per run"]
+    passwords["facilitator/passwords.env<br/>(git-ignored)"]
+    dryrun -->|setup in a temp folder| laneA
+    dryrun -->|setup in a temp folder| laneB
+    dryrun -->|prompts| copilotcli
+    copilotcli -->|edits| laneA
+    copilotcli -->|edits| laneB
+    passwords --> dryrun
+    dryrun -->|judge N| judge
+    dryrun -->|transcripts, diffs, run.json| runs
