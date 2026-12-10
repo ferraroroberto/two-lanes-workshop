@@ -10,7 +10,7 @@ An in-person, hands-on workshop. Each participant runs two GitHub Copilot sessio
 
 A hidden judge scores both lanes after each step, and the room watches the difference on a shared scoreboard.
 
-**Status:** the repo holds the starter app, its API contract, the seven steps' material in [`steps/`](steps/README.md), the gate, the commands `setup`, `rung`, `rescue`, `bug` and `judge`, and the sealed judge packs, rescues and solutions in [`vault/`](vault/README.md). The self-check is not built yet; the [open issues](https://github.com/ferraroroberto/two-lanes-workshop/issues) hold the build plan.
+**Status:** the repo holds the starter app, its API contract, the seven steps' material in [`steps/`](steps/README.md), the gate, the commands `setup`, `rung`, `rescue`, `bug` and `judge`, the English and Spanish decks in [`deck/`](deck/README.md), and the sealed judge packs, rescues and solutions in [`vault/`](vault/README.md). The self-check is not built yet; the [open issues](https://github.com/ferraroroberto/two-lanes-workshop/issues) hold the build plan.
 
 ## Participant quick start
 
@@ -61,7 +61,7 @@ It runs every stage, even after a failure, and ends with `GATE-RESULT: PASS` or 
 - [API contract](docs/api-contract.md): what the app must do at the end of each step.
 - [Judge](docs/judge.md): what `judge.bat` measures and how it scores; the [score line](docs/score-line.md) it prints.
 - [Workshop lanes](docs/lanes.md): what `setup.bat` creates and the VS Code settings of each lane.
-- [Facilitator guide](docs/facilitator-guide.md): the vault, its passwords and how to rebuild it.
+- [Facilitator guide](docs/facilitator-guide.md): the run of show, the step loop, the failure playbook, the night-before checklist, the decks and the vault.
 - [Dry run](docs/dry-run.md): agents run both lanes on the Copilot CLI, with the pinned model id.
 - [Layout](docs/layout.md): where each kind of file goes.
 - [Glossary](GLOSSARY.md): the words this repo uses.

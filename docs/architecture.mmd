@@ -9,6 +9,8 @@ flowchart LR
         vault["vault/<br/>encrypted judge, rescue and solution zips"]
         dryrun["src/workshop/dryrun<br/>Copilot CLI harness"]
         build["scripts/<br/>vault build, gate"]
+        deckbuild["scripts/build_deck.py"]
+        deck["deck/<br/>EN and ES slides"]
     end
 
     subgraph home["Participant's user folder, outside the clone"]
@@ -39,6 +41,9 @@ flowchart LR
     judge -->|runs and scores| laneB
     judge -->|score line, pasted by phone| board
     judge --> results
+    steps -->|slide.json| deckbuild
+    deckbuild -->|generates| deck
+    passwords -.->|local passwords script| deck
     source --> build
     steps -->|rung templates| build
     build -->|checks with the real judge| judge

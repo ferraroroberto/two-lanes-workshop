@@ -24,3 +24,7 @@ tmp/
 
 # vault passwords: they open every committed zip
 facilitator/passwords.env
+
+# the slide passwords the open deck reads, and the scoreboard join QR (it holds a session link)
+deck/passwords.local.js
+deck/assets/scoreboard-qr.png

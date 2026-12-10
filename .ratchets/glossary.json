@@ -1,4 +1,7 @@
 {
   "version": 1,
-  "entries": []
+  "entries": [
+    {"key": "deck/slides.json", "counts": {"avoided-word": 3}},
+    {"key": "deck/slides_en.js", "counts": {"avoided-word": 3}}
+  ]
 }

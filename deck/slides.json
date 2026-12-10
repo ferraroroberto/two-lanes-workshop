@@ -1,0 +1,136 @@
+{
+  "ui": {
+    "page_title": {"es": "Two Lanes: mismo modelo, misma tarea, distinta estructura", "en": "Two Lanes: same model, same task, different structure"},
+    "previous": {"es": "Diapositiva anterior", "en": "Previous slide"},
+    "next": {"es": "Diapositiva siguiente", "en": "Next slide"},
+    "illustration": {"es": "Ilustración", "en": "Illustration"}
+  },
+  "steps": {
+    "kicker": {"es": "Paso {step} de 7", "en": "Step {step} of 7"},
+    "rung": {"es": "Peldaño del carril B: {name}", "en": "Lane B's rung: {name}"},
+    "lane_a": {"es": "Carril A", "en": "Lane A"},
+    "lane_b": {"es": "Carril B", "en": "Lane B"},
+    "paste_a_first": {"es": "Chat nuevo, solo esta vez. Pega `steps/{folder}/prompt-a.es.md` y deja que trabaje.", "en": "A new chat, this once. Paste `steps/{folder}/prompt-a.es.md` and let it run."},
+    "paste_a": {"es": "El mismo chat de siempre. Pega `steps/{folder}/prompt-a.es.md`.", "en": "The same old chat. Paste `steps/{folder}/prompt-a.es.md`."},
+    "paste_b": {"es": "`rung.bat {step}`, léelo un minuto. Chat nuevo: pega `steps/{folder}/prompt-b.es.md`.", "en": "`rung.bat {step}`, read it for a minute. New chat: paste `steps/{folder}/prompt-b.es.md`."},
+    "bug_label": {"es": "Antes de empezar, los dos carriles", "en": "Before you start, both lanes"},
+    "bug_first": {"es": "`bug.bat` reproduce el fallo. ¿Lo veis?", "en": "`bug.bat` replays the bug. Do you see it?"},
+    "password_kicker": {"es": "Paso {step} · minuto 10", "en": "Step {step} · minute 10"},
+    "password_title": {"es": "Parad: toca juzgar", "en": "Stop: time to judge"},
+    "judge_label": {"es": "Esté como esté el agente", "en": "Whatever state the agents are in"},
+    "judge": {"es": "`judge.bat {step}` y pega tu línea de resultado en el móvil.", "en": "`judge.bat {step}`, then paste your score line on your phone."},
+    "rescue_label": {"es": "¿Carril B roto?", "en": "Lane B broken?"},
+    "rescue": {"es": "`rescue.bat {next}` ahora, con esta misma contraseña.", "en": "`rescue.bat {next}` now, with this same password."},
+    "debrief_kicker": {"es": "Paso {step} · puesta en común", "en": "Step {step} · debrief"},
+    "debrief": {"es": "Dos voluntarios: carril A junto a carril B.", "en": "Two volunteers: lane A next to lane B."}
+  },
+  "slides": [
+    {
+      "id": "title", "kind": "title", "time": "10:00", "image": "title.png",
+      "title": {"es": "Two Lanes", "en": "Two Lanes"},
+      "text": {"es": "Mismo modelo, misma tarea, distinta estructura.", "en": "Same model, same task, different structure."}
+    },
+    {
+      "id": "ask", "kind": "list", "time": "10:00", "image": "ask.png",
+      "title": {"es": "«Necesitamos un modelo más listo»", "en": "\"We need a smarter model\""},
+      "bullets": {
+        "es": ["Más tokens.", "Un modelo más grande.", "Una ventana de contexto más larga.", "Hoy lo ponemos a prueba, en tu portátil."],
+        "en": ["More tokens.", "A bigger model.", "A longer context window.", "Today we test that on your own laptop."]
+      }
+    },
+    {
+      "id": "premise", "kind": "list", "time": "10:00", "image": "premise.png",
+      "title": {"es": "Mismo modelo. Misma tarea. Distinta estructura.", "en": "Same model. Same task. Different structure."},
+      "bullets": {
+        "es": ["Una app pequeña: la biblioteca de herramientas del barrio.", "Siete peticiones de cambio, 15 minutos cada una.", "Un juez puntúa los dos carriles después de cada paso."],
+        "en": ["One small app: a community tool library.", "Seven change requests, 15 minutes each.", "A judge scores both lanes after every step."]
+      }
+    },
+    {
+      "id": "ladder", "kind": "ladder", "time": "10:00", "image": "ladder.png",
+      "title": {"es": "La escalera: un peldaño por paso", "en": "The ladder: one rung per step"}
+    },
+    {
+      "id": "lane-a", "kind": "list", "time": "10:00", "image": "lane-a.png",
+      "title": {"es": "Carril A: a ojo", "en": "Lane A: vibes"},
+      "bullets": {
+        "es": ["Piloto automático.", "Un solo chat largo todo el día.", "La petición, pegada tal cual.", "Puedes añadir «por favor, escribe código limpio».", "Es vibe coding honesto: así empezamos todos."],
+        "en": ["Autopilot.", "One long chat all day.", "The request, pasted as it is.", "You may add \"please write clean code\".", "Honest vibe coding: it is where we all start."]
+      }
+    },
+    {
+      "id": "lane-b", "kind": "list", "time": "10:00", "image": "lane-b.png",
+      "title": {"es": "Carril B: con estructura", "en": "Lane B: structure"},
+      "bullets": {
+        "es": ["Un chat nuevo en cada paso.", "Una pieza de estructura más cada vez.", "El agente puede hacer una ronda de preguntas, y tú contestas.", "Lo que hay que recordar vive en archivos, no en el chat."],
+        "en": ["A new chat for every step.", "One more piece of structure each time.", "The agent may ask one round of questions, and you answer.", "What must be remembered lives in files, not in the chat."]
+      }
+    },
+    {
+      "id": "rules", "kind": "list", "time": "10:00", "image": "rules.png",
+      "title": {"es": "Las reglas", "en": "The rules"},
+      "bullets": {
+        "es": ["El mismo modelo en las dos ventanas: Microsoft AI Code Flash 2.", "En el minuto 10 se juzga, esté como esté.", "Lo que puntúe, puntúa.", "El carril B se puede rescatar. El carril A, nunca."],
+        "en": ["The same model in both windows: Microsoft AI Code Flash 2.", "At minute 10 everyone judges, whatever state it is in.", "Whatever it scores, it scores.", "Lane B can be rescued. Lane A never."]
+      }
+    },
+    {
+      "id": "scoreboard", "kind": "list", "time": "10:00", "image": "scoreboard-qr.png",
+      "title": {"es": "El marcador", "en": "The scoreboard"},
+      "bullets": {
+        "es": ["Escanea el código QR con el móvil.", "Entra con un apodo.", "Después de cada paso, pega tu línea de resultado."],
+        "en": ["Scan the QR code with your phone.", "Join with a nickname.", "After every step, paste your score line."]
+      }
+    },
+    {
+      "id": "setup", "kind": "list", "time": "10:20", "image": "setup.png", "numbered": true,
+      "title": {"es": "Preparación", "en": "Setup"},
+      "bullets": {
+        "es": ["`git clone https://github.com/ferraroroberto/two-lanes-workshop`", "En la carpeta clonada: `setup.bat`", "Se abren dos ventanas de VS Code. Confía en las carpetas.", "Elige Microsoft AI Code Flash 2 en las dos.", "`judge.bat 0`: los dos carriles dan 3/3."],
+        "en": ["`git clone https://github.com/ferraroroberto/two-lanes-workshop`", "In the cloned folder: `setup.bat`", "Two VS Code windows open. Trust the folders.", "Pick Microsoft AI Code Flash 2 in both.", "`judge.bat 0`: both lanes show 3/3."]
+      }
+    },
+    {"kind": "steps", "first": 1, "last": 4, "time": "10:35"},
+    {
+      "id": "break", "kind": "title", "time": "11:35", "image": "break.png",
+      "title": {"es": "Pausa", "en": "Break"},
+      "text": {"es": "Volvemos a las 12:05. ¿Carril B roto? `rescue.bat 5`.", "en": "Back at 12:05. Lane B broken? `rescue.bat 5`."}
+    },
+    {"kind": "steps", "first": 5, "last": 7, "time": "12:05"},
+    {
+      "id": "final-password", "kind": "password", "time": "12:50", "password": "FINAL",
+      "kicker": {"es": "La revelación", "en": "The reveal"},
+      "title": {"es": "El juicio final", "en": "The final judge"},
+      "blocks": [
+        {
+          "label": {"es": "Los dos carriles, todas las pruebas", "en": "Both lanes, every test"},
+          "text": {"es": "`judge.bat final`", "en": "`judge.bat final`"}
+        }
+      ]
+    },
+    {
+      "id": "reveal", "kind": "list", "time": "12:50", "image": "reveal.png",
+      "title": {"es": "Mismo modelo: ¿qué marcó la diferencia?", "en": "Same model: what made the difference?"},
+      "bullets": {
+        "es": ["Las pruebas que pasa cada carril.", "El coste: cuántos prompts hizo falta.", "El resumen en lenguaje claro.", "Tres voluntarios leen en voz alta el resumen de su carril A."],
+        "en": ["The tests each lane passes.", "The cost: how many prompts it took.", "The plain-language summary.", "Three volunteers read their lane A summary aloud."]
+      }
+    },
+    {
+      "id": "your-repo", "kind": "list", "time": "13:10", "image": "your-repo.png", "numbered": true,
+      "title": {"es": "Tu repositorio", "en": "Your repo"},
+      "bullets": {
+        "es": ["Abre uno de tus propios repositorios.", "Peldaño 1: un archivo de instrucciones. Plantilla: `steps/01/rung`.", "Peldaño 3: una sola orden de verificación. Plantilla: `steps/03/rung`.", "En parejas: compartid un aprendizaje."],
+        "en": ["Open one of your own repos.", "Rung 1: an instruction file. Template: `steps/01/rung`.", "Rung 3: one gate command. Template: `steps/03/rung`.", "In pairs: share one thing you learned."]
+      }
+    },
+    {
+      "id": "close", "kind": "list", "time": "13:40", "image": "qa.png",
+      "title": {"es": "Preguntas y encuesta", "en": "Q&A and survey"},
+      "bullets": {
+        "es": ["Preguntas.", "Escanea el código del formulario: tus respuestas son privadas.", "Gracias."],
+        "en": ["Questions.", "Scan the form's QR code: your answers are private.", "Thank you."]
+      }
+    }
+  ]
+}

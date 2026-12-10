@@ -1,0 +1,122 @@
+/* Projected in a lit room: dark ground, large type, one idea a slide. Sizes follow the
+   viewport, so the same deck fits a laptop screen and a projector. */
+:root {
+    --ground: #101826;
+    --panel: #1b2638;
+    --text: #f4f6fb;
+    --muted: #a9b6cc;
+    --accent: #ffc857;
+    --unit: min(1vw, 1.78vh);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: var(--ground);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: calc(var(--unit) * 1.8);
+    line-height: 1.35;
+    overflow: hidden;
+}
+
+.slide {
+    display: none;
+    height: 100vh;
+    padding: calc(var(--unit) * 4) calc(var(--unit) * 6) calc(var(--unit) * 5);
+    gap: calc(var(--unit) * 4);
+    align-items: center;
+}
+
+.slide.current { display: flex; }
+.body { flex: 1; min-width: 0; }
+
+.kicker {
+    display: flex;
+    gap: calc(var(--unit) * 2);
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.time { color: var(--muted); font-variant-numeric: tabular-nums; }
+h1 { font-size: 2.2em; line-height: 1.15; margin: 0.25em 0 0.5em; }
+.text { font-size: 1.35em; }
+ul, ol { padding-left: 1.3em; font-size: 1.3em; }
+li { margin-bottom: 0.45em; }
+dl { margin-top: calc(var(--unit) * 2); }
+dt { color: var(--accent); font-weight: 600; margin-top: 0.8em; }
+dd { background: var(--panel); border-radius: 0.4em; padding: 0.35em 0.7em; }
+
+code {
+    font-family: "Cascadia Mono", Consolas, monospace;
+    color: var(--accent);
+    overflow-wrap: anywhere;
+}
+
+.title h1 { font-size: 4em; }
+
+/* The fullest slide: a change request, the rung and what each lane does. */
+.step { font-size: 0.88em; }
+.step h1 { margin-bottom: 0.35em; }
+.step dt { margin-top: 0.55em; }
+
+.password .body { text-align: center; }
+.password .kicker { justify-content: center; }
+
+.secret {
+    font-family: "Cascadia Mono", Consolas, monospace;
+    /* The longest password the generator makes still fits on one line. */
+    font-size: 4.4em;
+    font-weight: 700;
+    background: var(--panel);
+    border: 0.05em solid var(--accent);
+    border-radius: 0.15em;
+    padding: 0.25em 0.2em;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+.password dl { display: inline-block; text-align: left; }
+
+.art { flex: 0 0 30%; }
+
+.art img, .placeholder {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+}
+
+.placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    color: var(--muted);
+    border: 2px dashed var(--muted);
+    border-radius: 0.6em;
+    text-align: center;
+}
+
+nav {
+    position: fixed;
+    right: calc(var(--unit) * 2);
+    bottom: calc(var(--unit) * 1.5);
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    color: var(--muted);
+}
+
+nav button {
+    background: none;
+    border: 1px solid var(--muted);
+    border-radius: 0.3em;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 1.2em;
+    width: 2em;
+}

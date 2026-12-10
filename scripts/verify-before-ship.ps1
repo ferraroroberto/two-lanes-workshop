@@ -6,8 +6,8 @@
 .DESCRIPTION
     Runs every stage even after one fails, so a single run shows everything that is
     red: scripts/run_ratchets.py (each ratchet enabled in .fleet.toml, rules in
-    docs/<name>-ratchet.md, then pytest), the starter's own tests, the vault check
-    (docs/facilitator-guide.md) and ruff.
+    docs/<name>-ratchet.md, then pytest), the starter's own tests, the deck freshness
+    check, the vault check (docs/facilitator-guide.md) and ruff.
 
     Every stage ends in [PASS] or [FAIL]. Exit 3 means "not confirmed" (a tool is
     missing, git is unusable, a file cannot be read) and fails the gate.
@@ -97,6 +97,8 @@ $env:PYTHONDONTWRITEBYTECODE = "1"
 Invoke-Stage "ratchets and tests" { & $pyAbs scripts/run_ratchets.py --tests $pyAbs -m pytest -q tests }
 # A separate run: starter/ ships with its own pytest.ini, as the workshop lanes receive it.
 Invoke-Stage "starter tests" { & $pyAbs -m pytest -q -p no:cacheprovider starter/tests }
+# Rebuilds the decks in memory: a step edited without them is a stale slide in the room.
+Invoke-Stage "deck" { & $pyAbs -m scripts.build_deck --check }
 # Opens every zip and scores every sealed checkpoint; without the passwords it is "not confirmed".
 Invoke-Stage "vault" { & $pyAbs -m scripts.build_vault --check }
 Invoke-Stage "ruff" { & $pyAbs -m ruff check . }

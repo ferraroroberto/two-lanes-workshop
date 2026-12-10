@@ -15,8 +15,8 @@ two-lanes-workshop/
   steps/01 ... 07/     change-request.{es,en}.md, prompt-a.es.md, prompt-b.es.md, rung/, slide.json
                        and rung-addition.md from step 2 (steps/README.md)
   vault/               encrypted zips (judge, rescue, solutions)
-  deck/                slideshow.html (EN) and slideshow_es.html, generated; assets/ for illustrations
-  scripts/             facilitator tooling (vault build) and the gate with its ratchets
+  deck/                slideshow.html (EN) and slideshow_es.html, their data and scripts; assets/ for illustrations
+  scripts/             facilitator tooling (vault and deck builds) and the gate with its ratchets
   tests/               tests for src/workshop and scripts
   docs/                layout.md, architecture.mmd, ratchet rules, workshop documents
   .ratchets/           ratchet baselines
@@ -41,6 +41,6 @@ Extra root folders:
 - `starter/`: a self-contained project that is copied out of the clone, so it keeps its own app and tests.
 - `steps/`: per-step teaching material mixing Markdown, templates and slide data.
 - `vault/`: binary encrypted zips.
-- `deck/`: generated HTML decks and their images.
+- `deck/`: the two HTML decks and their images. `slideshow.html`, `deck.js`, `deck.css` and `slides.json` are edited by hand; `scripts/build_deck.py` writes the rest. `passwords.local.js` and `assets/scoreboard-qr.png` are local and git-ignored.
 
 Extra root files: `setup.bat`, `rung.bat`, `judge.bat`, `rescue.bat`, `bug.bat` and `selfcheck.bat`. Participants type these in the folder they have just cloned, so they sit at the root.
