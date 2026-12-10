@@ -6,7 +6,7 @@
 .DESCRIPTION
     Runs every stage even after one fails, so a single run shows everything that is
     red: scripts/run_ratchets.py (each ratchet enabled in .fleet.toml, rules in
-    docs/<name>-ratchet.md, then pytest) and ruff.
+    docs/<name>-ratchet.md, then pytest), the starter's own tests and ruff.
 
     Every stage ends in [PASS] or [FAIL]. Exit 3 means "not confirmed" (a tool is
     missing, git is unusable, a file cannot be read) and fails the gate.
@@ -94,6 +94,8 @@ if (-not (Test-Path $py)) {
 $pyAbs = (Resolve-Path $py).Path
 $env:PYTHONDONTWRITEBYTECODE = "1"
 Invoke-Stage "ratchets and tests" { & $pyAbs scripts/run_ratchets.py --tests $pyAbs -m pytest -q tests }
+# A separate run: starter/ ships with its own pytest.ini, as the workshop lanes receive it.
+Invoke-Stage "starter tests" { & $pyAbs -m pytest -q -p no:cacheprovider starter/tests }
 Invoke-Stage "ruff" { & $pyAbs -m ruff check . }
 Remove-Item Env:PYTHONDONTWRITEBYTECODE
 

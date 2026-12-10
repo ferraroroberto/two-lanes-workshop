@@ -3,6 +3,8 @@
 [tool.ruff]
 # The oldest Python a participant may bring.
 target-version = "py311"
+# `app` is the starter's own package, so its imports sort as first-party.
+src = [".", "src", "starter"]
 
 [tool.ruff.lint]
 # Ruff's default rule set, named so it cannot drift.

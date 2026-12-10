@@ -1,0 +1,22 @@
+{
+  "tools": [
+    {"id": 1, "name": "cordless drill", "value_eur": 80, "status": "available"},
+    {"id": 2, "name": "ladder 3 m", "value_eur": 70, "status": "available"},
+    {"id": 3, "name": "family tent", "value_eur": 180, "status": "available"},
+    {"id": 4, "name": "pressure washer", "value_eur": 140, "status": "available"},
+    {"id": 5, "name": "circular saw", "value_eur": 95, "status": "available"},
+    {"id": 6, "name": "hedge trimmer", "value_eur": 60, "status": "available"},
+    {"id": 7, "name": "camping stove", "value_eur": 45, "status": "available"},
+    {"id": 8, "name": "wheelbarrow", "value_eur": 55, "status": "available"},
+    {"id": 9, "name": "tile cutter", "value_eur": 100, "status": "available"},
+    {"id": 10, "name": "projector", "value_eur": 320, "status": "available"},
+    {"id": 11, "name": "sewing machine", "value_eur": 220, "status": "available"},
+    {"id": 12, "name": "stud finder", "value_eur": 25, "status": "available"}
+  ],
+  "members": [
+    {"id": 1, "name": "Noa", "tier": "basic"},
+    {"id": 2, "name": "Iker", "tier": "plus"},
+    {"id": 3, "name": "Sofía", "tier": "basic"},
+    {"id": 4, "name": "Pau", "tier": "plus"}
+  ]
+}

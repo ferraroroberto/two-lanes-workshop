@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tool Library</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    table { border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #ddd; padding: 0.4rem 1rem; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Tool Library</h1>
+  <table>
+    <thead>
+      <tr><th>Tool</th><th>Value</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      {% for tool in tools %}
+      <tr><td>{{ tool.name }}</td><td>€{{ tool.value_eur }}</td><td>{{ tool.status }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

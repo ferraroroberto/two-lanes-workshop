@@ -10,7 +10,7 @@ An in-person, hands-on workshop. Each participant runs two GitHub Copilot sessio
 
 A hidden judge scores both lanes after each step, and the room watches the difference on a shared scoreboard.
 
-**Status:** the repo holds its skeleton and gate. The workshop commands below are the design and are not built yet; the [open issues](https://github.com/ferraroroberto/two-lanes-workshop/issues) hold the build plan.
+**Status:** the repo holds the starter app, its API contract and the gate. The workshop commands below are the design and are not built yet; the [open issues](https://github.com/ferraroroberto/two-lanes-workshop/issues) hold the build plan.
 
 ## Participant quick start
 
@@ -57,6 +57,8 @@ It runs every stage, even after a failure, and ends with `GATE-RESULT: PASS` or 
 
 ## More
 
+- [Starter](starter/README.md): the tool library app both workshop lanes start from.
+- [API contract](docs/api-contract.md): what the app must do at the end of each step.
 - [Layout](docs/layout.md): where each kind of file goes.
 - [Glossary](GLOSSARY.md): the words this repo uses.
 - [Architecture](docs/architecture.mmd): how the parts connect.

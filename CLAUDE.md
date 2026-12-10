@@ -34,7 +34,7 @@ Each `.fleet.toml` ratchet table is one stage; a count may only go down against 
 - `docs/personal-data-ratchet.md`
 - `docs/glossary-ratchet.md`
 
-`scripts/run_ratchets.py` runs these, then `pytest`; the gate adds `ruff`. A change that makes the workshop prove more about itself adds a test or a gate stage.
+`scripts/run_ratchets.py` runs these, then `pytest`; the gate adds the starter's own tests (`starter/tests`) and `ruff`. A change that makes the workshop prove more about itself adds a test or a gate stage.
 
 Vendored files (the `[vendored]` table in `.fleet.toml`) are never edited in this repo.
 
