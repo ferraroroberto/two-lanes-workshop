@@ -1,0 +1,25 @@
+{
+  "step": 3,
+  "title": {
+    "es": "Vencimientos, retrasos y multas",
+    "en": "Due dates, overdue and fees"
+  },
+  "change_request": {
+    "es": "Los préstamos vencen a los 7 días. Añade un reloj de pruebas (`PUT /api/clock`), marca los préstamos vencidos en la página y calcula multas de 1 € por día, máximo 20 € por préstamo.",
+    "en": "Loans fall due after 7 days. Add a test clock (`PUT /api/clock`), mark overdue loans on the page, and charge fees of €1 a day, at most €20 per loan."
+  },
+  "rung": {
+    "name": {
+      "es": "Una sola orden de verificación",
+      "en": "One gate command"
+    },
+    "why": {
+      "es": "«Hecho» pasa a ser una línea que imprime la máquina, no algo que afirma el agente.",
+      "en": "\"Done\" becomes a line the machine prints, not a claim the agent makes."
+    }
+  },
+  "debrief": {
+    "es": "¿Cómo sabes que las multas del carril A están bien?",
+    "en": "How do you know lane A's fees are right?"
+  }
+}

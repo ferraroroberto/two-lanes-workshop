@@ -1,0 +1,25 @@
+{
+  "step": 4,
+  "title": {
+    "es": "Daños y reparación",
+    "en": "Damage and repair"
+  },
+  "change_request": {
+    "es": "Al devolver, se puede marcar una herramienta como dañada. Pasa a reparación y vuelve a estar disponible al terminar, o reservada si hay lista de espera. Mientras esté dañada o en reparación no se presta ni se reserva.",
+    "en": "On return, a tool can be marked as damaged. It goes to repair and is available again when the repair is done, or reserved if there is a waitlist. While it is damaged or under repair, it can be neither borrowed nor reserved."
+  },
+  "rung": {
+    "name": {
+      "es": "Máquina de estados y glosario",
+      "en": "State machine and glossary"
+    },
+    "why": {
+      "es": "Un solo tipo de estado y un solo vocabulario no dejan sitio para una quinta forma de escribir «prestada».",
+      "en": "One status type and one set of words leave no room for a fifth way to spell \"on loan\"."
+    }
+  },
+  "debrief": {
+    "es": "Cuenta cuántas formas de escribir los estados tiene el carril A.",
+    "en": "Count the status spellings in lane A."
+  }
+}

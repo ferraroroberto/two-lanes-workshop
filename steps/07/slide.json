@@ -1,0 +1,25 @@
+{
+  "step": 7,
+  "title": {
+    "es": "Un fallo de verdad",
+    "en": "A bug from the field"
+  },
+  "change_request": {
+    "es": "Noa dice: «la tienda de campaña aparece como disponible pero no me deja llevármela». Arréglalo.",
+    "en": "Noa says: \"the family tent shows as available, but it won't let me take it\". Fix it."
+  },
+  "rung": {
+    "name": {
+      "es": "Reproducir antes de arreglar",
+      "en": "Reproduce first, then fix"
+    },
+    "why": {
+      "es": "Un test que falla demuestra que encontraste el fallo y no solo un síntoma; la lección evita que vuelva.",
+      "en": "A failing test proves you found the bug, not just a symptom, and the lesson keeps it from coming back."
+    }
+  },
+  "debrief": {
+    "es": "¿El carril A arregló el fallo o el síntoma? ¿Qué lección añadirías?",
+    "en": "Did lane A fix the bug, or the symptom? What lesson would you add?"
+  }
+}

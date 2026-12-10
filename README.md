@@ -10,7 +10,7 @@ An in-person, hands-on workshop. Each participant runs two GitHub Copilot sessio
 
 A hidden judge scores both lanes after each step, and the room watches the difference on a shared scoreboard.
 
-**Status:** the repo holds the starter app, its API contract, the gate and the commands `setup`, `rung`, `rescue`, `bug` and `judge`. The self-check, the steps, the judge packs for steps 1 to 7 and the vault zips are not built yet; the [open issues](https://github.com/ferraroroberto/two-lanes-workshop/issues) hold the build plan.
+**Status:** the repo holds the starter app, its API contract, the seven steps' material in [`steps/`](steps/README.md), the gate and the commands `setup`, `rung`, `rescue`, `bug` and `judge`. The self-check, the judge packs for steps 1 to 7 and the vault zips are not built yet; the [open issues](https://github.com/ferraroroberto/two-lanes-workshop/issues) hold the build plan.
 
 ## Participant quick start
 
@@ -40,7 +40,7 @@ Then run the gate. Node (`npx`) is needed for its duplicate-code check.
 | Command | What it does |
 |---|---|
 | `setup.bat` | One-time: virtual environment, install, create both lanes, open two windows |
-| `rung.bat N` | Copy step N's rung templates into lane B |
+| `rung.bat N` | Copy step N's rung templates into lane B, keeping any file the person changed |
 | `judge.bat N` | Score both lanes for step N and copy the score line to the clipboard |
 | `rescue.bat N` | Reset lane B to the start of step N |
 | `bug.bat` | Replay the step 7 scenario in both lanes |

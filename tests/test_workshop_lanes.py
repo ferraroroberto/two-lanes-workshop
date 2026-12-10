@@ -150,6 +150,22 @@ def test_rung_goes_to_lane_b_only_and_keeps_a_changed_file(shop: Workshop) -> No
     assert _tree(shop.lane("a")) == lane_a
 
 
+def test_rung_updates_a_file_left_as_an_earlier_rung_shipped_it(shop: Workshop) -> None:
+    for step, words in ((2, b"rung two\n"), (3, b"rung three\n")):
+        folder = shop.clone / "steps" / f"{step:02d}" / "rung" / ".github"
+        folder.mkdir(parents=True)
+        (folder / "copilot-instructions.md").write_bytes(words)
+    _setup(shop)
+    mine = shop.lane("b") / ".github" / "copilot-instructions.md"
+
+    assert copy_rung(shop, 2) == 0
+    mine.write_bytes(b"rung two\r\n")  # untouched, apart from the line endings git may give it
+    assert copy_rung(shop, 3) == 0
+
+    assert mine.read_bytes() == b"rung three\n"
+    assert [p.name for p in mine.parent.iterdir()] == ["copilot-instructions.md"]
+
+
 def test_rung_without_templates_says_so(shop: Workshop) -> None:
     with pytest.raises(WorkshopError, match="no rung templates for step 5"):
         copy_rung(shop, 5)

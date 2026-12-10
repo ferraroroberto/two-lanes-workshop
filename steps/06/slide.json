@@ -1,0 +1,25 @@
+{
+  "step": 6,
+  "title": {
+    "es": "Cambian las normas",
+    "en": "The rules change"
+  },
+  "change_request": {
+    "es": "Cambio de normas: una reserva lista caduca a las 48 h y pasa al siguiente. La lista de espera ordena primero a los Plus y luego por orden de llegada.",
+    "en": "A rule change: a ready reservation expires after 48 h and passes to the next member. The waitlist puts Plus members first, then first come, first served."
+  },
+  "rung": {
+    "name": {
+      "es": "Registro de decisiones (ADR)",
+      "en": "Decision record (ADR)"
+    },
+    "why": {
+      "es": "Una decisión escrita antes de tocar el código deja que un chat nuevo cambie una norma sin romper las de alrededor.",
+      "en": "A decision written down before the code lets a fresh chat change one rule without breaking the ones around it."
+    }
+  },
+  "debrief": {
+    "es": "¿Qué comportamiento anterior se rompió en el carril A? ¿Lo detectó el juez?",
+    "en": "Which old behaviour broke in lane A? Did the judge catch it?"
+  }
+}

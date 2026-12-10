@@ -1,0 +1,25 @@
+{
+  "step": 5,
+  "title": {
+    "es": "Tipos de socio y fianzas",
+    "en": "Member tiers and deposits"
+  },
+  "change_request": {
+    "es": "Hay dos tipos de socio: Básico (1 préstamo activo) y Plus (3). Las herramientas de más de 100 € exigen una fianza de 20 € a los socios Básicos. Muestra en la página el tipo de socio y la fianza retenida.",
+    "en": "There are two member tiers: Basic (1 active loan) and Plus (3). Tools worth more than €100 need a €20 deposit from Basic members. Show each member's tier and the deposit held on the page."
+  },
+  "rung": {
+    "name": {
+      "es": "Trinquete",
+      "en": "Ratchet"
+    },
+    "why": {
+      "es": "Un límite que solo puede apretarse obliga a dividir antes de que un archivo se convierta en una bola de nieve.",
+      "en": "A limit that can only tighten forces a split before a file snowballs."
+    }
+  },
+  "debrief": {
+    "es": "Enseña tu archivo más grande en cada carril.",
+    "en": "Show your largest file in each lane."
+  }
+}

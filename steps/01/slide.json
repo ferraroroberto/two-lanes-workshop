@@ -1,0 +1,25 @@
+{
+  "step": 1,
+  "title": {
+    "es": "Prestar y devolver",
+    "en": "Borrow and return"
+  },
+  "change_request": {
+    "es": "Los socios deben poder tomar prestada una herramienta y devolverla. Añade `POST /api/loans` y `POST /api/loans/{id}/return` según este contrato. La página debe mostrar el estado de cada herramienta y un botón para prestar y devolver.",
+    "en": "Members must be able to borrow a tool and return it. Add `POST /api/loans` and `POST /api/loans/{id}/return` as this contract says. The page must show each tool's status and a button to borrow and to return."
+  },
+  "rung": {
+    "name": {
+      "es": "Instrucciones y mapa del repo",
+      "en": "Instructions and a layout map"
+    },
+    "why": {
+      "es": "Un agente que lee el mapa antes de escribir pone el código donde toca, no donde cae.",
+      "en": "An agent that reads the map before writing puts code where it belongs, not where it lands."
+    }
+  },
+  "debrief": {
+    "es": "¿Qué leyó el carril B antes de escribir una línea?",
+    "en": "What did lane B read before writing a line?"
+  }
+}

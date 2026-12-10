@@ -2,6 +2,7 @@ fastapi==0.166.0
 uvicorn==0.56.0
 Jinja2==3.1.6
 
-# Tests
+# Tests, and the lint in lane B's gate from step 3
 pytest==9.2.0
 httpx==0.29.0
+ruff==0.17.6

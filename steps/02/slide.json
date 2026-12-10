@@ -1,0 +1,25 @@
+{
+  "step": 2,
+  "title": {
+    "es": "Reservas y lista de espera",
+    "en": "Reservations and waitlist"
+  },
+  "change_request": {
+    "es": "Si una herramienta está prestada, un socio puede reservarla y entra en lista de espera. Al devolverla, pasa a reservada para el primero de la lista, y solo esa persona puede llevársela.",
+    "en": "If a tool is on loan, a member can reserve it and joins its waitlist. When it is returned, it becomes reserved for the first member in the waitlist, and only that person can take it."
+  },
+  "rung": {
+    "name": {
+      "es": "Preguntar y luego especificar",
+      "en": "Grill, then spec"
+    },
+    "why": {
+      "es": "Cada pregunta que el agente hace ahora es una suposición que no hará en silencio después.",
+      "en": "Every question the agent asks now is a guess it will not make silently later."
+    }
+  },
+  "debrief": {
+    "es": "¿Qué pregunta respondió el carril A por ti, en silencio?",
+    "en": "Which question did lane A silently answer for you?"
+  }
+}

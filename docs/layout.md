@@ -13,6 +13,7 @@ two-lanes-workshop/
     dryrun/            Copilot CLI harness
   starter/             the app both workshop lanes start from (never edited live)
   steps/01 ... 07/     change-request.{es,en}.md, prompt-a.es.md, prompt-b.es.md, rung/, slide.json
+                       and rung-addition.md from step 2 (steps/README.md)
   vault/               encrypted zips (judge, rescue, solutions)
   deck/                slideshow.html (EN) and slideshow_es.html, generated; assets/ for illustrations
   scripts/             facilitator tooling (vault build) and the gate with its ratchets

@@ -1,4 +1,7 @@
-"""`workshop rung N`: copy a step's rung templates into lane B, never over the person's own file."""
+"""`workshop rung N`: copy a step's rung templates into lane B, never over the person's own file.
+
+A file still exactly as an earlier rung shipped it is not the person's own, so it is updated.
+"""
 from __future__ import annotations
 
 import logging
@@ -19,8 +22,15 @@ def copy_rung(shop: Workshop, step: int) -> int:
     lane = require_lane(shop, "b")
     for template in templates:
         relative = template.relative_to(source)
-        _place(template.read_bytes(), lane / relative, relative.as_posix())
+        earlier = _earlier_versions(shop.clone / "steps", step, relative)
+        _place(template.read_bytes(), lane / relative, relative.as_posix(), earlier)
     return 0
+
+
+def _earlier_versions(steps: Path, step: int, relative: Path) -> list[bytes]:
+    """The same file as each earlier rung shipped it."""
+    paths = (steps / f"{number:02d}" / "rung" / relative for number in range(1, step))
+    return [path.read_bytes() for path in paths if path.is_file()]
 
 
 def _same(first: bytes, second: bytes) -> bool:
@@ -28,7 +38,7 @@ def _same(first: bytes, second: bytes) -> bool:
     return first.replace(b"\r\n", b"\n") == second.replace(b"\r\n", b"\n")
 
 
-def _place(template: bytes, target: Path, shown: str) -> None:
+def _place(template: bytes, target: Path, shown: str, earlier: list[bytes]) -> None:
     if target.is_dir():
         raise WorkshopError(f"{shown} is a folder in lane B but a file in the template. Rename the folder and retry.")
     if not target.exists():
@@ -37,6 +47,10 @@ def _place(template: bytes, target: Path, shown: str) -> None:
         return
     if _same(target.read_bytes(), template):
         log.info("ℹ️ %s is already up to date", shown)
+        return
+    if any(_same(target.read_bytes(), version) for version in earlier):
+        put_bytes(target, template)
+        log.info("✅ updated %s", shown)
         return
     # The first free `.new` name, so an edited earlier copy is kept as well.
     number = 1
