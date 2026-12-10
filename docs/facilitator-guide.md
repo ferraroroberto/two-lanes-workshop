@@ -82,13 +82,15 @@ Identical for steps 1 to 7. Each step has three slides: the change request, the 
 | Minute | Room | Lane A window | Lane B window |
 |---|---|---|---|
 | 0–2 | The step slide: the change request and lane B's rung, with one sentence on why it matters | (nothing) | `rung.bat N` copies the rung's files in; read them for one minute |
-| 2–3 | "Paste and go" in both windows | Paste `prompt-a.es.md` into the **same old chat**; autopilot runs | **New chat**; paste `prompt-b.es.md`; the agent asks **one capped round** of questions, the person answers, it builds |
+| 2–3 | "Paste and go" in both windows | Paste `prompt-a.es.md` into the **same old chat**; autopilot runs | **New chat**; paste `prompt-b.es.md`; the agent asks **one capped round** of questions, the person answers from the step's answer card, it builds |
 | 3–10 | Both agents work at once; anyone can try the page in the browser | "Fix it" follow-ups allowed | From step 3, the agent runs `gate.bat` until green |
 | 10 | **Hard stop: the password slide** | `judge.bat N` scores both lanes, prints the summary and copies the score line | (same) |
 | 11–12 | Paste the score line into the phone board; the judge also asks how many prompts each lane took | (nothing) | If lane B is broken: `rescue.bat N+1` now, so the next step starts clean |
 | 12–15 | Debrief: two volunteers project A next to B, the step's one question, a quick look round the room | (nothing) | (nothing) |
 
 **Hard rule:** at minute 10 everyone judges, whatever state the agents are in. Unfinished work scores what it scores.
+
+**The answer cards.** The change request states the step's endpoints and main rules, and leaves out the contract's "Settled" answers: the edge cases, and what happens when two rules meet. Those, with the step's rules, are on the step's answer card, `answer-card.es.md` in the step's folder under `steps/` (English in `answer-card.en.md`). Each person has the seven cards printed, face down, and turns over the step's card when lane B asks its questions. They answer only what was asked, in their own words, as whoever asked for the change would. The card never goes into lane A: lane A gets the change request verbatim and settles the edge cases silently. A lane B that asks nothing gets no card either, and that is data for the debrief.
 
 **ES:** «Minuto diez: parad y juzgad, esté como esté.»
 
@@ -97,7 +99,7 @@ Identical for steps 1 to 7. Each step has three slides: the change request, the 
 Step by step:
 
 - **Step 1** is the only time lane A opens a new chat.
-- **Step 2:** walk the room during lane B's question round. A recommended answer can be wrong, so people should read it before accepting it.
+- **Step 2:** walk the room during lane B's question round. A recommended answer can be wrong, so people should check it against the card before accepting it.
 - **Step 7:** run `bug.bat` first, so everyone sees the bug in a lane, or sees that it does not happen.
 
 ## Failure playbook
@@ -111,7 +113,7 @@ Step by step:
 | Someone is out of premium requests | Pair them with a neighbour. |
 | You are running late | Cut the step 6 debrief to one volunteer. Never cut a step or move minute 10. |
 | The agent is off | The folder is not trusted yet: trust it and open a new chat. |
-| Lane B never asks a question | Check that `chat.autoReply` is off in that person's user settings. |
+| Lane B never asks a question | Check that `chat.autoReply` is off in that person's user settings. Otherwise it is data: the card stays face down, and lane B guesses like lane A. |
 | Lane A asks for approval at every command | A user- or machine-level setting has switched auto-approval off, in both lanes. They approve by hand and carry on. |
 | `setup.bat` stops on a commit | A global git hook rejected the lane's first commit; the message on screen is the hook's. |
 | `judge.bat` refuses the password | Check the step number against the slide. A password opens only its own step. |
@@ -128,6 +130,7 @@ Step by step:
 - [ ] Pull `main`, then run the gate: `& .\scripts\verify-before-ship.ps1` ends with `GATE-RESULT: PASS`.
 - [ ] If a step, a rung or the contract changed, [rebuild the vault](#rebuilding-after-editing-a-step) and commit it.
 - [ ] Check the passwords file is there ([where the passwords live](#where-the-passwords-live)), with a copy somewhere safe.
+- [ ] Print the seven answer cards (`steps/01` to `07`, `answer-card.es.md`) for every participant, one set each, plus a spare set.
 - [ ] Put the passwords in the deck: `& .\.venv\Scripts\python.exe -m scripts.build_deck --passwords`.
 - [ ] Open `deck/slideshow.html` and `deck/slideshow_es.html`, page through both, and read every password slide with nobody watching.
 - [ ] Prepare the facilitation-suite session: a Join slide, one Score board item and one Feedback form item. Check that a phone can join from outside your network.

@@ -39,8 +39,10 @@ Before it starts, the run prints its estimate: steps × 2 lanes × about 5 calls
 ## What one step does
 
 1. **Lane A.** It sends `prompt-a.es.md` with `--yolo --autopilot`. Step 1 opens the run's session with `--session-id <fixed id>`, and every later step sends `--resume <same id>`: one chat for the day, as in the room.
-2. **Lane B.** It copies the rung in (`rung N`) and commits it. Then it opens a new session with `prompt-b.es.md`, `--yolo` and `--no-ask-user`, so the question round comes back as text instead of a form nobody can answer. Then it sends `acepto tus recomendaciones` with `--resume` to that session, and lane B builds.
+2. **Lane B.** It copies the rung in (`rung N`) and commits it. Then it opens a new session with `prompt-b.es.md`, `--yolo` and `--no-ask-user`, so the question round comes back as text instead of a form nobody can answer. Then it replies with `--resume` to that session, as the person in the room would. If the agent's last message asks a question, the reply is the step's `answer-card.es.md`, read off the card. If it asks nothing, the reply is `Adelante, construye.` Then lane B builds. `run.json` records whether it asked.
 3. **After both lanes.** It saves each lane's diff since the start of the step (lane B's since its rung) and commits it in the lane. Then it runs `judge N` with the step's password, never touching the clipboard.
+
+A call that exits non-zero with a network error on stderr, such as `Failed to load models`, never reached the model. It is tried once more as `<name>.retry`, resuming the session if the failed call had opened it. The failed attempt is kept in the call's `retry_of`, with the error line.
 
 Every call also passes `--output-format json`, which keeps the event stream and the session id the CLI reports, plus `--share <transcript>` and `--usage-output-file <file>`. The issue's `-s` is not used: the JSON stream replaces it. Lane A's usage for a step is the session total minus the total after the step before. Lane B's is its session's total. A figure the CLI does not report is recorded as `unknown`, never 0.
 
@@ -155,6 +157,32 @@ The steps stay as they are until the owner decides which of these to take; that 
 4. **Make the question round happen at every step.** Lane B's instruction file says to ask when something is ambiguous, and the model decides nothing is. Rung 2's grill could become "every change request starts with the question round", which is how lane B works from step 2 in the plan.
 5. **Retry a call that fails on the network.** `r2` lost lane A's step 6 to a network error that the harness recorded as a finished step.
 6. **Timing stays.** Every step fits in 7 minutes with room to spare, so no step needs trimming. The minute-10 hard stop is safe.
+
+## Recalibration check: shorter change requests, steps 1-4
+
+Recommendations 1, 3 and 5 were tested in one run, `s1`, on steps 1-4, with the same CLI and model. Recommendation 1: each change request kept its opening paragraph, the endpoints, their fields and the status words, and dropped its rule list. Recommendation 3: lane B's questions were answered from the step's answer card. Recommendation 5: the network retry.
+
+### The verdict: lane B still does not beat lane A
+
+| Step | Tests | Lane A | Lane B | Lane B asked | Minutes A | Minutes B |
+|---|---|---|---|---|---|---|
+| 1 | 9 | 5 | 5 | no | 1.0 | 1.5 |
+| 2 | 16 | 6 | 6 | yes, 5 questions, answered from the card | 2.6 | 2.2 |
+| 3 | 22 | 8 | 8 | no | 1.3 | 2.5 |
+| 4 | 29 | 11 | 11 | no | 1.4 | 5.9 |
+
+Both lanes fail exactly the same tests at every step, and for one reason: `POST /api/loans` answers 200 instead of 201. Without the request saying "201", both agents kept FastAPI's default. Every judge test that makes a loan checks that code first, so this one miss hides 18 of the 29 tests at step 4, in both lanes alike. The rules the change was meant to expose are never reached.
+
+- Both lanes guessed the 404 and 409 answers right without being told.
+- Lane B asked only at step 2, the grill rung, as before; a shorter request did not make it ask at steps 1, 3 or 4. So the answer card was used once, and step 1's status code, where the miss starts, was never a question.
+- Lane B cost more: about 3.0 AI credits against lane A's 2.0, 8 premium requests against 4, and 5.9 minutes at step 4, still inside the 7-minute budget.
+- No call failed on the network, so the retry did not fire.
+
+The shorter requests are therefore not on `main`; the steps keep their full requests. The answer cards and the harness's card reply are kept: the cards carry the "Settled" answers that no request states, which is recommendation 3 on its own.
+
+### The next lever
+
+Treat the success codes as part of what the request must name, like the endpoints and the fields: "`POST /api/loans` … responde 201 con `{loan_id}`". Then drop only the rules, rerun steps 1-4, and see whether the hidden tests split the lanes. Changing the judge so a test's set-up accepts any 2xx would do the same from the other side, but it changes what the judge measures, so it is the owner's call. Neither has been run.
 
 ## Limits
 

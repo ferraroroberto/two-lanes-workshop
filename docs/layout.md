@@ -12,7 +12,8 @@ two-lanes-workshop/
       step0/           step 0's contract tests, which need no password
     dryrun/            Copilot CLI harness
   starter/             the app both workshop lanes start from (never edited live)
-  steps/01 ... 07/     change-request.{es,en}.md, prompt-a.es.md, prompt-b.es.md, rung/, slide.json
+  steps/01 ... 07/     change-request.{es,en}.md, prompt-a.es.md, prompt-b.es.md, answer-card.{es,en}.md,
+                       rung/, slide.json
                        and rung-addition.md from step 2 (steps/README.md)
   vault/               encrypted zips (judge, rescue, solutions)
   deck/                slideshow.html (EN) and slideshow_es.html, their data and scripts; assets/ for illustrations

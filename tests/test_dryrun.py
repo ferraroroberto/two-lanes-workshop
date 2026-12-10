@@ -9,7 +9,7 @@ import pytest
 
 from src.workshop import setup_command
 from src.workshop.dryrun import copilot, run
-from src.workshop.dryrun.copilot import ACCEPT, UNKNOWN, Call, Prompt
+from src.workshop.dryrun.copilot import GO_AHEAD, UNKNOWN, Call, Prompt
 from src.workshop.dryrun.records import load_json
 from src.workshop.lanes import git
 from src.workshop.shop import WorkshopError
@@ -22,8 +22,9 @@ class Killed(Exception):
 class FakeAgent:
     """Edits the lane a little and reports cumulative session usage, as the CLI does."""
 
-    def __init__(self, kill_at: Optional[str] = None) -> None:
-        self.kill_at = kill_at
+    def __init__(self, kill_at: Optional[str] = None, ask_at: tuple[str, ...] = (),
+                 offline_at: Optional[str] = None) -> None:
+        self.kill_at, self.ask_at, self.offline_at = kill_at, ask_at, offline_at
         self.calls: list[tuple[str, Prompt]] = []
         self.totals: dict[str, int] = {}
 
@@ -32,6 +33,13 @@ class FakeAgent:
         if name == self.kill_at:
             raise Killed(name)
         self.calls.append((name, prompt))
+        if name == self.offline_at:
+            (folder / f"{name}.stderr.txt").write_text("Error: Failed to load models\n", encoding="utf-8")
+            return Call(name=name, session_sent=prompt.session, session_reported=None, seconds=13.0,
+                        exit_code=1, timed_out=False, usage=dict.fromkeys(copilot.USAGE_FIELDS, UNKNOWN))
+        if name in self.ask_at:
+            message = {"type": "assistant.message", "data": {"content": "1. ¿Se puede reservar dos veces?"}}
+            (folder / f"{name}.events.jsonl").write_text(json.dumps(message) + "\n", encoding="utf-8")
         (lane / f"{name}.txt").write_text(prompt.text, encoding="utf-8")
         total = self.totals.get(prompt.session, 0) + 2
         self.totals[prompt.session] = total
@@ -80,7 +88,7 @@ def test_lane_a_keeps_one_session_and_lane_b_gets_a_new_one_per_step(isolated: P
     lane_b = [(name, prompt) for name, prompt in agent.calls if name.startswith("b-")]
     assert [name for name, _ in lane_b] == ["b-01.questions", "b-01", "b-02.questions", "b-02"]
     assert [p.resume for _, p in lane_b] == [False, True, False, True]
-    assert lane_b[1][1].text == ACCEPT and not any(p.autopilot for _, p in lane_b)
+    assert lane_b[1][1].text == GO_AHEAD and not any(p.autopilot for _, p in lane_b)
     assert lane_b[0][1].session == lane_b[1][1].session != lane_b[2][1].session
 
     for number in ("1", "2"):
@@ -95,6 +103,36 @@ def test_lane_a_keeps_one_session_and_lane_b_gets_a_new_one_per_step(isolated: P
     assert record["steps"]["2"]["b"]["usage"]["premium_requests"] == 4
     # Lane B's diff holds the agent's work, not the rung it was given.
     assert ".github/copilot-instructions.md" not in (isolated / "runs" / "t" / "b-01.diff").read_text(encoding="utf-8")
+
+
+def test_lane_b_questions_are_answered_from_the_step_card(isolated: Path) -> None:
+    agent = FakeAgent(ask_at=("b-02.questions",))
+    assert run.dry_run(_options(isolated, "1-2"), agent=agent) == 0
+
+    replies = {name: prompt.text for name, prompt in agent.calls if name in ("b-01", "b-02")}
+    assert replies["b-01"] == GO_AHEAD, "a round with no question gets no card"
+    assert replies["b-02"].startswith(run.step_text(2, "answer-card.es.md"))
+    record = load_json(isolated / "runs" / "t" / "run.json")
+    assert [record["steps"][n]["b"]["asked"] for n in ("1", "2")] == [False, True]
+
+
+def test_a_call_lost_to_the_network_is_tried_once_more(isolated: Path) -> None:
+    agent = FakeAgent(offline_at="a-01")
+    assert run.dry_run(_options(isolated, "1"), agent=agent) == 0
+
+    names = [name for name, _ in agent.calls if name.startswith("a-")]
+    assert names == ["a-01", "a-01.retry"]
+    step = load_json(isolated / "runs" / "t" / "run.json")["steps"]["1"]["a"]
+    assert step["same_session"] and step["calls"][0]["exit_code"] == 0
+    assert step["calls"][0]["retry_of"]["error"] == "Error: Failed to load models"
+
+
+def test_a_failure_that_is_not_the_network_is_not_retried(tmp_path: Path) -> None:
+    failed = Call(name="x", session_sent="s", session_reported="s", seconds=1, exit_code=1, timed_out=False)
+    (tmp_path / "x.stderr.txt").write_text("Error: something else\n", encoding="utf-8")
+    assert copilot.network_error(failed, tmp_path) is None
+    (tmp_path / "x.stderr.txt").write_text("Copilot could not connect to the Copilot API\n", encoding="utf-8")
+    assert copilot.network_error(failed, tmp_path) == "Copilot could not connect to the Copilot API"
 
 
 def test_a_killed_run_continues_without_redoing_finished_work(isolated: Path) -> None:

@@ -20,8 +20,11 @@ from src.workshop.shop import NO_WINDOW, WorkshopError
 MODEL_ID = "mai-code-2-flash"
 #: Premium requests per model call for MODEL_ID, measured by the same probe.
 MULTIPLIER = 1.0
-#: Lane B's whole answer to its own question round, as a participant in a hurry gives it.
-ACCEPT = "acepto tus recomendaciones"
+#: Lane B's reply when its first call asked nothing: the person lets it carry on.
+GO_AHEAD = "Adelante, construye."
+#: Stderr lines that mean the call never reached the model, so trying once more is fair.
+NETWORK_ERRORS = ("could not connect", "failed to load models", "econnreset", "etimedout", "enotfound",
+                  "network error", "socket hang up")
 UNKNOWN = "unknown"
 
 #: The usage file's session totals, by the name the run records them under.
@@ -50,6 +53,8 @@ class Call:
     exit_code: Optional[int]
     timed_out: bool
     usage: dict[str, object] = field(default_factory=dict)
+    #: The attempt this call repeated after a network error, as recorded.
+    retry_of: Optional[dict[str, object]] = None
 
 
 def command(prompt: Prompt, *, model: str, share: Path, usage: Path) -> list[str]:
@@ -92,6 +97,51 @@ def reported_session(events: Path) -> Optional[str]:
         if isinstance(event, dict) and event.get("type") == "result" and event.get("sessionId"):
             found = str(event["sessionId"])
     return found
+
+
+def last_message(events: Path) -> str:
+    """The text of the agent's last message in the call, or "" when it said nothing."""
+    text = ""
+    try:
+        lines = events.read_text(encoding="utf-8", errors="replace").splitlines()
+    except FileNotFoundError:
+        return text
+    for line in lines:
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(event, dict) and event.get("type") == "assistant.message":
+            content = (event.get("data") or {}).get("content")
+            if isinstance(content, str) and content.strip():
+                text = content
+    return text
+
+
+def asks_questions(message: str) -> bool:
+    """Whether a message puts a question to the person, in Spanish or English punctuation."""
+    return "¿" in message or any(line.rstrip().endswith("?") for line in message.splitlines())
+
+
+def reply(message: str, card: str) -> str:
+    """What the person types back: the step's answer card when asked, otherwise a go-ahead.
+
+    In the room the person reads the answers off the card; they never volunteer it unasked.
+    """
+    if not asks_questions(message):
+        return GO_AHEAD
+    return f"{card.strip()}\n\nCon estas respuestas, construye."
+
+
+def network_error(done: Call, folder: Path) -> Optional[str]:
+    """The stderr line showing that a failed call never got through, or None."""
+    if done.timed_out or done.exit_code in (0, None):
+        return None
+    try:
+        lines = (folder / f"{done.name}.stderr.txt").read_text(encoding="utf-8", errors="replace").splitlines()
+    except FileNotFoundError:
+        return None
+    return next((line.strip() for line in lines if any(mark in line.lower() for mark in NETWORK_ERRORS)), None)
 
 
 def read_usage(path: Path) -> dict[str, object]:

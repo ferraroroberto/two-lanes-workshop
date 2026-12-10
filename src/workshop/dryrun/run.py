@@ -1,7 +1,8 @@
 """Drive both workshop lanes through the steps on the Copilot CLI and record every number.
 
 Lane A keeps one session for the whole run, on autopilot. Lane B gets its rung, then a new
-session per step: the question round, then "acepto tus recomendaciones". After each step:
+session per step: the question round, then the person's reply, read off the step's answer
+card when the agent asked something. After each step:
 the diff per lane, the judge, the time and the usage. `run.json` is saved after every phase,
 so a killed run continues where it stopped (docs/dry-run.md).
 """
@@ -17,7 +18,7 @@ from typing import Callable, Optional
 
 from scripts.vault_material import passwords_file, read_passwords
 from src.workshop.dryrun import copilot
-from src.workshop.dryrun.copilot import ACCEPT, MULTIPLIER, UNKNOWN, Call, Prompt
+from src.workshop.dryrun.copilot import MULTIPLIER, UNKNOWN, Call, Prompt
 from src.workshop.dryrun.records import RUNS, load_json, save_json, save_text
 from src.workshop.judge.command import judge, load_results
 from src.workshop.judge.model import PASSED
@@ -124,8 +125,22 @@ class DryRun:
         self.save()
 
     def ask(self, prompt: Prompt, name: str, lane: str) -> Call:
+        """One call, tried once more when it failed on the network before doing any work."""
+        done = self._send(prompt, name, lane)
+        error = copilot.network_error(done, self.folder)
+        if error is None:
+            return done
+        log.warning("⚠️ %s: network error (%s); trying once more", name, error)
+        # A session the failed call already opened is resumed, never opened a second time.
+        again = Prompt(text=prompt.text, session=prompt.session, autopilot=prompt.autopilot,
+                       resume=prompt.resume or done.session_reported == prompt.session)
+        retried = self._send(again, f"{name}.retry", lane)
+        retried.retry_of = {**asdict(done), "error": error}
+        return retried
+
+    def _send(self, prompt: Prompt, name: str, lane: str) -> Call:
         env = copilot.isolated_env(self.shop.home / "copilot-profile", self.shop.venv)
-        log.info("ℹ️ %s: sending %s", name, "the reply" if prompt.text == ACCEPT else "the prompt")
+        log.info("ℹ️ %s: sending %s", name, "the reply" if prompt.resume and lane == "b" else "the prompt")
         done = self.agent(prompt, name=name, lane=self.shop.lane(lane), folder=self.folder, env=env,
                           model=self.record["model"], timeout=self.options.timeout_s)
         state = "timed out" if done.timed_out else f"exit {done.exit_code}"
@@ -178,13 +193,16 @@ class DryRun:
         session = str(uuid.uuid4())
         questions = self.ask(Prompt(text=step_text(number, "prompt-b.es.md"), session=session, resume=False,
                                     autopilot=False), f"b-{number:02d}.questions", "b")
-        build = self.ask(Prompt(text=ACCEPT, session=session, resume=True, autopilot=False), f"b-{number:02d}", "b")
+        message = copilot.last_message(self.folder / f"{questions.name}.events.jsonl")
+        answer = copilot.reply(message, step_text(number, "answer-card.es.md"))
+        build = self.ask(Prompt(text=answer, session=session, resume=True, autopilot=False), f"b-{number:02d}", "b")
         earlier = {self.record["steps"][str(n)].get("b", {}).get("session") for n in range(1, number)
                    if str(n) in self.record["steps"]}
         diff, commit = self.close(number, "b", step["rung"])
         step["b"] = {"done": True, "calls": [asdict(questions), asdict(build)],
                      "seconds": round(questions.seconds + build.seconds, 1), "usage": build.usage,
-                     "session": session, "new_session": session not in earlier
+                     "asked": copilot.asks_questions(message), "session": session,
+                     "new_session": session not in earlier
                      and questions.session_reported == session and build.session_reported == session,
                      "diff": diff, "commit": commit}
         self.save()

@@ -1,6 +1,6 @@
 # API contract
 
-What the tool library app must do at the end of each step. The judge tests this document and nothing else, and each change request states its own step's part of it. Step 0 is the untouched starter in `starter/`.
+What the tool library app must do at the end of each step. The judge tests this document and nothing else, and each change request states its own step's part of it, without the "Settled" answers. The step's answer card (`steps/NN/answer-card.{es,en}.md`) carries those too, as the person in the room gives them. Step 0 is the untouched starter in `starter/`.
 
 A rule added at one step holds in every later step, unless a later step changes it.
 

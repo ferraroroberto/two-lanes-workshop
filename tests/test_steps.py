@@ -49,7 +49,8 @@ def _fenced(text: str) -> list[str]:
 @pytest.mark.parametrize("step", NUMBERS)
 def test_every_step_folder_holds_every_file(step: int) -> None:
     folder = _folder(step)
-    expected = ["change-request.es.md", "change-request.en.md", "prompt-a.es.md", "prompt-b.es.md", "slide.json"]
+    expected = ["change-request.es.md", "change-request.en.md", "prompt-a.es.md", "prompt-b.es.md", "slide.json",
+                "answer-card.es.md", "answer-card.en.md"]
     expected += ["rung-addition.md"] if step > 1 else []
     assert [name for name in expected if not (folder / name).is_file()] == []
     assert (folder / "rung" / INSTRUCTIONS).is_file()
