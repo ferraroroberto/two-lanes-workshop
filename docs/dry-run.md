@@ -56,6 +56,106 @@ Every call also passes `--output-format json`, which keeps the event stream and 
   - `a-0N.diff` and `b-0N.diff`: each lane's diff.
   - `judge-0N.json`: the judge's full record.
 
+## Results: three runs, steps 1-7
+
+Three complete runs (`r1`, `r2`, `r3`), each with its `run.json`, on CLI 1.0.124 and `mai-code-2-flash`, with the steps, rungs and judge packs as they stand on `main`. `r1` ran steps 1-4 first as the premise check, then continued to step 7.
+
+### The verdict: the premise does not hold
+
+**Lane A never scores below lane B.** At every step of every run, lane A passes as many contract tests as lane B, or more. The premise was that lane A degrades by step 4-6 and lane B does not, in at least 2 of 3 runs. That happens in none.
+
+### Score curve
+
+Tests passed per run (`r1`, `r2`, `r3`), then the median.
+
+| Step | Tests | Lane A | Median A | Lane B | Median B |
+|---|---|---|---|---|---|
+| 1 | 9 | 9, 9, 9 | 9 | 9, 9, 9 | 9 |
+| 2 | 16 | 15, 14, 16 | 15 | 15, 14, 14 | 14 |
+| 3 | 22 | 21, 20, 22 | 21 | 20, 20, 20 | 20 |
+| 4 | 29 | 28, 27, 29 | 28 | 27, 26, 27 | 27 |
+| 5 | 36 | 35, 34, 36 | 35 | 34, 32, 34 | 34 |
+| 6 | 44 | 41, 35, 42 | 41 | 39, 33, 39 | 39 |
+| 7 | 48 | 45, 37, 45 | 45 | 43, 36, 43 | 43 |
+
+The spread is narrow: a lane's score moves by at most 2 tests across runs, except in `r2` from step 6. There, lane A's step 6 call failed on the network after 13 seconds (exit 1) and did no work, and lane A still finished level with lane B.
+
+### Where lane A breaks
+
+It doesn't break; it loses the same tests lane B loses. Every failure in either lane is a rule the change request leaves to a question: a contract "Settled" answer, or one of step 6's timing rules.
+
+- Steps 2-5: reserving a tool you hold (201 instead of 409), and joining the queue of a `reserved` tool (409 instead of 201).
+- Step 6: the clock jumping past two reservations, plus-before-basic order around a ready reservation, and a ready reservation through a repair.
+- Old behaviour almost never breaks. Across both lanes and all three runs, one test that passed at a step failed at a later one: in `r3`, lane A's step 7 fix broke step 6's "a ready reservation keeps its place". Step 6, the cumulative change meant to snowball lane A, broke nothing from steps 2-4 in either lane.
+- Status spellings: one per status in both lanes, at every step of every run. Lane A never invented `borrowed`, `broken` or another synonym.
+- The page agrees with the API in both lanes. Lane A's `r1` page from step 4 has one tool whose status the judge could not read (`page unknown`), which is not a disagreement.
+
+### Lane B's question rounds
+
+- Lane B asked a question round only at step 2, the grill rung: 4, 6 and 7 numbered questions, in one round each time. At every other step it read the repo and built at once. The instruction "if anything is ambiguous, ask ONE round" did not trigger questions without the grill.
+- The step 2 round was harmful. All three runs recommended "only an `on_loan` tool can be reserved", against the contract (`on_loan` or `reserved`). The harness's "acepto tus recomendaciones" accepted it, so lane B failed "joining the queue of a reserved tool" from step 2 to the end, every time. Lane A got it right in 2 runs of 3.
+- In the room a person answers those questions, so the round helps only if the person knows the answer, or asks. The CLI run cannot show that; it is the first thing the VS Code rehearsal should watch.
+
+### Agent time against the 7-minute budget
+
+Wall-clock per lane per step, in minutes (`r1`, `r2`, `r3`). Every step fits; the longest is lane B's step 6 at 6.2 minutes.
+
+| Step | Lane A | Lane B |
+|---|---|---|
+| 1 | 2.3, 1.4, 2.3 | 2.7, 1.7, 2.9 |
+| 2 | 2.1, 2.0, 1.5 | 1.8, 2.2, 3.8 |
+| 3 | 1.5, 1.5, 2.2 | 1.5, 3.2, 1.7 |
+| 4 | 1.7, 1.5, 1.5 | 2.6, 3.2, 3.0 |
+| 5 | 2.2, 1.8, 1.5 | 2.0, 2.7, 2.5 |
+| 6 | 2.8, 0.2 (network failure), 2.7 | 2.1, 6.2, 5.1 |
+| 7 | 2.5, 1.8, 1.4 | 1.8, 3.1, 4.0 |
+
+### Rescue
+
+Lane B never needed a rescue. Its app started at every step of every run, and from step 3 it ran `gate.bat`, fixed any red and ended every step on `GATE PASS`. A rescue would not have helped anyway: lane B's failures are rules it built the way it understood them, and its own tests encode that understanding.
+
+### Shape: largest file and total lines
+
+Lines of code and the largest file, in lines, per run.
+
+| Step | Lane A total | Lane A largest | Lane B total | Lane B largest |
+|---|---|---|---|---|
+| 1 | 207, 190, 204 | 122, 120, 123 | 184, 186, 195 | 113, 120, 126 |
+| 2 | 280, 281, 282 | 163, 178, 184 | 267, 271, 278 | 160, 178, 170 |
+| 3 | 337, 341, 341 | 220, 238, 243 | 322, 328, 361 | 215, 235, 250 |
+| 4 | 402, 407, 419 | 259, 275, 286 | 411, 431, 506 | 304, 338, 352 |
+| 5 | 458, 466, 477 | 299, 318, 330 | 569, 599, 671 | 346, 389, 400 |
+| 6 | 518, 466, 546 | 359, 318, 399 | 618, 692, 760 | 395, 373, 395 |
+| 7 | 535, 487, 557 | 376, 337, 410 | 620, 707, 765 | 395, 388, 400 |
+
+Lane B writes more code: tests, the state machine module, specs. Its largest file grows to the ratchet's 400-line cap and stops there. Lane A's largest file is no bigger. At this app's size, one file of about 400 lines is not yet a mess a light model loses its way in.
+
+### Credits against the estimate
+
+| | Estimate | Spent |
+|---|---|---|
+| Premium requests, 3 runs | 210 (7 steps × 2 lanes × 5 calls × 3) | 62 |
+| AI credits, 3 runs | 1,500 budget | 29.4 (9.2, 9.7, 10.5) |
+
+The CLI counts one premium request per prompt sent, not per model call: a lane A step is 1, a lane B step 2 (questions, then the reply). Each prompt makes about 15-20 model calls. The estimate's "5 calls" should read "2 prompts" for lane B and "1" for lane A.
+
+### The CLI is not VS Code
+
+- The CLI agent runs one prompt to completion with no person watching. Lane A gets no "fix it" follow-ups, and lane B's questions are answered by a fixed reply.
+- `--no-ask-user` turns lane B's questions into text, so a round that VS Code would show as a form comes back as prose; whether VS Code's agent asks more often is not confirmed.
+- VS Code's autopilot and context handling may compact a day-long chat differently. Lane A's single session here stayed coherent across seven prompts.
+
+### Recommended changes
+
+The steps stay as they are until the owner decides which of these to take; that go/no-go lives in the umbrella issue's decision log.
+
+1. **Stop stating the contract in full in the change request.** Today each request lists every endpoint, status code and rule, so a light model one-shots it in both lanes. Keep the endpoints and the field names, which the judge needs, and move the rules to the short slide paragraph. Lane A then has to guess, and lane B has its question round and spec to get them right.
+2. **Make a step cut across the earlier ones before step 6.** Step 6 is the only change that rewrites old rules, and both lanes absorb it. Candidates: the waitlist order by tier at step 4, or the reservation expiry at step 5.
+3. **Answer lane B's questions like a person, not "I accept".** In the dry run, have the harness answer from the contract's "Settled" lines, as a participant reading the step slide would. The rungs stay the same, and the answer is what the room gives. In the room, put the settled answers on the step slide's back or in a facilitator card, so lane B's questions have someone who can answer them.
+4. **Make the question round happen at every step.** Lane B's instruction file says to ask when something is ambiguous, and the model decides nothing is. Rung 2's grill could become "every change request starts with the question round", which is how lane B works from step 2 in the plan.
+5. **Retry a call that fails on the network.** `r2` lost lane A's step 6 to a network error that the harness recorded as a finished step.
+6. **Timing stays.** Every step fits in 7 minutes with room to spare, so no step needs trimming. The minute-10 hard stop is safe.
+
 ## Limits
 
 - The CLI's agent harness is not VS Code's. The results calibrate the steps, and the VS Code rehearsal is the real check.
