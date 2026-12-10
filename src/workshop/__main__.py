@@ -19,7 +19,7 @@ from src.workshop.shop import (
 log = logging.getLogger("workshop")
 
 #: Commands already named, so a wrapper or a note that calls one gets a plain answer.
-NOT_BUILT = {"judge": "score both workshop lanes for a step", "selfcheck": "check that this laptop is ready"}
+NOT_BUILT = {"selfcheck": "check that this laptop is ready"}
 
 
 def _setup(shop: Workshop, args: argparse.Namespace) -> int:
@@ -46,6 +46,12 @@ def _bug(shop: Workshop, args: argparse.Namespace) -> int:
     return replay_both(shop)
 
 
+def _judge(shop: Workshop, args: argparse.Namespace) -> int:
+    from src.workshop.judge.command import judge
+
+    return judge(shop, args.step, explain=args.explain)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="workshop", description="Two Lanes workshop commands.")
     commands = parser.add_subparsers(dest="command", required=True, metavar="command")
@@ -65,6 +71,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     bug = commands.add_parser("bug", help="replay the step 7 scenario in both lanes")
     bug.set_defaults(run=_bug)
+
+    judge = commands.add_parser("judge", help="score both workshop lanes for a step")
+    judge.add_argument("step", help="step number, 0 to 7, or 'final'")
+    judge.add_argument("--explain", action="store_true", help="also write judge-N.md with a prompt for a read-only chat")
+    judge.set_defaults(run=_judge)
 
     for name, purpose in NOT_BUILT.items():
         pending = commands.add_parser(name, help=f"{purpose} (not built yet)")

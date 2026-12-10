@@ -98,6 +98,13 @@ trees   = true
 
 [dead_code_ratchet]
 enabled = true
+# Judge pack tests are read by name, not imported: the judge runs `step_*.py` files through pytest,
+# and pytest calls the judge plugin's hook methods by name.
+allow   = [
+    "src/workshop/judge/step0/step_*.py:test_*",
+    "tests/fixtures/judge/pack/step_*.py:test_*",
+    "src/workshop/judge/runner.py:_Judging.pytest_*",
+]
 
 # no-window: the CLI spawns git, pip and the apps on Windows. no-drive-path: the repo runs
 # from wherever a participant clones it. subprocess-timeout: a hung spawn stalls the room.

@@ -15,6 +15,7 @@ flowchart LR
         laneA["lane A<br/>vibes"]
         laneB["lane B<br/>one rung per step"]
         keys["entered passwords"]
+        results["results.jsonl<br/>every judge run"]
         lanevenv["shared .venv<br/>the app's packages"]
     end
 
@@ -37,6 +38,7 @@ flowchart LR
     judge -->|runs and scores| laneA
     judge -->|runs and scores| laneB
     judge -->|score line, pasted by phone| board
+    judge --> results
     source --> build
     build -->|zips| vault
     dryrun -->|drives| laneA

@@ -9,6 +9,7 @@ two-lanes-workshop/
   src/workshop/        the CLI package, run as `python -m src.workshop <command>`
                        (setup, rung, judge, rescue, bug, selfcheck)
     judge/             runner, page check, metrics, summary sentences
+      step0/           step 0's contract tests, which need no password
     dryrun/            Copilot CLI harness
   starter/             the app both workshop lanes start from (never edited live)
   steps/01 ... 07/     change-request.{es,en}.md, prompt-a.es.md, prompt-b.es.md, rung/, slide.json
@@ -27,7 +28,7 @@ two-lanes-workshop/
 - A new command: a subcommand of the one entry point in `src/workshop/`, plus its one-line `.bat` wrapper at the root.
 - Judge and dry-run code: their subpackages under `src/workshop/`.
 - Facilitator tooling that participants never run: `scripts/`.
-- Tests: `tests/`, mirroring what they test. The starter's own tests stay inside the starter, because they travel with it into both workshop lanes.
+- Tests: `tests/`, mirroring what they test, with their sample data under `tests/fixtures/`. The starter's own tests stay inside the starter, because they travel with it into both workshop lanes.
 - Anything a workshop lane receives: `starter/` or a step's `rung/` folder, never `src/`.
 - The workshop lanes themselves live under the participant's user folder, outside the clone, with their shared `.venv` and the typed vault passwords beside them ([lanes.md](lanes.md)).
 

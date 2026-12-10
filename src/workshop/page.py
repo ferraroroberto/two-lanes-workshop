@@ -9,12 +9,21 @@ from html.parser import HTMLParser
 from typing import Optional
 
 STATUSES = ("available", "on_loan", "reserved", "damaged", "under_repair")
-#: The spellings an unguided lane invents, mapped to the contract's word.
+#: The spellings an unguided lane invents, mapped to the contract's word. The Spanish ones
+#: are there because both lanes are prompted in Spanish.
 SYNONYMS = {
     "borrowed": "on_loan", "loaned": "on_loan", "checked_out": "on_loan", "out": "on_loan",
-    "broken": "damaged", "in_repair": "under_repair", "maintenance": "under_repair",
+    "lent": "on_loan", "in_use": "on_loan", "prestado": "on_loan", "prestada": "on_loan",
+    "en_préstamo": "on_loan",
+    "on_hold": "reserved", "booked": "reserved", "reservado": "reserved", "reservada": "reserved",
+    "broken": "damaged", "needs_repair": "damaged", "dañado": "damaged", "dañada": "damaged",
+    "roto": "damaged", "rota": "damaged",
+    "in_repair": "under_repair", "maintenance": "under_repair", "repairing": "under_repair",
+    "in_maintenance": "under_repair", "en_reparación": "under_repair", "en_reparacion": "under_repair",
+    "disponible": "available", "in_stock": "available",
 }
-_TWO_WORDS = ("on loan", "under repair", "checked out", "in repair")
+_TWO_WORDS = ("on loan", "under repair", "checked out", "in repair", "in use", "on hold", "needs repair",
+              "in stock", "in maintenance", "en préstamo", "en reparación", "en reparacion")
 #: Their words are actions ("Borrow", "Report damaged"), not the tool's status.
 _CONTROLS = ("a", "button", "select", "script", "style")
 
@@ -67,5 +76,5 @@ def row_status(row: str, tool_name: str) -> Optional[str]:
     text = row.lower().replace(tool_name.lower(), " ")
     for phrase in _TWO_WORDS:
         text = text.replace(phrase, phrase.replace(" ", "_"))
-    found = {status for word in re.findall(r"[a-z_]+", text) if (status := canonical(word))}
+    found = {status for word in re.findall(r"[^\W\d]+", text) if (status := canonical(word))}
     return found.pop() if len(found) == 1 else None

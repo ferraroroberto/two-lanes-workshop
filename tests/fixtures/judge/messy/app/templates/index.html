@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tools</title>
+</head>
+<body>
+  <h1>Tools</h1>
+  <table>
+    {% for row in rows %}
+    <tr{% if row.shown in ['borrowed', 'Loaned', 'out'] %} class="busy"{% endif %}>
+      <td>{{ row.name }}</td><td>{{ row.price }} €</td><td>{{ row.shown }}</td>
+      <td><button>Borrow</button></td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

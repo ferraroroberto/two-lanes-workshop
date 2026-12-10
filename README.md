@@ -10,7 +10,7 @@ An in-person, hands-on workshop. Each participant runs two GitHub Copilot sessio
 
 A hidden judge scores both lanes after each step, and the room watches the difference on a shared scoreboard.
 
-**Status:** the repo holds the starter app, its API contract, the gate and the commands `setup`, `rung`, `rescue` and `bug`. The judge, the self-check, the steps and the vault zips are not built yet; the [open issues](https://github.com/ferraroroberto/two-lanes-workshop/issues) hold the build plan.
+**Status:** the repo holds the starter app, its API contract, the gate and the commands `setup`, `rung`, `rescue`, `bug` and `judge`. The self-check, the steps, the judge packs for steps 1 to 7 and the vault zips are not built yet; the [open issues](https://github.com/ferraroroberto/two-lanes-workshop/issues) hold the build plan.
 
 ## Participant quick start
 
@@ -59,6 +59,7 @@ It runs every stage, even after a failure, and ends with `GATE-RESULT: PASS` or 
 
 - [Starter](starter/README.md): the tool library app both workshop lanes start from.
 - [API contract](docs/api-contract.md): what the app must do at the end of each step.
+- [Judge](docs/judge.md): what `judge.bat` measures and how it scores; the [score line](docs/score-line.md) it prints.
 - [Workshop lanes](docs/lanes.md): what `setup.bat` creates and the VS Code settings of each lane.
 - [Layout](docs/layout.md): where each kind of file goes.
 - [Glossary](GLOSSARY.md): the words this repo uses.

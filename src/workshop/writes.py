@@ -37,3 +37,11 @@ def put_text(path: Path, text: str) -> None:
 def copy_folder(source: Path, target: Path, *, leave_out: tuple[str, ...]) -> None:
     # runtime-write-exempt: refused above when it is inside the clone
     shutil.copytree(source, _outside_the_clone(target), ignore=shutil.ignore_patterns(*leave_out))
+
+
+def append_line(path: Path, line: str) -> None:
+    """Add one line to a record file, creating it the first time."""
+    make_folder(path.parent)
+    # runtime-write-exempt: refused above when it is inside the clone
+    with _outside_the_clone(path).open("a", encoding="utf-8") as record:
+        record.write(line + "\n")
