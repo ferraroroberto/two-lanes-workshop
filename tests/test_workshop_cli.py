@@ -43,11 +43,6 @@ def test_a_wrong_password_fails_plainly_and_is_not_stored(
     assert not (shop.lane("b") / "app").exists()
 
 
-@pytest.mark.parametrize("command", cli.NOT_BUILT)
-def test_a_command_not_built_yet_is_registered_and_never_passes(command: str) -> None:
-    assert cli.main([command, "3", "--explain"]) == 3
-
-
 def test_each_wrapper_is_one_line_that_calls_its_command() -> None:
     for command in WRAPPERS:
         lines = (CLONE_ROOT / f"{command}.bat").read_text(encoding="utf-8").splitlines()

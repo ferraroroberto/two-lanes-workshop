@@ -6,6 +6,7 @@ Read it the night before and keep it open on the day. English throughout; the li
 - [What to say](#what-to-say)
 - [The step loop](#the-step-loop)
 - [Failure playbook](#failure-playbook)
+- [A week before](#a-week-before)
 - [Night-before checklist](#night-before-checklist)
 - [The deck](#the-deck)
 - [Vault](#vault)
@@ -115,6 +116,12 @@ Step by step:
 | `setup.bat` stops on a commit | A global git hook rejected the lane's first commit; the message on screen is the hook's. |
 | `judge.bat` refuses the password | Check the step number against the slide. A password opens only its own step. |
 | The scoreboard refuses a line | Paste both lines, as copied. If the clipboard failed, copy them from the screen. |
+
+## A week before
+
+- [ ] Prepare the facilitation-suite feedback form that takes the self-check result: one text field, plus how you will know who sent it.
+- [ ] Send [the pre-work email](prework-email.md) with the date, the deadline and the form's link.
+- [ ] Read what comes back. Anything other than `READY` gets a reply before the day; the [pre-work guide](prework.md#if-a-line-fails) says what each line needs.
 
 ## Night-before checklist
 

@@ -1,6 +1,6 @@
 """The one entry point: parses the command and turns its outcome into an exit code.
 
-0 done, 1 failed, 2 wrong usage, 3 not confirmed (or a command not built yet).
+0 done, 1 failed, 2 wrong usage, 3 not confirmed.
 """
 from __future__ import annotations
 
@@ -9,18 +9,9 @@ import logging
 import sys
 from typing import Optional
 
-from src.workshop.shop import (
-    EXIT_NOT_CONFIRMED,
-    Workshop,
-    WorkshopError,
-    default_workshop,
-)
+from src.workshop.shop import Workshop, WorkshopError, default_workshop
 
 log = logging.getLogger("workshop")
-
-#: Commands already named, so a wrapper or a note that calls one gets a plain answer.
-NOT_BUILT = {"selfcheck": "check that this laptop is ready"}
-
 
 def _setup(shop: Workshop, args: argparse.Namespace) -> int:
     from src.workshop.setup_command import setup
@@ -52,6 +43,12 @@ def _judge(shop: Workshop, args: argparse.Namespace) -> int:
     return judge(shop, args.step, explain=args.explain)
 
 
+def _selfcheck(shop: Workshop, args: argparse.Namespace) -> int:
+    from src.workshop.selfcheck import selfcheck
+
+    return selfcheck(shop)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="workshop", description="Two Lanes workshop commands.")
     commands = parser.add_subparsers(dest="command", required=True, metavar="command")
@@ -77,10 +74,8 @@ def build_parser() -> argparse.ArgumentParser:
     judge.add_argument("--explain", action="store_true", help="also write judge-N.md with a prompt for a read-only chat")
     judge.set_defaults(run=_judge)
 
-    for name, purpose in NOT_BUILT.items():
-        pending = commands.add_parser(name, help=f"{purpose} (not built yet)")
-        pending.add_argument("rest", nargs=argparse.REMAINDER)
-        pending.set_defaults(run=None)
+    selfcheck = commands.add_parser("selfcheck", help="check that this laptop is ready")
+    selfcheck.set_defaults(run=_selfcheck)
     return parser
 
 
@@ -96,9 +91,6 @@ def _configure_output() -> None:
 def main(argv: Optional[list[str]] = None) -> int:
     _configure_output()
     args = build_parser().parse_args(argv)
-    if args.run is None:
-        log.warning("⚠️ '%s' is not built yet.", args.command)
-        return EXIT_NOT_CONFIRMED
     try:
         return args.run(default_workshop(), args)
     except WorkshopError as exc:

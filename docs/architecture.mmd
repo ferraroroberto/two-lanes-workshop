@@ -18,12 +18,15 @@ flowchart LR
         laneB["lane B<br/>one rung per step"]
         keys["entered passwords"]
         results["results.jsonl<br/>every judge run"]
+        usersettings["VS Code and git settings"]
         lanevenv["shared .venv<br/>the app's packages"]
     end
 
     source["facilitator/source<br/>(git-ignored)"]
     runs["dryrun/runs<br/>(git-ignored)"]
     board["facilitation-suite<br/>scoreboard"]
+    form["facilitation-suite<br/>feedback form"]
+    ready["selfcheck-result.txt<br/>(git-ignored)"]
 
     starter -->|setup| laneA
     starter -->|setup| laneB
@@ -33,6 +36,10 @@ flowchart LR
     cli -->|bug replays| laneA
     cli -->|bug replays| laneB
     steps -->|rung| laneB
+    cli -->|selfcheck starts| starter
+    cli -->|selfcheck reads| usersettings
+    cli -->|selfcheck writes| ready
+    ready -->|pasted by the person| form
     vault -->|rescue| laneB
     cli --> judge
     vault -->|judge packs| judge

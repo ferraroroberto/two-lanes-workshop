@@ -52,7 +52,7 @@ Behaviour is confirmed by running both lanes in a real VS Code with Copilot: lan
 ## What the workspace cannot control
 
 - **Trust.** VS Code asks "Do you trust the authors of the files in this folder?" on first open. Until the answer is yes, the folder is in Restricted Mode and the agent is off. Ticking "trust the parent folder" covers both lanes.
-- **`chat.autoReply`.** If a person has switched it on in their user settings, lane B stops asking. It is off by default.
+- **`chat.autoReply`.** If a person has switched it on in their user settings, lane B stops asking. It is off by default, and `selfcheck.bat` fails its line when it is on.
 - **Machine-level settings.** Where a machine-level setting disables auto-approval, a new chat falls back to Default Permissions in both lanes.
 - **The model.** Each person picks it in both windows.
 

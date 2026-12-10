@@ -11,8 +11,8 @@ _Spellings_: lane A, lane B
 
 **Rung**: The one piece of structure lane B gains at a step, shipped as template files the participant copies in and adapts.
 
-**Change request**: The text that states what a step must add to the app, pasted identically into both workshop lanes.\
-_Avoid_: task, ticket
+**Change request**: The text that states what a step must add to the app, pasted identically into both workshop lanes. The bare word `task` stays allowed for the workshop's title ("same model, same task, different structure"), so only phrases that point at one are avoided.\
+_Avoid_: ticket, a task, the task, this task, each task
 
 **Judge pack**: The encrypted set of contract tests for one step, which the judge runs against both workshop lanes.\
 _Avoid_: test pack

@@ -1,7 +1,8 @@
 """Every file the CLI writes goes through here, and none of it may land in the clone.
 
 The workshop lanes and the typed passwords belong to the participant's own folder.
-Refusing at the write is what keeps that true wherever a command is pointed.
+Refusing at the write is what keeps that true wherever a command is pointed. The one
+exception is `selfcheck`'s result file, which the person submits from the clone.
 """
 from __future__ import annotations
 

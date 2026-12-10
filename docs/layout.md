@@ -23,6 +23,7 @@ two-lanes-workshop/
   facilitator/source/  plain-text contract tests and solutions, git-ignored
   facilitator/passwords.env  the vault passwords, git-ignored
   dryrun/runs/         dry-run transcripts and results, git-ignored
+  selfcheck-result.txt the result `selfcheck` writes for the person to send, git-ignored
 ```
 
 ## Where new code goes

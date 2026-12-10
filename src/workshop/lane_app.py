@@ -1,4 +1,4 @@
-"""Run a workshop lane's app on its own port and talk to it, for `bug` and the judge.
+"""Run a workshop lane's app on its own port and talk to it, for `bug`, the judge and `selfcheck`.
 
 Each start is a fresh process, so it begins from the seed data whatever the
 participant's own copy, if one is running, has been through.
@@ -47,11 +47,13 @@ class Reply:
 
 
 class LaneApp:
-    def __init__(self, folder: Path, python: Path, start_timeout: float = 30) -> None:
+    def __init__(self, folder: Path, python: Path, start_timeout: float = 30, port: int = 0) -> None:
+        """`port` 0 takes a free one at each start."""
         self.folder = folder
         self.python = python if python.is_file() else Path(sys.executable)
         self.start_timeout = start_timeout
-        self.port = 0
+        self.port = port
+        self._wanted_port = port
         self._process: Optional[subprocess.Popen[bytes]] = None
 
     def request(self, method: str, path: str, body: Optional[dict] = None) -> Reply:
@@ -69,25 +71,35 @@ class LaneApp:
             return Reply(None, str(exc))
 
     def __enter__(self) -> "LaneApp":
-        with socket.socket() as probe:
-            probe.bind(("127.0.0.1", 0))
-            self.port = probe.getsockname()[1]
+        if not self._wanted_port:
+            with socket.socket() as probe:
+                probe.bind(("127.0.0.1", 0))
+                self.port = probe.getsockname()[1]
         with tempfile.TemporaryFile() as errors:
             self._process = subprocess.Popen(
                 [str(self.python), "-m", "uvicorn", "app.main:app", "--port", str(self.port)],
                 cwd=self.folder, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=errors, creationflags=NO_WINDOW,
             )
-            deadline = time.monotonic() + self.start_timeout
-            # request-budget-exempt: a bounded wait for one app to start, with someone waiting on it
-            while self._process.poll() is None and time.monotonic() < deadline:
-                if self.request("GET", "/api/tools").status is not None:
+            try:
+                if self._answers():
                     return self
-                time.sleep(0.2)
+            except BaseException:  # Ctrl+C while waiting: `__exit__` has not been reached yet
+                self._stop()
+                raise
             self._stop()
             errors.seek(0)
             lines = errors.read().decode("utf-8", "replace").strip().splitlines()
         raise DidNotStart(lines[-1] if lines else "no answer and no error message")
+
+    def _answers(self) -> bool:
+        deadline = time.monotonic() + self.start_timeout
+        # request-budget-exempt: a bounded wait for one app to start, with someone waiting on it
+        while self._process is not None and self._process.poll() is None and time.monotonic() < deadline:
+            if self.request("GET", "/api/tools").status is not None:
+                return True
+            time.sleep(0.2)
+        return False
 
     def __exit__(self, kind: Optional[type[BaseException]], value: Optional[BaseException],
                  trace: Optional[TracebackType]) -> None:
