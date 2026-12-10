@@ -1,0 +1,12 @@
+# The starter app and the judge that calls it
+fastapi==0.166.0
+uvicorn==0.56.0
+Jinja2==3.1.6
+httpx==0.29.0
+
+# AES-encrypted vault zips (the standard library cannot read them)
+pyzipper==0.4.0
+
+# The gate: unit tests and lint
+pytest==9.2.0
+ruff==0.17.6

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "band": {"files": 0, "functions": 0, "dirs": 0},
+  "root_extras": ["deck", "starter", "steps", "vault"],
+  "shape_contract": {
+    "root_files": [],
+    "redundant": [],
+    "folder_types": {}
+  },
+  "entries": []
+}

@@ -1,0 +1,9 @@
+# Pins the lint rules, so the gate gives the same answer on every machine: without a
+# project config, ruff falls back to whatever user-level config the machine has.
+[tool.ruff]
+# The oldest Python a participant may bring.
+target-version = "py311"
+
+[tool.ruff.lint]
+# Ruff's default rule set, named so it cannot drift.
+select = ["E4", "E7", "E9", "F"]

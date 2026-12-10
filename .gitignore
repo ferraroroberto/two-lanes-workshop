@@ -1,0 +1,23 @@
+# virtual environment
+.venv/
+
+# Python and tool caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# facilitator's plain-text solutions: they ship only inside the encrypted vault
+facilitator/source/
+
+# dry-run transcripts and results
+dryrun/runs/
+
+# vault passwords
+*.keys
+
+# pre-work self-check output
+selfcheck-result.txt
+
+# scratch
+tmp/

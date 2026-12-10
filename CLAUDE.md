@@ -1,0 +1,51 @@
+# Project Instructions
+
+Canonical instructions for AI coding agents in this repo; `AGENTS.md` points here. Universal workflow rules live in the user-level instructions, not here.
+
+## This repository
+
+A hands-on workshop run from a participant's clone: a starter app, per-step material, a CLI behind `.bat` wrappers, a judge and an encrypted vault. The repo is public: no machine paths, hostnames or real people, and nothing about where or for whom the workshop is run. The people in the app are invented.
+
+- **Gate:** `& .\scripts\verify-before-ship.ps1`. Ship only on `GATE-RESULT: PASS`.
+- **Never commit a vault password**, and never write one in an issue or a PR.
+- **Lanes live outside the clone**, so neither workshop lane's agent can see the vault. No code creates one inside the repo.
+- Anything a check cannot establish is reported as `not confirmed` or `unknown`, never as a pass.
+
+## Where code goes
+
+- Read `docs/layout.md` first; it is the source of truth for paths.
+- Before naming anything, read `docs/fleet-glossary.md` and `GLOSSARY.md`.
+- A new root folder or root file is declared in `.fleet.toml` and in `docs/layout.md`. A declared one that is not yet in `.ratchets/structure.json` is recorded by the PR that adds it, with `python scripts/structure_ratchet.py --update-baseline --allow-additions`.
+
+## Gate stages
+
+Each `.fleet.toml` ratchet table is one stage; a count may only go down against its `.ratchets/` baseline. Exit 3 is "not confirmed", a failure. Read a ratchet's doc before changing what it measures or clearing a hit, and never raise a baseline to get green without saying so.
+
+- `docs/static-ratchet.md`
+- `docs/comment-ratchet.md`
+- `docs/docs-ratchet.md`
+- `docs/structure-ratchet.md`
+- `docs/instruction-ratchet.md`
+- `docs/doc-refs-ratchet.md`
+- `docs/dead-code-ratchet.md`
+- `docs/conventions-ratchet.md`
+- `docs/runtime-write-ratchet.md`
+- `docs/request-budget-ratchet.md`
+- `docs/personal-data-ratchet.md`
+- `docs/glossary-ratchet.md`
+
+`scripts/run_ratchets.py` runs these, then `pytest`; the gate adds `ruff`. A change that makes the workshop prove more about itself adds a test or a gate stage.
+
+Vendored files (the `[vendored]` table in `.fleet.toml`) are never edited in this repo.
+
+## CI expectations
+
+No workflow runs in this repo. The local gate is the contract.
+
+## UX surface
+
+- design spec applies: no        # the only web page is the workshop's own teaching app
+
+## Internal architecture
+
+`docs/architecture.mmd` is a hand-written Mermaid diagram of the parts and how they connect. Update it in the same PR as any material structural change.

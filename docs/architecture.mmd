@@ -1,0 +1,38 @@
+%% First sketch of Two Lanes: how the starter, the CLI, the vault, the judge,
+%% the dry run and the scoreboard connect. Paths: docs/layout.md.
+flowchart LR
+    subgraph clone["Clone (this repo)"]
+        starter["starter/<br/>the app both lanes start from"]
+        steps["steps/<br/>change requests, prompts, rungs"]
+        cli["src/workshop<br/>CLI behind the .bat wrappers"]
+        judge["src/workshop/judge<br/>contract tests, page check, metrics"]
+        vault["vault/<br/>encrypted judge, rescue and solution zips"]
+        dryrun["src/workshop/dryrun<br/>Copilot CLI harness"]
+        build["scripts/<br/>vault build, gate"]
+    end
+
+    subgraph home["Participant's user folder, outside the clone"]
+        laneA["lane A<br/>vibes"]
+        laneB["lane B<br/>one rung per step"]
+        keys["entered passwords"]
+    end
+
+    source["facilitator/source<br/>(git-ignored)"]
+    runs["dryrun/runs<br/>(git-ignored)"]
+    board["facilitation-suite<br/>scoreboard"]
+
+    starter -->|setup| laneA
+    starter -->|setup| laneB
+    steps -->|rung| laneB
+    vault -->|rescue| laneB
+    cli --> judge
+    vault -->|judge packs| judge
+    keys --> judge
+    judge -->|runs and scores| laneA
+    judge -->|runs and scores| laneB
+    judge -->|score line, pasted by phone| board
+    source --> build
+    build -->|zips| vault
+    dryrun -->|drives| laneA
+    dryrun -->|drives| laneB
+    dryrun --> runs

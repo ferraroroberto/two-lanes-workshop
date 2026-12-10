@@ -1,0 +1,27 @@
+# Glossary
+
+This repo's own words. Read it, and the fleet glossary (`docs/fleet-glossary.md`), before naming anything. A fleet term is used as the fleet glossary defines it and never defined here again. Add a term when a decision settles it, in the PR that applies it. Format: docs/glossary.md in project-scaffolding.
+
+The fleet glossary's "lane" is a coding-agent session working an issue. The workshop's two sides are a different thing, so they carry their own term.
+
+**Workshop lane**: One of the two sides every participant runs, each a folder outside the clone with its own Copilot session on the same model. Lane A is vibe coding; lane B adds one rung per step.\
+_Spellings_: lane A, lane B
+
+**Step**: One of the seven 15-minute rounds, numbered 1 to 7, each adding behaviour on top of the ones before. Step 0 is the untouched starter.
+
+**Rung**: The one piece of structure lane B gains at a step, shipped as template files the participant copies in and adapts.
+
+**Change request**: The text that states what a step must add to the app, pasted identically into both workshop lanes.\
+_Avoid_: task, ticket
+
+**Judge pack**: The encrypted set of contract tests for one step, which the judge runs against both workshop lanes.\
+_Avoid_: test pack
+
+**Rescue**: Resetting lane B to the reference state at the start of a step, after committing the broken state. Lane A is never rescued.
+
+**Checkpoint**: The reference app as it stands at the end of a step, which the gate holds to that step's judge pack and which rescue restores from.
+
+**Vault**: The folder of AES-encrypted zips holding the judge packs, the rescues and the solutions.
+
+**Score line**: The short text the judge prints with both workshop lanes' results for a step, which the participant pastes into the scoreboard.\
+_Avoid_: scoreline, result line

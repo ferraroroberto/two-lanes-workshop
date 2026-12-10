@@ -1,0 +1,121 @@
+# .fleet.toml -- this repo's card on the fleet architecture map.
+# fleet-config's /system-map aggregates every repo's .fleet.toml. Keep current:
+# update in the same PR as any material change (layer, port, role, one-line
+# description, exposed services). Schema: fleet-config/architecture/README.md.
+layer       = "working-pipe"
+icon        = "🛣️"
+description = "Hands-on workshop: same model, same change requests, with and without structure."
+
+# Root layout: a CLI-driven workshop with no long-lived server, which is the
+# pipeline-cli shape. Where each kind of file goes: docs/layout.md.
+shape       = "pipeline-cli"
+
+# Workshop material is neither package code nor a one-off script, so each kind keeps
+# its own root folder:
+#   starter -- the app both workshop lanes are copied from, shipped as its own small project
+#   steps   -- per-step change requests, prompts, rung templates and slide text
+#   vault   -- the AES-encrypted judge, rescue and solution zips
+#   deck    -- the generated slide decks and their illustrations
+extra_roots = ["starter", "steps", "vault", "deck"]
+
+# The commands participants type, one .bat per command, directly in the clone they
+# were just told to open:
+#   setup.bat     -- one-time install and creation of both workshop lanes
+#   rung.bat      -- copy a step's rung templates into lane B
+#   judge.bat     -- score both lanes for a step
+#   rescue.bat    -- reset lane B to the start of a step
+#   bug.bat       -- replay the step 7 scenario in both lanes
+#   selfcheck.bat -- pre-work readiness check for a laptop
+extra_root_files = ["setup.bat", "rung.bat", "judge.bat", "rescue.bat", "bug.bat", "selfcheck.bat"]
+
+# [vendored] -- components copied byte-for-byte from project-scaffolding, with the
+# scaffold commit each came from. Re-vendor through /propagate-vendored, never by hand.
+[vendored]
+static_ratchet = { src = "scripts/ratchets/static_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/static_ratchet.py" }
+ratchet_baseline = { src = "scripts/ratchets/ratchet_baseline.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/ratchet_baseline.py" }
+comment_ratchet = { src = "scripts/ratchets/comment_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/comment_ratchet.py" }
+docs_ratchet = { src = "scripts/ratchets/docs_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/docs_ratchet.py" }
+structure_ratchet = { src = "scripts/ratchets/structure_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/structure_ratchet.py" }
+structure_layout = { src = "scripts/ratchets/structure_layout.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/structure_layout.py" }
+structure_band = { src = "scripts/ratchets/structure_band.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/structure_band.py" }
+instruction_ratchet = { src = "scripts/ratchets/instruction_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/instruction_ratchet.py" }
+instruction_frontmatter = { src = "scripts/ratchets/instruction_frontmatter.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/instruction_frontmatter.py" }
+instruction_repeats = { src = "scripts/ratchets/instruction_repeats.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/instruction_repeats.py" }
+doc_refs_ratchet = { src = "scripts/ratchets/doc_refs_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/doc_refs_ratchet.py" }
+doc_refs_trees = { src = "scripts/ratchets/doc_refs/doc_refs_trees.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/doc_refs/doc_refs_trees.py" }
+dead_code_ratchet = { src = "scripts/ratchets/dead_code_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/dead_code_ratchet.py" }
+conventions_ratchet = { src = "scripts/ratchets/conventions_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/conventions_ratchet.py" }
+conventions_readers = { src = "scripts/ratchets/conventions_readers.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/conventions_readers.py" }
+conventions_state = { src = "scripts/ratchets/conventions_state.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/conventions_state.py" }
+conventions_hub = { src = "scripts/ratchets/conventions_hub.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/conventions_hub.py" }
+runtime_write_ratchet = { src = "scripts/ratchets/runtime_write_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/runtime_write_ratchet.py" }
+runtime_write_resolve = { src = "scripts/ratchets/runtime_write_resolve.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/runtime_write_resolve.py" }
+request_budget_ratchet = { src = "scripts/ratchets/request_budget_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/request_budget_ratchet.py" }
+request_budget_scan = { src = "scripts/ratchets/request_budget_scan.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/request_budget_scan.py" }
+personal_data_ratchet = { src = "scripts/ratchets/personal_data_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/personal_data_ratchet.py" }
+glossary_ratchet = { src = "scripts/ratchets/glossary_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/glossary_ratchet.py" }
+run_ratchets = { src = "scripts/ratchets/run_ratchets.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/run_ratchets.py" }
+static_ratchet_doc = { src = "docs/static-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/static-ratchet.md" }
+comment_ratchet_doc = { src = "docs/comment-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/comment-ratchet.md" }
+docs_ratchet_doc = { src = "docs/docs-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/docs-ratchet.md" }
+structure_ratchet_doc = { src = "docs/structure-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/structure-ratchet.md" }
+instruction_ratchet_doc = { src = "docs/instruction-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/instruction-ratchet.md" }
+doc_refs_ratchet_doc = { src = "docs/doc-refs-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/doc-refs-ratchet.md" }
+dead_code_ratchet_doc = { src = "docs/dead-code-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/dead-code-ratchet.md" }
+conventions_ratchet_doc = { src = "docs/conventions-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/conventions-ratchet.md" }
+runtime_write_ratchet_doc = { src = "docs/runtime-write-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/runtime-write-ratchet.md" }
+request_budget_ratchet_doc = { src = "docs/request-budget-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/request-budget-ratchet.md" }
+personal_data_ratchet_doc = { src = "docs/personal-data-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/personal-data-ratchet.md" }
+glossary_ratchet_doc = { src = "docs/glossary-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/glossary-ratchet.md" }
+fleet_glossary = { src = "docs/fleet-glossary.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/fleet-glossary.md" }
+
+# Ratchet tables: each is one baseline-and-ratchet stage of scripts/verify-before-ship.ps1.
+# A stage fails only when its measure rises above its committed .ratchets/<name>.json; exit 3
+# is "not confirmed" and fails the gate. Rules and fixes: docs/<name>-ratchet.md.
+
+[static_ratchet]
+enabled = true
+
+[comment_ratchet]
+enabled = true
+
+[docs_ratchet]
+enabled = true
+
+[structure_ratchet]
+enabled = true
+
+[instruction_ratchet]
+enabled             = true
+ci_expectations     = true
+agents_pointer      = true
+claude_md_max_lines = 120
+repeated_text_words = 12
+
+[doc_refs_ratchet]
+enabled = true
+trees   = true
+
+[dead_code_ratchet]
+enabled = true
+
+# no-window: the CLI spawns git, pip and the apps on Windows. no-drive-path: the repo runs
+# from wherever a participant clones it. subprocess-timeout: a hung spawn stalls the room.
+[conventions_ratchet]
+enabled = true
+rules   = ["no-window", "no-drive-path", "subprocess-timeout"]
+
+[runtime_write_ratchet]
+enabled      = true
+code_folders = ["src", "scripts", "starter"]
+
+[request_budget_ratchet]
+enabled       = true
+browser_paths = ["starter/app/templates/**", "starter/app/static/**", "deck/**"]
+server_paths  = ["src/**", "scripts/**", "starter/**"]
+
+[personal_data_ratchet]
+enabled = true
+
+[glossary_ratchet]
+enabled = true
