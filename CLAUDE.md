@@ -7,6 +7,7 @@ Canonical instructions for AI coding agents in this repo; `AGENTS.md` points her
 A hands-on workshop run from a participant's clone: a starter app, per-step material, a CLI behind `.bat` wrappers, a judge and an encrypted vault. The repo is public: no machine paths, hostnames or real people, and nothing about where or for whom the workshop is run. The people in the app are invented.
 
 - **Gate:** `& .\scripts\verify-before-ship.ps1`. Ship only on `GATE-RESULT: PASS`.
+- **Public text stays general.** Every issue, PR, commit message and file describes a general community workshop (participants on their own laptops, a network proxy, a global git hook), never where or for whom it is run. `tests/test_public_text.py` holds the word list and enforces it on the tree.
 - **Never commit a vault password**, and never write one in an issue or a PR.
 - **Lanes live outside the clone**, so neither workshop lane's agent can see the vault. No code creates one inside the repo.
 - Anything a check cannot establish is reported as `not confirmed` or `unknown`, never as a pass.
