@@ -3,7 +3,7 @@
   "band": {"files": 0, "functions": 0, "dirs": 0},
   "root_extras": ["deck", "starter", "steps", "vault"],
   "shape_contract": {
-    "root_files": [],
+    "root_files": ["bug.bat", "rescue.bat", "rung.bat", "setup.bat"],
     "redundant": [],
     "folder_types": {}
   },

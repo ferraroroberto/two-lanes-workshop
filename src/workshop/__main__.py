@@ -1,0 +1,99 @@
+"""The one entry point: parses the command and turns its outcome into an exit code.
+
+0 done, 1 failed, 2 wrong usage, 3 not confirmed (or a command not built yet).
+"""
+from __future__ import annotations
+
+import argparse
+import logging
+import sys
+from typing import Optional
+
+from src.workshop.shop import (
+    EXIT_NOT_CONFIRMED,
+    Workshop,
+    WorkshopError,
+    default_workshop,
+)
+
+log = logging.getLogger("workshop")
+
+#: Commands already named, so a wrapper or a note that calls one gets a plain answer.
+NOT_BUILT = {"judge": "score both workshop lanes for a step", "selfcheck": "check that this laptop is ready"}
+
+
+def _setup(shop: Workshop, args: argparse.Namespace) -> int:
+    from src.workshop.setup_command import setup
+
+    return setup(shop, force=args.force, open_windows=not args.no_open)
+
+
+def _rung(shop: Workshop, args: argparse.Namespace) -> int:
+    from src.workshop.rung import copy_rung
+
+    return copy_rung(shop, args.step)
+
+
+def _rescue(shop: Workshop, args: argparse.Namespace) -> int:
+    from src.workshop.rescue import rescue
+
+    return rescue(shop, args.step)
+
+
+def _bug(shop: Workshop, args: argparse.Namespace) -> int:
+    from src.workshop.bug import replay_both
+
+    return replay_both(shop)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="workshop", description="Two Lanes workshop commands.")
+    commands = parser.add_subparsers(dest="command", required=True, metavar="command")
+
+    setup = commands.add_parser("setup", help="create both workshop lanes and open them")
+    setup.add_argument("--force", action="store_true", help="start again; the old lanes are renamed, not deleted")
+    setup.add_argument("--no-open", action="store_true", help="do not open VS Code")
+    setup.set_defaults(run=_setup)
+
+    rung = commands.add_parser("rung", help="copy a step's rung templates into lane B")
+    rung.add_argument("step", type=int, help="step number, 1 to 7")
+    rung.set_defaults(run=_rung)
+
+    rescue = commands.add_parser("rescue", help="reset lane B to the start of a step")
+    rescue.add_argument("step", type=int, help="step number, 2 to 7")
+    rescue.set_defaults(run=_rescue)
+
+    bug = commands.add_parser("bug", help="replay the step 7 scenario in both lanes")
+    bug.set_defaults(run=_bug)
+
+    for name, purpose in NOT_BUILT.items():
+        pending = commands.add_parser(name, help=f"{purpose} (not built yet)")
+        pending.add_argument("rest", nargs=argparse.REMAINDER)
+        pending.set_defaults(run=None)
+    return parser
+
+
+def _configure_output() -> None:
+    # A Windows console is rarely UTF-8, and a redirected one never is.
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure:
+            reconfigure(encoding="utf-8", errors="replace")
+    logging.basicConfig(level=logging.INFO, format="%(message)s", stream=sys.stdout, force=True)
+
+
+def main(argv: Optional[list[str]] = None) -> int:
+    _configure_output()
+    args = build_parser().parse_args(argv)
+    if args.run is None:
+        log.warning("⚠️ '%s' is not built yet.", args.command)
+        return EXIT_NOT_CONFIRMED
+    try:
+        return args.run(default_workshop(), args)
+    except WorkshopError as exc:
+        log.error("❌ %s", exc)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

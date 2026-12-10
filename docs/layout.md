@@ -29,7 +29,7 @@ two-lanes-workshop/
 - Facilitator tooling that participants never run: `scripts/`.
 - Tests: `tests/`, mirroring what they test. The starter's own tests stay inside the starter, because they travel with it into both workshop lanes.
 - Anything a workshop lane receives: `starter/` or a step's `rung/` folder, never `src/`.
-- The workshop lanes themselves live under the participant's user folder, outside the clone.
+- The workshop lanes themselves live under the participant's user folder, outside the clone, with their shared `.venv` and the typed vault passwords beside them ([lanes.md](lanes.md)).
 
 ## Declared exceptions
 

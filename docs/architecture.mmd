@@ -15,6 +15,7 @@ flowchart LR
         laneA["lane A<br/>vibes"]
         laneB["lane B<br/>one rung per step"]
         keys["entered passwords"]
+        lanevenv["shared .venv<br/>the app's packages"]
     end
 
     source["facilitator/source<br/>(git-ignored)"]
@@ -23,6 +24,11 @@ flowchart LR
 
     starter -->|setup| laneA
     starter -->|setup| laneB
+    cli -->|setup| lanevenv
+    lanevenv --> laneA
+    lanevenv --> laneB
+    cli -->|bug replays| laneA
+    cli -->|bug replays| laneB
     steps -->|rung| laneB
     vault -->|rescue| laneB
     cli --> judge
