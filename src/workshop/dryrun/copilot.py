@@ -59,7 +59,8 @@ class Call:
 
 def command(prompt: Prompt, *, model: str, share: Path, usage: Path) -> list[str]:
     """The command line. Lane A runs on autopilot; lane B may not use the question form, so it asks in text."""
-    args = ["copilot", "-p", prompt.text, "--model", model, "--yolo", "--no-auto-update",
+    # One argument: as its own, a prompt that starts with "-" (a card line) is read as an unknown flag.
+    args = ["copilot", f"--prompt={prompt.text}", "--model", model, "--yolo", "--no-auto-update",
             "--output-format", "json", "--share", str(share), "--usage-output-file", str(usage)]
     args += ["--resume", prompt.session] if prompt.resume else ["--session-id", prompt.session]
     args.append("--autopilot" if prompt.autopilot else "--no-ask-user")

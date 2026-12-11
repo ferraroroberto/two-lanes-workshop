@@ -135,6 +135,28 @@ def test_a_call_lost_to_the_network_is_tried_once_more(isolated: Path) -> None:
     assert step["calls"][0]["retry_of"]["error"] == "Error: Failed to load models"
 
 
+class RefusingAgent(FakeAgent):
+    """The CLI rejects one call's command line, as it did a reply that began with a card line."""
+
+    def __init__(self, refuse_at: str) -> None:
+        super().__init__()
+        self.refuse_at = refuse_at
+
+    def __call__(self, prompt: Prompt, **kwargs) -> Call:
+        if kwargs["name"] != self.refuse_at:
+            return super().__call__(prompt, **kwargs)
+        (kwargs["folder"] / f"{self.refuse_at}.stderr.txt").write_text("error: unexpected argument\n", encoding="utf-8")
+        return Call(name=self.refuse_at, session_sent=prompt.session, session_reported=None, seconds=0.2,
+                    exit_code=2, timed_out=False, usage=dict.fromkeys(copilot.USAGE_FIELDS, UNKNOWN))
+
+
+def test_a_call_the_cli_refused_stops_the_run_instead_of_recording_nothing(isolated: Path) -> None:
+    with pytest.raises(WorkshopError, match="refused b-01 before it started"):
+        run.dry_run(_options(isolated, "1"), agent=RefusingAgent("b-01"))
+    step = load_json(isolated / "runs" / "t" / "run.json")["steps"]["1"]
+    assert "b" not in step and not step.get("done"), "the refused step stays to do, so a resume redoes it"
+
+
 def test_a_failure_that_is_not_the_network_is_not_retried(tmp_path: Path) -> None:
     failed = Call(name="x", session_sent="s", session_reported="s", seconds=1, exit_code=1, timed_out=False)
     (tmp_path / "x.stderr.txt").write_text("Error: something else\n", encoding="utf-8")
@@ -182,13 +204,21 @@ def test_steps_parse_as_a_range_within_day1() -> None:
 def test_the_command_line_matches_the_lane(tmp_path: Path) -> None:
     lane_a = copilot.command(Prompt("hola", "s-1", resume=True, autopilot=True), model="m",
                              share=tmp_path / "a.md", usage=tmp_path / "a.json")
-    assert lane_a[:3] == ["copilot", "-p", "hola"]
+    assert lane_a[:2] == ["copilot", "--prompt=hola"]
     assert {"--yolo", "--autopilot"} <= set(lane_a) and "--no-ask-user" not in lane_a
     assert lane_a[lane_a.index("--resume") + 1] == "s-1" and "--session-id" not in lane_a
     lane_b = copilot.command(Prompt("hola", "s-2", resume=False, autopilot=False), model="m",
                              share=tmp_path / "b.md", usage=tmp_path / "b.json")
     assert "--autopilot" not in lane_b and "--no-ask-user" in lane_b
     assert lane_b[lane_b.index("--session-id") + 1] == "s-2"
+
+
+def test_a_reply_that_starts_with_a_card_line_is_still_the_prompt(tmp_path: Path) -> None:
+    # The CLI takes a separate argument that starts with "-" for an unknown flag and exits before the call.
+    reply = f"- Uno.\n\n{answers.BUILD}"
+    args = copilot.command(Prompt(reply, "s-3", resume=True, autopilot=False), model="m",
+                           share=tmp_path / "b.md", usage=tmp_path / "b.json")
+    assert args[1] == f"--prompt={reply}" and reply not in args[2:]
 
 
 def test_usage_the_cli_does_not_report_is_unknown_not_zero(tmp_path: Path) -> None:
