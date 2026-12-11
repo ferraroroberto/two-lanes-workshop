@@ -227,8 +227,12 @@ class DryRun:
         save_json(self.folder / name, result)
         passed = {lane: sum(test["outcome"] == PASSED for test in score["tests"])
                   for lane, score in result["lanes"].items()}
+        open_passed = {lane: sum(test["outcome"] == PASSED for test in score["tests"] if test.get("open_rule"))
+                       for lane, score in result["lanes"].items()}
+        open_total = sum(bool(test.get("open_rule")) for test in result["lanes"]["a"]["tests"])
         step["judge"] = {"done": True, "score_line": result["score_line"], "summary": result["summary"],
-                         "passed": passed, "tests": len(result["lanes"]["a"]["tests"]), "file": name}
+                         "passed": passed, "tests": len(result["lanes"]["a"]["tests"]),
+                         "open_passed": open_passed, "open_tests": open_total, "file": name}
         log.info("\n%s\n", result["score_line"])
         self.save()
 

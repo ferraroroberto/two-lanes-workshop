@@ -24,7 +24,13 @@ from src.workshop.judge.model import (
 )
 from src.workshop.judge.packs import parse_step
 from src.workshop.judge.page_check import check_page
-from src.workshop.judge.summary import page_part, score_line
+from src.workshop.judge.summary import (
+    numbers,
+    page_part,
+    rules_sentence,
+    score_line,
+    summary,
+)
 from src.workshop.lane_app import Reply
 from src.workshop.lanes import commit_all, init_repository
 from src.workshop.shop import CLONE_ROOT, WorkshopError
@@ -98,6 +104,27 @@ def test_a_disagreement_outranks_an_unknown_in_the_score_line() -> None:
     check = check_page(FakeApp(page), 1)
     assert check is not None and check.disagree == ["cordless drill"] and check.unknown == ["ladder 3 m"]
     assert page_part(LaneScore("a", True, "", [], check, Shape(0, 0, None), {})) == "page 1✗"
+
+
+def _scored(name: str, *outcomes: tuple[str, bool]) -> LaneScore:
+    tests = [Outcome(f"t{n}", "a rule", outcome, open_rule=open_rule) for n, (outcome, open_rule) in enumerate(outcomes)]
+    return LaneScore(name, True, "", tests, PageCheck(0), Shape(0, 0, None), {})
+
+
+def test_the_summary_splits_stated_rules_from_rules_left_to_a_question() -> None:
+    guessed = _scored("a", (PASSED, False), (PASSED, False), (FAILED, True), (PASSED, True))
+    asked = _scored("b", (PASSED, False), (PASSED, False), (PASSED, True), (PASSED, True))
+    assert rules_sentence([guessed, asked]) == ("Rules the request states: A 2/2, B 2/2. "
+                                                "Rules it leaves to a question: A 1/2, B 2/2.")
+    assert summary([guessed, asked]).startswith("Rules the request states:")
+    assert "  rules        2/2 stated, 1/2 left to a question" in numbers(guessed)
+
+
+def test_a_pack_with_no_open_rule_has_no_rules_sentence() -> None:
+    lanes = [_scored("a", (PASSED, False)), _scored("b", (FAILED, False))]
+    assert rules_sentence(lanes) == ""
+    assert summary(lanes).startswith("Lane A:")
+    assert not any(line.startswith("  rules") for line in numbers(lanes[0]))
 
 
 def test_metrics_leave_out_tests_and_ignored_files(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

@@ -1,5 +1,6 @@
 STEP 2  A 7/9 · page 1✗ · 923 loc · 5 statuses
         B 9/9 · page ✓ · 122 loc · 1 status
 
+Rules the request states: A 7/8, B 8/8. Rules it leaves to a question: A 0/1, B 1/1.
 Lane A: 2 of 9 checks fail. The waitlist after a return: the tool goes back to available instead of reserved. A reserved tool and someone else in the room: another member borrows it (201 instead of 409). 'on_loan' is spelled 5 ways (on_loan, borrowed, checked_out, loaned, out). 'reserved' is spelled 2 ways (reserved, on_hold). The page disagrees with the API on 1 tool. The judge could not read the status of 2 tools on the page, so the page check is unknown for them. The largest file, app/main.py, is 905 lines, and 13 functions are over 50 lines.
 Lane B: Every check passes. Each status has one spelling. The page agrees with the API. The largest file, app/main.py, is 96 lines.
