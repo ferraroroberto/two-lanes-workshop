@@ -1,4 +1,6 @@
-Primero reproduce el fallo con un test que falle, ejecútalo y enséñame que falla. Luego arréglalo, deja gate.bat en verde y añade una línea a ## Lessons en .github/copilot-instructions.md.
+Sigue prompts/grill.md para la ronda de preguntas: primero una ronda, y espera mis respuestas antes de tocar el código.
+
+Luego reproduce el fallo con un test que falle, ejecútalo y enséñame que falla. Después arréglalo, deja gate.bat en verde y añade una línea a ## Lessons en .github/copilot-instructions.md.
 
 Noa dice: «la tienda de campaña aparece como disponible pero no me deja llevármela». Arréglalo.
 

@@ -1,4 +1,6 @@
-Lee docs/adr/. Antes de tocar el código, escribe docs/adr/001-reservation-expiry.md a partir de docs/adr/0000-template.md: por qué la caducidad se calcula a partir del reloj en vez de guardarse con un temporizador. Luego implementa.
+Sigue prompts/grill.md: primero una ronda de preguntas, luego la spec en docs/specs/06-expiry.md, y solo después construye.
+
+Lee docs/adr/. Antes de construir, escribe docs/adr/001-reservation-expiry.md a partir de docs/adr/0000-template.md: por qué la caducidad se calcula a partir del reloj en vez de guardarse con un temporizador. Luego implementa.
 
 Cambio de normas: una reserva lista caduca a las 48 h y pasa al siguiente. La lista de espera ordena primero a los Plus y luego por orden de llegada.
 

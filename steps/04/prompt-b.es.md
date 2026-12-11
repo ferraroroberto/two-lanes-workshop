@@ -1,4 +1,6 @@
-Primero refactoriza el código al modelo de estados de docs/state-machine.md, con las palabras de GLOSSARY.md, y deja gate.bat en verde. Luego añade esto:
+Sigue prompts/grill.md: primero una ronda de preguntas, luego la spec en docs/specs/04-repair.md, y solo después construye.
+
+Antes de construir, refactoriza el código al modelo de estados de docs/state-machine.md, con las palabras de GLOSSARY.md, y deja gate.bat en verde. Luego añade esto:
 
 Al devolver, se puede marcar una herramienta como dañada. Pasa a reparación y vuelve a estar disponible al terminar, o reservada si hay lista de espera. Mientras esté dañada o en reparación no se presta ni se reserva.
 

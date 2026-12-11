@@ -60,7 +60,7 @@ Every call also passes `--output-format json`, which keeps the event stream and 
 
 ## Results: three runs, steps 1-7
 
-Three complete runs (`r1`, `r2`, `r3`), each with its `run.json`, on CLI 1.0.124 and `mai-code-2-flash`, with the steps, rungs and judge packs as they stand on `main`. `r1` ran steps 1-4 first as the premise check, then continued to step 7.
+These runs predate the question round at every step; the current results are [the question round at every step](#results-the-question-round-at-every-step-steps-1-7). Three complete runs (`r1`, `r2`, `r3`), each with its `run.json`, on CLI 1.0.124 and `mai-code-2-flash`, with the steps, rungs and judge packs as they stand on `main`. `r1` ran steps 1-4 first as the premise check, then continued to step 7.
 
 ### The verdict: the premise does not hold
 
@@ -183,6 +183,56 @@ The shorter requests are therefore not on `main`; the steps keep their full requ
 ### The next lever
 
 Treat the success codes as part of what the request must name, like the endpoints and the fields: "`POST /api/loans` … responde 201 con `{loan_id}`". Then drop only the rules, rerun steps 1-4, and see whether the hidden tests split the lanes. Changing the judge so a test's set-up accepts any 2xx would do the same from the other side, but it changes what the judge measures, so it is the owner's call. Neither has been run.
+
+## Results: the question round at every step, steps 1-7
+
+The current steps: full change requests with their success codes, lane B's questions answered from the step's answer card, and lane B's prompt opening every step from 2 with the grill rung: one round of questions with a recommended answer each, then a spec, then the build. Three complete runs (`w1`, `w2`, `w3`), same CLI, model and judge as above.
+
+### The verdict: lane B leads at every step from 2, in all three runs
+
+Tests passed per run (`w1`, `w2`, `w3`), and the sum over the seven steps.
+
+| Step | Tests | Lane A | Lane B |
+|---|---|---|---|
+| 1 | 9 | 9, 9, 9 | 9, 9, 9 |
+| 2 | 16 | 14, 15, 14 | 16, 16, 16 |
+| 3 | 22 | 20, 20, 20 | 22, 22, 22 |
+| 4 | 29 | 27, 27, 27 | 29, 29, 29 |
+| 5 | 36 | 34, 34, 34 | 36, 36, 36 |
+| 6 | 44 | 38, 38, 39 | 44, 44, 42 |
+| 7 | 48 | 42, 43, 43 | 48, 47, 46 |
+| Sum | 204 | 184, 186, 186 | 204, 203, 200 |
+
+Neither lane fails anything the change request states. Every test lane A loses is a rule the request leaves to a question, and lane A guesses it silently.
+
+### Which steps decide it
+
+- **Step 2: reservations.** Lane A gets "reserving an `available` tool is refused" wrong in all three runs, and "joining the queue of a `reserved` tool" in two; it never revisits either. Lane B's own recommended answer was the same wrong rule ("only an `on_loan` tool can be reserved"); the card corrected it before any code existed.
+- **Step 6: the rules change.** Lane A loses 3 or 4 timing rules: two reservations expiring in one clock jump, a ready reservation keeping its place, no time running during repair, and reserving again after expiry. Lane B asked at step 6 in `w1` and `w2` and passed every one. In `w3` it built without asking, and it lost the same two timing rules as lane A. That run is the control inside the experiment: without the question, lane B guesses as lane A does.
+- **Steps 3, 4, 5 and 7** add no gap on their own. Lane B asked at step 3 in every run and passed "fees after a return", which it missed in one earlier run that did not ask.
+- **Regressions, one per lane, both in `w2`:** lane A's step 3 broke "joining the queue of a `reserved` tool", which it had passed at step 2, and lane B's step 7 fix broke one step-6 expiry test it had passed.
+
+### Questions, time and spend
+
+- Lane B asked at steps 2, 3, 5 and 7 in every run, at step 4 in one run of three and at step 6 in two of three. It never asked at step 1, whose prompt carries no grill line.
+- Two lane B calls (`w1` step 4's question round, `w2` step 6's build) ended with exit code 1 after finishing their work. The CLI logged no error event with it, so the cause is unknown. They were not network errors, so the retry did not fire, and each lane was judged as it stood.
+- Wall-clock per lane per step, in minutes (`w1`, `w2`, `w3`). The question round costs lane B time: one lane-step ran over the 7-minute budget.
+
+| Step | Lane A | Lane B |
+|---|---|---|
+| 1 | 1.5, 1.1, 2.2 | 1.9, 1.6, 1.7 |
+| 2 | 1.4, 1.3, 1.4 | 2.0, 1.9, 1.8 |
+| 3 | 1.6, 1.5, 1.6 | 2.0, 2.2, 2.7 |
+| 4 | 1.5, 1.2, 1.6 | 3.0, 3.1, 2.8 |
+| 5 | 1.1, 1.3, 2.2 | 2.9, 2.4, 2.5 |
+| 6 | 1.8, 2.3, 2.5 | 3.3, 2.3, 4.1 |
+| 7 | 1.9, 1.1, 1.3 | 4.4, **7.3**, 5.0 |
+
+- Spend per run: lane A 4.5, 3.9 and 4.5 AI credits and 7 premium requests; lane B 6.4, 7.6 and 7.0 credits and 14 requests. The three runs cost 33.9 credits and 63 requests in all.
+
+### What the room should take from it
+
+A change request always leaves rules in someone's head. Structure does not make the model guess better: lane B's own first guess was often the wrong one. What it does is turn the guess into a visible question that a person who knows can correct before any code exists. The answer only helps if that person gives it, which is what the answer cards are for.
 
 ## Limits
 
