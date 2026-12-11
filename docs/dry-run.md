@@ -51,7 +51,7 @@ Every call also passes `--output-format json`, which keeps the event stream and 
 - **Lanes:** created by `setup` with no windows, in the system temp folder under `two-lanes-dryrun/<run>/`. That is outside the clone, as in the room. The judge's typed passwords and `results.jsonl` sit beside them. A step's password is stored only just before that step is judged.
 - **The CLI's profile:** `copilot-profile/` beside the lanes is the CLI's home for the run. The facilitator's own skills, instructions and session history therefore stay out of both lanes, which see only what a participant's fresh install sees. Sign-in is held by the operating system, so it still works. The lanes' `.venv` is first on the PATH, as the VS Code lane settings make it.
 - **Records:** `dryrun/runs/<run>/`, which git ignores:
-  - `run.json`: every number per step and lane. That covers the session id sent and reported, whether lane A resumed and stayed in one session, whether lane B's session was new, wall-clock seconds, exit codes, timeouts, usage, the diff file and the judge's score line, summary and pass counts. It is saved after every phase.
+  - `run.json`: every number per step and lane. That covers the session id sent and reported, whether lane A resumed and stayed in one session, whether lane B's session was new, wall-clock seconds, exit codes, timeouts, usage, the diff file and the judge's score line, summary and pass counts, with the open-rule tests counted apart (`open_passed` of `open_tests`). It is saved after every phase.
   - `a-0N.md`, `b-0N.questions.md`, `b-0N.md`: the transcripts.
   - `*.events.jsonl` and `*.stderr.txt`: what each call printed.
   - `*.usage.json`: what each call reported spending.
@@ -233,6 +233,54 @@ Neither lane fails anything the change request states. Every test lane A loses i
 ### What the room should take from it
 
 A change request always leaves rules in someone's head. Structure does not make the model guess better: lane B's own first guess was often the wrong one. What it does is turn the guess into a visible question that a person who knows can correct before any code exists. The answer only helps if that person gives it, which is what the answer cards are for.
+
+## Results: open rules counted apart, and a shorter grill, steps 1-7
+
+Two changes, then one complete run (`v1`), with the same CLI, model and change requests as `w1`-`w3`:
+
+- **The judge counts open rules apart.** The 13 judge tests that rest on a contract "Settled" answer are marked as [open rules](judge.md#the-summary): 3 at step 2, 1 at step 3, 2 at step 4, 3 at step 5 and 4 at step 6. From step 2 the summary opens with two counts per lane, for example `Rules the request states: A 13/13, B 13/13. Rules it leaves to a question: A 2/3, B 3/3.` The tests themselves and the score line are unchanged.
+- **A shorter grill.** Lane B asks at most 3 questions, the riskiest open rule first, and only about what the request leaves open. When nothing is open, it says so in one line. The spec keeps its goal and acceptance checks and drops "out of scope". Lane A's prompt is unchanged.
+
+### The verdict: every test lane A loses is an open rule
+
+| Step | Stated rules | Open rules | Lane A stated | Lane B stated | Lane A open | Lane B open |
+|---|---|---|---|---|---|---|
+| 1 | 9 | 0 | 9 | 9 | — | — |
+| 2 | 13 | 3 | 13 | 13 | 2 | 3 |
+| 3 | 18 | 4 | 18 | 18 | 3 | 4 |
+| 4 | 23 | 6 | 23 | 23 | 5 | 6 |
+| 5 | 27 | 9 | 27 | 27 | 8 | 9 |
+| 6 | 31 | 13 | 31 | 31 | 9 | 13 |
+| 7 | 35 | 13 | 35 | 35 | 9 | 13 |
+
+Over the seven steps lane A scored 192 and lane B 204, out of 204. Both lanes passed every rule the request states, at every step. Lane A lost 4 open rules and lane B none. The split now shows in the judge's own first line, so nobody has to read the failing tests to see where the gap is.
+
+### Which steps decide it
+
+- **Step 2.** Lane A guessed that a member cannot join the queue of a `reserved` tool, and carried that through step 7. Lane B's third question recommended the same wrong rule. The card corrected it before any code existed.
+- **Step 6.** Lane A lost three timing rules: two reservations expiring in one clock jump, a ready reservation keeping its place, and reserving again after expiry. Lane B's first question was the second of these, with the right recommended answer, and it passed all 13 open rules.
+- **Step 5.** Lane B said in one line that nothing was open, got "go ahead" with no card, and passed all 3 of the step's open rules. Lane A guessed them right too. When the request already makes the answer obvious, the question round costs one short call and nothing else.
+
+One run is not a spread. Lane A scored a little higher here than in `w1`-`w3` (192 against 184-186), because it guessed "reserving an `available` tool is refused" right this time. The steps that decide the gap are the same.
+
+### Time and spend
+
+| Step | Lane A min | Lane B min | Lane B questions |
+|---|---|---|---|
+| 1 | 1.3 | 1.9 | no grill at step 1 |
+| 2 | 1.7 | 2.7 | 3 |
+| 3 | 0.9 | 1.9 | 3 |
+| 4 | 1.6 | 2.2 | 3 |
+| 5 | 0.8 | 1.8 | none open |
+| 6 | 1.9 | 4.7 | 3 |
+| 7 | 1.2 | 2.4 | 3 |
+
+- **Faster.** Every lane-step fits the 7-minute budget. Lane B's longest step is 4.7 minutes, against 7.3 in `w2`, and its step 7 took 2.4 minutes, against 4.4-7.3 before. Its seven steps took 17.6 minutes in all, against 19.5-20.8. From step 2 each question round took 22-35 seconds. Every call exited 0, and no network retry fired.
+- **Not cheaper.** Lane A spent 4.0 AI credits and 7 premium requests, and lane B 7.5 credits and 14 requests, the same as `w1`-`w3` (6.4-7.6 credits). Lane B still makes two calls a step, and the building, not the questions, is most of what it spends. Its costliest step was step 6, at 2.1 credits.
+
+### What the room should take from it
+
+The judge now says it in one line: both lanes did everything the request asked, and the difference is entirely in what the request left open. Lane A filled those gaps silently. Lane B asked at most 3 questions, a person corrected the wrong guesses from the card, and it lost nothing.
 
 ## Limits
 

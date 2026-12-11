@@ -9,12 +9,17 @@ PASSED, FAILED, NOT_RUN = "passed", "failed", "not run"
 
 @dataclass(frozen=True)
 class Outcome:
-    """One contract test; `sentence` is the test's own docstring, `detail` what went wrong."""
+    """One contract test; `sentence` is the test's own docstring, `detail` what went wrong.
+
+    `open_rule` marks a rule the change request leaves to a question (a contract "Settled"
+    answer), so the summary can show where a lane guessed instead of following the request.
+    """
 
     name: str
     sentence: str
     outcome: str
     detail: str = ""
+    open_rule: bool = False
 
 
 @dataclass(frozen=True)
@@ -50,6 +55,11 @@ class LaneScore:
 
     def count(self, outcome: str) -> int:
         return sum(test.outcome == outcome for test in self.tests)
+
+    def rules(self, *, open_rule: bool) -> tuple[int, int]:
+        """Passed and total among the tests of open rules, or of the rules the request states."""
+        tests = [test for test in self.tests if test.open_rule == open_rule]
+        return sum(test.outcome == PASSED for test in tests), len(tests)
 
     @property
     def most_spellings(self) -> int:

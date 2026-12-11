@@ -82,7 +82,7 @@ Identical for steps 1 to 7. Each step has three slides: the change request, the 
 | Minute | Room | Lane A window | Lane B window |
 |---|---|---|---|
 | 0–2 | The step slide: the change request and lane B's rung, with one sentence on why it matters | (nothing) | `rung.bat N` copies the rung's files in; read them for one minute |
-| 2–3 | "Paste and go" in both windows | Paste `prompt-a.es.md` into the **same old chat**; autopilot runs | **New chat**; paste `prompt-b.es.md`; the agent asks **one capped round** of questions, the person answers from the step's answer card, it builds |
+| 2–3 | "Paste and go" in both windows | Paste `prompt-a.es.md` into the **same old chat**; autopilot runs | **New chat**; paste `prompt-b.es.md`; the agent asks **one round of at most 3** questions, the person answers from the step's answer card, it builds |
 | 3–10 | Both agents work at once; anyone can try the page in the browser | "Fix it" follow-ups allowed | From step 3, the agent runs `gate.bat` until green |
 | 10 | **Hard stop: the password slide** | `judge.bat N` scores both lanes, prints the summary and copies the score line | (same) |
 | 11–12 | Paste the score line into the phone board; the judge also asks how many prompts each lane took | (nothing) | If lane B is broken: `rescue.bat N+1` now, so the next step starts clean |
@@ -91,6 +91,8 @@ Identical for steps 1 to 7. Each step has three slides: the change request, the 
 **Hard rule:** at minute 10 everyone judges, whatever state the agents are in. Unfinished work scores what it scores.
 
 **The answer cards.** The change request states the step's endpoints and main rules, and leaves out the contract's "Settled" answers: the edge cases, and what happens when two rules meet. Those, with the step's rules, are on the step's answer card, `answer-card.es.md` in the step's folder under `steps/` (English in `answer-card.en.md`). Each person has the seven cards printed, face down, and turns over the step's card when lane B asks its questions. They answer only what was asked, in their own words, as whoever asked for the change would. The card never goes into lane A: lane A gets the change request verbatim and settles the edge cases silently. A lane B that asks nothing gets no card either, and that is data for the debrief.
+
+**The rules line.** From step 2 the judge's summary opens with two counts per lane: the rules the request states, and the rules it leaves to a question ([judge](judge.md#the-summary)). Read it out at the debrief. Lane A usually passes every stated rule, so the stated count shows it did what was asked; the open count shows where it guessed, and the step's card shows what it should have asked.
 
 **ES:** «Minuto diez: parad y juzgad, esté como esté.»
 

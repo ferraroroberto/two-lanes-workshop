@@ -97,9 +97,26 @@ def lane_summary(lane: LaneScore) -> str:
     return f"Lane {lane.name.upper()}: " + " ".join(sentences)
 
 
+def _rules_part(lane: LaneScore, *, open_rule: bool) -> str:
+    passed, total = lane.rules(open_rule=open_rule)
+    return f"{lane.name.upper()} {passed}/{total}"
+
+
+def rules_sentence(lanes: list[LaneScore]) -> str:
+    """Stated rules against the rules the request leaves to a question; empty when the pack marks none."""
+    if not any(test.open_rule for test in lanes[0].tests):
+        return ""
+    stated = ", ".join(_rules_part(lane, open_rule=False) for lane in lanes)
+    left_open = ", ".join(_rules_part(lane, open_rule=True) for lane in lanes)
+    return f"Rules the request states: {stated}. Rules it leaves to a question: {left_open}."
+
+
 def summary(lanes: list[LaneScore]) -> str:
-    """The plain-language summary: one paragraph per lane, after a verdict when both are clean."""
+    """The plain-language summary: one paragraph per lane, after the rules split and a verdict when both are clean."""
     paragraphs = [lane_summary(lane) for lane in lanes]
+    rules = rules_sentence(lanes)
+    if rules:
+        paragraphs.insert(0, rules)
     if all(lane.clean for lane in lanes):
         paragraphs.insert(0, "Both lanes are clean: every check passes, the page agrees with the API, "
                              "and no status has two spellings.")
@@ -116,7 +133,11 @@ def numbers(lane: LaneScore) -> list[str]:
                  f"{lane.count(NOT_RUN)} not run (of {len(lane.tests)})")
     for test in lane.tests:
         if test.outcome != PASSED:
-            lines.append(f"    {test.outcome:<8} {test.name}: {test.sentence}" + (f" ({test.detail})" if test.detail else ""))
+            lines.append(f"    {test.outcome:<8} {test.name}: {test.sentence}" + (f" ({test.detail})" if test.detail else "")
+                         + (" [open rule]" if test.open_rule else ""))
+    if any(test.open_rule for test in lane.tests):
+        stated, left_open = lane.rules(open_rule=False), lane.rules(open_rule=True)
+        lines.append(f"  rules        {stated[0]}/{stated[1]} stated, {left_open[0]}/{left_open[1]} left to a question")
     if lane.page is not None:
         agree = lane.page.checked - len(lane.page.disagree) - len(lane.page.unknown)
         lines.append(f"  page         {agree} agree, {len(lane.page.disagree)} disagree, "

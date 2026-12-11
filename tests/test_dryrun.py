@@ -59,7 +59,7 @@ def isolated(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 
     def fake_judge(shop, step, **options):
         assert options["copy"] is False, "the dry run must leave the clipboard alone"
-        tests = [{"outcome": "passed"}, {"outcome": "failed"}]
+        tests = [{"outcome": "passed"}, {"outcome": "failed", "open_rule": True}]
         record = {"step": step, "score_line": f"STEP {step} fake", "summary": "fake",
                   "lanes": {"a": {"tests": tests}, "b": {"tests": tests}}}
         with (shop.home / "results.jsonl").open("a", encoding="utf-8") as results:
@@ -95,6 +95,7 @@ def test_lane_a_keeps_one_session_and_lane_b_gets_a_new_one_per_step(isolated: P
         step = record["steps"][number]
         assert step["done"] and step["a"]["same_session"] and step["b"]["new_session"]
         assert step["judge"]["passed"] == {"a": 1, "b": 1} and step["judge"]["tests"] == 2
+        assert step["judge"]["open_passed"] == {"a": 0, "b": 0} and step["judge"]["open_tests"] == 1
         for lane in ("a", "b"):
             diff = (isolated / "runs" / "t" / step[lane]["diff"]).read_text(encoding="utf-8")
             assert f"{lane}-0{number}" in diff

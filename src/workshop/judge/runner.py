@@ -25,7 +25,10 @@ from src.workshop.writes import put_bytes, put_text
 #: Apps starting at once while a test runs: enough to hide the start, light on a laptop.
 AHEAD = 3
 REQUEST_TIMEOUT_S = 5
-PYTEST_INI = "[pytest]\npython_files = step_*.py\npython_functions = test_*\n"
+#: The marker on a test of a rule the change request leaves to a question (docs/judge.md).
+OPEN_RULE = "open_rule"
+PYTEST_INI = ("[pytest]\npython_files = step_*.py\npython_functions = test_*\n"
+              f"markers =\n    {OPEN_RULE}: a rule the change request leaves to a question\n")
 
 
 class AppSupply:
@@ -107,6 +110,7 @@ class _Judging:
         self.supply: Optional[AppSupply] = None
         self.order: list[str] = []
         self.sentences: dict[str, str] = {}
+        self.open_rules: set[str] = set()
         self.outcomes: dict[str, str] = {}
         self.details: dict[str, str] = {}
         self.broken: list[str] = []
@@ -119,6 +123,7 @@ class _Judging:
     def pytest_collection_finish(self, session: pytest.Session) -> None:
         self.order = [item.nodeid for item in session.items]
         self.sentences = {item.nodeid: _sentence(item) for item in session.items}
+        self.open_rules = {item.nodeid for item in session.items if item.get_closest_marker(OPEN_RULE)}
         self.supply = self._supply_for(len(session.items))
 
     @pytest.fixture
@@ -165,4 +170,5 @@ def run_tests(pack: dict[str, bytes], folder: Path, python: Path, *, dead_reason
         problem = "; ".join(plugin.broken) or f"pytest exit {int(code)}"
         raise WorkshopError(f"the judge pack could not be run: {problem}")
     return [Outcome(name=nodeid, sentence=plugin.sentences[nodeid], outcome=plugin.outcomes.get(nodeid, NOT_RUN),
-                        detail=plugin.details.get(nodeid, "")) for nodeid in plugin.order]
+                    detail=plugin.details.get(nodeid, ""), open_rule=nodeid in plugin.open_rules)
+            for nodeid in plugin.order]

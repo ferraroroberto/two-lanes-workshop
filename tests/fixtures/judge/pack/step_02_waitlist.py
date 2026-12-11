@@ -1,4 +1,5 @@
 """Fixture judge pack, step 2: reservations and waitlist. A sample for the judge's own tests."""
+import pytest
 
 
 def _lend_and_queue(api):
@@ -22,6 +23,7 @@ def test_return_to_waitlist(api):
     assert status == "reserved", f"the tool goes back to {status} instead of reserved"
 
 
+@pytest.mark.open_rule
 def test_only_first_in_line(api):
     """A reserved tool and someone else in the room"""
     loan_id = _lend_and_queue(api)

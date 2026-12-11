@@ -30,6 +30,12 @@ Every sentence is a template filled from the numbers, so every laptop says the s
 
 When both lanes pass every test, the page agrees everywhere and no status has two spellings, the summary opens by saying that both lanes are clean.
 
+From step 2 the summary then splits the tests in two: the rules the change request states, and the [open rules](../GLOSSARY.md), which it leaves to a question. A lane that follows the request but guesses what it leaves open shows the gap in the second count only:
+
+> Rules the request states: A 22/22, B 22/22. Rules it leaves to a question: A 5/7, B 7/7.
+
+The numbers repeat the split per lane, and mark each failing open-rule test `[open rule]`. The score line is unchanged.
+
 ## Writing judge pack tests
 
 The judge packs are written in the git-ignored `facilitator/source/judge/` and [sealed into the vault](facilitator-guide.md#vault). Each pack is flat:
@@ -38,6 +44,7 @@ The judge packs are written in the git-ignored `facilitator/source/judge/` and [
 - **The fixture:** `api`, an `httpx.Client` bound to a fresh copy of the lane's app, freshly seeded. Tests take no other fixture, and no `conftest.py` is read.
 - **A file is self-contained.** It imports nothing from the pack. A helper is a function in the same file.
 - **The docstring names the behaviour** ("The waitlist after a return"). Each `assert` carries a message saying what the app did instead ("the tool goes back to {status} instead of reserved").
+- **An open rule is marked.** A test that rests on one of the contract's "Settled" answers carries `@pytest.mark.open_rule`, which the judge registers. A test that also checks a stated rule is still marked, so the stated count never includes a guess.
 - **Later rules hold.** A test of an earlier step must still pass under every later step's rules. `docs/api-contract.md` ends with the three rules this asks for.
 
 The judge's own tests run a small fixture pack (`tests/fixtures/judge/pack/`) against two fixture lanes, clean and messy. They hold the score line and summary to a golden file (`tests/fixtures/judge/golden/`).

@@ -17,6 +17,8 @@ _Avoid_: ticket, a task, the task, this task, each task
 **Judge pack**: The encrypted set of contract tests for one step, which the judge runs against both workshop lanes.\
 _Avoid_: test pack
 
+**Open rule**: A rule the change request leaves to a question: one of the contract's "Settled" answers, which the step's answer card carries. Its judge-pack test is marked `open_rule`, and the judge's summary counts it apart from the rules the request states.
+
 **Rescue**: Resetting lane B to the reference state at the start of a step, after committing the broken state. Lane A is never rescued.
 
 **Checkpoint**: The reference app as it stands at the end of a step, which the gate holds to that step's judge pack and which rescue restores from.
