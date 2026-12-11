@@ -282,6 +282,69 @@ One run is not a spread. Lane A scored a little higher here than in `w1`-`w3` (1
 
 The judge now says it in one line: both lanes did everything the request asked, and the difference is entirely in what the request left open. Lane A filled those gaps silently. Lane B asked at most 3 questions, a person corrected the wrong guesses from the card, and it lost nothing.
 
+## Independent re-check: a fairness review and one more run, steps 1-7
+
+A separate session, on a different model and with no part in the runs above, read the judge, the 13 open-rule tests, the seven change requests, the answer cards, both lanes' prompts and lane B's rungs. It then ran steps 1-7 once more (`x1`) with the same harness, CLI and model as `v1`, and changed nothing.
+
+### The verdict: confirmed, with caveats
+
+**What holds.** Both lanes pass every rule the request states, at every step, and every test either lane loses is an open rule. Lane B is never behind lane A. Every lane-step fits the 7-minute budget.
+
+**What does not hold as reported.** The size of the gap, and "lane B loses nothing". `v1` gave lane A 192 and lane B 204 out of 204. `x1` gives 196 and 200, and at step 7 the lanes are one test apart: 45 against 46 of 48. Which rules lane A loses also changed. The gap depends on two things that vary from run to run: whether lane B runs its question round at step 6, and how lane A happens to guess one step-2 rule.
+
+### The run
+
+| Step | Stated rules | Open rules | Lane A stated | Lane B stated | Lane A open | Lane B open | Lane B's question round | Lane A min | Lane B min |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 9 | 0 | 9 | 9 | — | — | no grill at step 1 | 1.7 | 1.5 |
+| 2 | 13 | 3 | 13 | 13 | 3 | 3 | 3 questions | 1.3 | 1.7 |
+| 3 | 18 | 4 | 18 | 18 | 4 | 4 | 3 questions | 1.0 | 1.6 |
+| 4 | 23 | 6 | 23 | 23 | 5 | 6 | none: it built at once | 1.1 | 2.0 |
+| 5 | 27 | 9 | 27 | 27 | 8 | 9 | 1 question | 0.9 | 1.7 |
+| 6 | 31 | 13 | 31 | 31 | 10 | 11 | none: it built at once | 1.5 | 3.2 |
+| 7 | 35 | 13 | 35 | 35 | 10 | 11 | none open | 0.9 | 2.6 |
+
+- **Step 2 did not split the lanes.** Lane A let a member join the queue of a `reserved` tool, the rule it got wrong in `w1`-`w3` and `v1`. Lane B's first question recommended the wrong rule again, and the card corrected it. Both lanes scored 16 of 16.
+- **Step 4.** Lane A answers 422 to a return whose body is `{}`. Lane B passed, but it had asked nothing at this step: it refactored and built in its first call. Both lanes guessed, and lane B guessed right. This one test is the whole of lane B's lead in `x1`.
+- **Step 6.** Lane B again built in its first call, so it got no card, and it lost the same two open rules as lane A: two reservations expiring in one clock jump, and a ready reservation keeping its place.
+- **Time and spend.** Lane B's longest step is 3.2 minutes, and its seven steps took 14.2 minutes, against lane A's 8.3. Lane A spent 4.2 AI credits and 7 premium requests, lane B 5.7 and 14. Every call exited 0, and no retry fired.
+
+Over the five runs with the question round at every step (`w1`-`w3`, `v1`, `x1`), lane A passed 42 to 45 of the 48 tests at step 7 and lane B 46 to 48. Lane B led every time, by 6, 4, 3, 4 and 1 tests.
+
+### What decides the gap
+
+- **Whether lane B asks at step 6.** It asked in three of the five runs and passed all four of the step's open rules each time. In the other two (`w3`, `x1`) it built without asking and lost the same two rules both times. The lesson holds in both directions; "lane B loses nothing" does not.
+- **One step-2 guess.** In `v1`, 10 of the 12 points between the lanes trace to one rule, "only an `on_loan` tool can be reserved". The sum over the steps counts a lost test again at every later step, and two step-6 tests cannot reach their own rule without that one. `v1`'s four lost tests show two wrong rules, not four. In `x1` lane A guessed that rule the other way, and most of the gap went with it.
+
+### Is it fair?
+
+- **Nothing is rigged against lane A.** Its prompt is the change request, byte for byte. Both lanes start from the same starter, on the same model, and the judge treats them alike. No lane read a judge pack or a card: no transcript of `v1` or `x1` names one. Lane B's rungs carry no "Settled" answer. Lane A never ended a step with a question, so nothing it asked went unanswered.
+- **Ten of the 13 open rules are open, and a careful developer would ask about them.** Examples: what "409 if the rules do not allow it" covers, whether a new `plus` member overtakes a ready reservation, and whether a deposit is released on a damaged return. No test contradicts its request.
+- **Three of the 13 are answered by the request itself.** "The deposit on a tool over €100" checks only what the step-5 request says. "The waitlist after a return" follows from "borrowing it takes them off the waitlist". "The waitlist through a repair" follows from "`reserved` when the waitlist is not empty". No lane failed any of them in five runs. They add three to both lanes' open counts, and so favour neither.
+- **One request leans the wrong way.** Step 2 opens with "if a tool is on loan, a member can reserve it". Read as "only if", that is the wrong answer to "joining the queue of a `reserved` tool". Lane B recommended the wrong rule in `v1` and in `x1`, and lane A built it in four runs of five. Real requests are worded like this, so the rule is realistic. It is also the rule most of `v1`'s gap rests on.
+- **Two step-6 tests do not measure their own rule in a lane that got step 2 wrong.** "A plus member reserving a tool that is ready for a basic one" and "Reserving again after a reservation expired" both start by reserving a `reserved` tool. In `w1`-`w3` and `v1` lane A failed both with "the reservation answers 409 instead of 201", which is the step-2 rule. So `v1`'s "three timing rules at step 6" are one timing rule, plus the step-2 rule met twice more. Lane A's `v1` code would have passed the second of those tests had it been reached.
+- **The dry run's reply is more generous than the room's.** When lane B asks anything, the harness sends the whole card. The [facilitator guide](facilitator-guide.md#the-step-loop) tells a person to answer only what was asked. At step 6 of `v1` lane B asked about one of the step's four open rules, plus two things the judge does not test, and received all of the card's answers. Its 13 of 13 is therefore the most a room can get, not what a room that follows the guide would get. No run has measured that case.
+- **Only lane B can be given the answers.** The open count measures what lane A was never told, so on those tests lane A passes only when it guesses right. That is the workshop's design, not a flaw in the judge, and the earlier runs are the control: with a fixed "I accept" in place of the card, lane B did no better than lane A. The honest reading stays the one [above](#what-the-room-should-take-from-it): the question helps only when a person who knows answers it.
+
+### Would a participant understand the summary alone?
+
+Mostly. `Rules the request states: A 35/35, B 35/35. Rules it leaves to a question: A 10/13, B 11/13.` reads correctly on its own, and the sentences under it name what failed in plain words. Three things it cannot tell a reader:
+
+- **The counts are tests, and they are cumulative.** A rule lost at step 2 comes back in every later step's count.
+- **A sentence can name a rule the lane never reached.** In `v1`, "A plus member reserving a tool that is ready for a basic one: the reservation answers 409 instead of 201" reads as a tier-order mistake. It is the step-2 refusal.
+- **It does not know whether lane B asked.** In `x1` lane B's 11 of 13 looks like a lane that asked and still got it wrong. It never asked at that step.
+
+### Fixes worth considering
+
+None is applied. Each one changes a test, a prompt or the reveal, so each is the owner's call.
+
+1. **Quote the tests lost at step 7, with the spread over the runs, not the sum over the steps.** "Lane A 3 to 6 tests short, lane B 0 to 2" is what a table of participants will see. "192 against 204" counts one guess up to six times.
+2. **Let "Reserving again after a reservation expired" reach its own rule.** If the next member borrows the tool before the first reserves again, the tool is `on_loan`, and the test no longer depends on step 2. "A plus member reserving a tool that is ready" cannot avoid a `reserved` tool, so its first assertion should say that the queue was refused, not leave the order unread.
+3. **Take the marker off the three tests the request answers,** or say "ten open rules" at the reveal.
+4. **Make the dry run and the room answer the same way.** Either the room reads the whole card when lane B asks, as the harness does, or the reported lane B score is labelled as the upper bound. Which of the two the workshop teaches is a product choice.
+5. **Decide whether lane B's question round should be this easy to skip.** Step 7's prompt says to wait for the answers before touching the code. Steps 2 to 6 do not, and steps 4 and 6, where lane B built at once in `x1`, put a second instruction between the grill line and the request. The same explicit stop at every step would make the rung do what it says. It is also a change to lane B's prompt, which the calibration rule says not to tune for a win.
+6. **At the debrief, ask "did your lane B ask at this step?" before reading the rules line.** The answer explains a lane B that lost an open rule.
+
 ## Limits
 
 - The CLI's agent harness is not VS Code's. The results calibrate the steps, and the VS Code rehearsal is the real check.
