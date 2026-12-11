@@ -135,12 +135,45 @@ def test_a_call_lost_to_the_network_is_tried_once_more(isolated: Path) -> None:
     assert step["calls"][0]["retry_of"]["error"] == "Error: Failed to load models"
 
 
+class RefusingAgent(FakeAgent):
+    """The CLI rejects one call's command line, as it did a reply that began with a card line."""
+
+    def __init__(self, refuse_at: str) -> None:
+        super().__init__()
+        self.refuse_at = refuse_at
+
+    def __call__(self, prompt: Prompt, **kwargs) -> Call:
+        if kwargs["name"] != self.refuse_at:
+            return super().__call__(prompt, **kwargs)
+        (kwargs["folder"] / f"{self.refuse_at}.stderr.txt").write_text("error: unexpected argument\n", encoding="utf-8")
+        return Call(name=self.refuse_at, session_sent=prompt.session, session_reported=None, seconds=0.2,
+                    exit_code=2, timed_out=False, usage=dict.fromkeys(copilot.USAGE_FIELDS, UNKNOWN))
+
+
+def test_a_call_the_cli_refused_stops_the_run_instead_of_recording_nothing(isolated: Path) -> None:
+    with pytest.raises(WorkshopError, match="refused b-01 before it started"):
+        run.dry_run(_options(isolated, "1"), agent=RefusingAgent("b-01"))
+    step = load_json(isolated / "runs" / "t" / "run.json")["steps"]["1"]
+    assert "b" not in step and not step.get("done"), "the refused step stays to do, so a resume redoes it"
+
+
 def test_a_failure_that_is_not_the_network_is_not_retried(tmp_path: Path) -> None:
     failed = Call(name="x", session_sent="s", session_reported="s", seconds=1, exit_code=1, timed_out=False)
     (tmp_path / "x.stderr.txt").write_text("Error: something else\n", encoding="utf-8")
     assert copilot.network_error(failed, tmp_path) is None
     (tmp_path / "x.stderr.txt").write_text("Copilot could not connect to the Copilot API\n", encoding="utf-8")
     assert copilot.network_error(failed, tmp_path) == "Copilot could not connect to the Copilot API"
+
+
+def test_a_session_cut_short_by_the_sign_in_counts_as_the_network(tmp_path: Path) -> None:
+    # The CLI exports the session and exits 1; the cause is only in the session's events.
+    cut = Call(name="x", session_sent="s", session_reported="s", seconds=70, exit_code=1, timed_out=False)
+    (tmp_path / "x.stderr.txt").write_text("Session exported to: x.md\n", encoding="utf-8")
+    message = ("Execution failed: CAPI header preparation failed: GitHub credential authority error: "
+               "GitHub CLI token lookup timed out after 5 seconds")
+    events = [{"type": "assistant.turn_end", "data": {}}, {"type": "session.error", "data": {"message": message}}]
+    (tmp_path / "x.events.jsonl").write_text("".join(json.dumps(event) + "\n" for event in events), encoding="utf-8")
+    assert copilot.network_error(cut, tmp_path) == message
 
 
 def test_a_killed_run_continues_without_redoing_finished_work(isolated: Path) -> None:
@@ -182,13 +215,21 @@ def test_steps_parse_as_a_range_within_day1() -> None:
 def test_the_command_line_matches_the_lane(tmp_path: Path) -> None:
     lane_a = copilot.command(Prompt("hola", "s-1", resume=True, autopilot=True), model="m",
                              share=tmp_path / "a.md", usage=tmp_path / "a.json")
-    assert lane_a[:3] == ["copilot", "-p", "hola"]
+    assert lane_a[:2] == ["copilot", "--prompt=hola"]
     assert {"--yolo", "--autopilot"} <= set(lane_a) and "--no-ask-user" not in lane_a
     assert lane_a[lane_a.index("--resume") + 1] == "s-1" and "--session-id" not in lane_a
     lane_b = copilot.command(Prompt("hola", "s-2", resume=False, autopilot=False), model="m",
                              share=tmp_path / "b.md", usage=tmp_path / "b.json")
     assert "--autopilot" not in lane_b and "--no-ask-user" in lane_b
     assert lane_b[lane_b.index("--session-id") + 1] == "s-2"
+
+
+def test_a_reply_that_starts_with_a_card_line_is_still_the_prompt(tmp_path: Path) -> None:
+    # The CLI takes a separate argument that starts with "-" for an unknown flag and exits before the call.
+    reply = f"- Uno.\n\n{answers.BUILD}"
+    args = copilot.command(Prompt(reply, "s-3", resume=True, autopilot=False), model="m",
+                           share=tmp_path / "b.md", usage=tmp_path / "b.json")
+    assert args[1] == f"--prompt={reply}" and reply not in args[2:]
 
 
 def test_usage_the_cli_does_not_report_is_unknown_not_zero(tmp_path: Path) -> None:
@@ -271,9 +312,36 @@ def test_the_factory_commits_one_request_at_a_time_from_day1s_end(isolated: Path
     # The hidden suite grows by one file per request, and the record shows when a lane broke an old one.
     first, second = record["requests"]["1"]["suite"], record["requests"]["2"]["suite"]
     day1 = len(list(STEP0.glob("step_*.py"))) + 3
-    assert first["a"] == {"passed": day1 + 1, "tests": day1 + 1, "failed": []}, "step 0, Day 1's packs, request 1"
+    assert first["a"] == {"passed": day1 + 1, "tests": day1 + 1, "failed": [], "retired": []}, \
+        "step 0, Day 1's packs, request 1"
     assert second["a"]["failed"] == ["backlog_01_x.py"] and second["b"]["passed"] == day1 + 2
     assert record["requests"]["1"]["shape"]["a"]["loc"] >= 0
+
+
+def test_a_later_request_retires_a_test_only_while_its_rule_is_out(tmp_path: Path) -> None:
+    suite = _suite(tmp_path, 4)
+    backlog = tmp_path / "source" / "backlog"
+    (backlog / "backlog_02_x.py").write_text('RETIRES = {"step_03_x.py::test_rate": 4}\n', encoding="utf-8")
+    (backlog / "backlog_03_x.py").write_text('RETIRES = {"backlog_01_x.py::test_old": None}\n', encoding="utf-8")
+    assert suite.retired(1) == set()
+    assert suite.retired(3) == {"step_03_x.py::test_rate", "backlog_01_x.py::test_old"}
+    assert suite.retired(4) == {"backlog_01_x.py::test_old"}, "a reversal brings the Day 1 test back"
+
+    def runner(pack: dict[str, bytes], lane: Path, python: Path) -> list[Outcome]:
+        return [Outcome(name="backlog_01_x.py::test_old", sentence="", outcome=FAILED),
+                Outcome(name="backlog_01_x.py::test_new", sentence="", outcome=PASSED)]
+
+    score = factory.HiddenSuite(suite.source, runner).score(3, tmp_path, tmp_path)
+    assert score == {"passed": 1, "tests": 1, "failed": [], "retired": sorted(suite.retired(3))}
+
+
+def test_the_judge_collects_the_hidden_suites_files(tmp_path: Path) -> None:
+    from src.workshop.judge.runner import run_tests
+
+    pack = {"backlog_01_x.py": b"def test_collected():\n    pass\n", "step_00_x.py": b"def test_too():\n    pass\n"}
+    outcomes = run_tests(pack, tmp_path, tmp_path, dead_reason="no app is needed here")
+    assert {(outcome.name, outcome.outcome) for outcome in outcomes} == {
+        ("backlog_01_x.py::test_collected", PASSED), ("step_00_x.py::test_too", PASSED)}
 
 
 def test_the_factory_needs_the_hidden_suite_before_anything_runs(isolated: Path) -> None:

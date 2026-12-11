@@ -27,7 +27,8 @@ AHEAD = 3
 REQUEST_TIMEOUT_S = 5
 #: The marker on a test of a rule the change request leaves to a question (docs/judge.md).
 OPEN_RULE = "open_rule"
-PYTEST_INI = ("[pytest]\npython_files = step_*.py\npython_functions = test_*\n"
+#: The judge packs, and the aging factory's hidden suite (docs/aging.md).
+PYTEST_INI = ("[pytest]\npython_files = step_*.py backlog_*.py\npython_functions = test_*\n"
               f"markers =\n    {OPEN_RULE}: a rule the change request leaves to a question\n")
 
 

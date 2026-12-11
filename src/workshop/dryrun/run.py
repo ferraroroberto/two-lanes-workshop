@@ -145,6 +145,10 @@ class DryRun:
         done = self._send(prompt, name, lane)
         error = copilot.network_error(done, self.folder)
         if error is None:
+            if done.exit_code not in (0, None) and done.session_reported is None:
+                # Recorded as done, a call that never started would pass for a lane that built nothing.
+                raise WorkshopError(f"the CLI refused {name} before it started (exit {done.exit_code}): "
+                                    f"see {self.folder / f'{name}.stderr.txt'}. Resume the run once it is fixed.")
             return done
         log.warning("⚠️ %s: network error (%s); trying once more", name, error)
         # A session the failed call already opened is resumed, never opened a second time.
