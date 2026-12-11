@@ -14,12 +14,12 @@
       "en": "One gate command"
     },
     "why": {
-      "es": "«Hecho» pasa a ser una línea que imprime la máquina, no algo que afirma el agente.",
-      "en": "\"Done\" becomes a line the machine prints, not a claim the agent makes."
+      "es": "Hoy cuesta ejecutar el gate hasta que sale verde. «Hecho» pasa a ser una línea que imprime la máquina, no algo que afirma el agente.",
+      "en": "Today it costs running the gate until it is green. \"Done\" becomes a line the machine prints, not a claim the agent makes."
     }
   },
   "debrief": {
-    "es": "¿Cómo sabes que las multas del carril A están bien?",
-    "en": "How do you know lane A's fees are right?"
+    "es": "¿Cómo sabes que las multas del carril A están bien? ¿Y qué le costó al carril B saberlo?",
+    "en": "How do you know lane A's fees are right? And what did it cost lane B to know?"
   }
 }

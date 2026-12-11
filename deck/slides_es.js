@@ -134,7 +134,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "Peldaño del carril B: Instrucciones y mapa del repo",
-          "text": "Un agente que lee el mapa antes de escribir pone el código donde toca, no donde cae."
+          "text": "Hoy es papeleo: el carril B lee y escribe un mapa antes de la primera línea. Un agente que lee el mapa pone el código donde toca, no donde cae."
         },
         {
           "label": "Carril A",
@@ -170,7 +170,7 @@ window.DECK = {
       "kind": "debrief",
       "time": "10:47",
       "kicker": "Paso 1 · puesta en común",
-      "title": "¿Qué leyó el carril B antes de escribir una línea?",
+      "title": "¿Qué leyó y escribió el carril B antes de su primera línea de código, y cuánto más tardó que el carril A?",
       "text": "Dos voluntarios: carril A junto a carril B.",
       "image": "debrief.png"
     },
@@ -184,7 +184,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "Peldaño del carril B: Preguntar y luego especificar",
-          "text": "Cada pregunta que el agente hace ahora es una suposición que no hará en silencio después."
+          "text": "Hoy cuesta una ronda de preguntas y una spec. Cada pregunta que el agente hace ahora es una suposición que no hará en silencio."
         },
         {
           "label": "Carril A",
@@ -220,7 +220,7 @@ window.DECK = {
       "kind": "debrief",
       "time": "11:02",
       "kicker": "Paso 2 · puesta en común",
-      "title": "¿Qué pregunta respondió el carril A por ti, en silencio?",
+      "title": "¿Qué pregunta respondió el carril A por ti, en silencio? ¿Valió la ronda sus minutos?",
       "text": "Dos voluntarios: carril A junto a carril B.",
       "image": "debrief.png"
     },
@@ -234,7 +234,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "Peldaño del carril B: Una sola orden de verificación",
-          "text": "«Hecho» pasa a ser una línea que imprime la máquina, no algo que afirma el agente."
+          "text": "Hoy cuesta ejecutar el gate hasta que sale verde. «Hecho» pasa a ser una línea que imprime la máquina, no algo que afirma el agente."
         },
         {
           "label": "Carril A",
@@ -270,7 +270,7 @@ window.DECK = {
       "kind": "debrief",
       "time": "11:17",
       "kicker": "Paso 3 · puesta en común",
-      "title": "¿Cómo sabes que las multas del carril A están bien?",
+      "title": "¿Cómo sabes que las multas del carril A están bien? ¿Y qué le costó al carril B saberlo?",
       "text": "Dos voluntarios: carril A junto a carril B.",
       "image": "debrief.png"
     },
