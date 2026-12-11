@@ -14,12 +14,12 @@
       "en": "Grill, then spec"
     },
     "why": {
-      "es": "Cada pregunta que el agente hace ahora es una suposición que no hará en silencio después.",
-      "en": "Every question the agent asks now is a guess it will not make silently later."
+      "es": "Hoy cuesta una ronda de preguntas y una spec. Cada pregunta que el agente hace ahora es una suposición que no hará en silencio.",
+      "en": "Today it costs a question round and a spec. Every question the agent asks now is a guess it will not make silently."
     }
   },
   "debrief": {
-    "es": "¿Qué pregunta respondió el carril A por ti, en silencio?",
-    "en": "Which question did lane A silently answer for you?"
+    "es": "¿Qué pregunta respondió el carril A por ti, en silencio? ¿Valió la ronda sus minutos?",
+    "en": "Which question did lane A silently answer for you? Was the round worth its minutes?"
   }
 }

@@ -14,13 +14,14 @@ two-lanes-workshop/
   starter/             the app both workshop lanes start from (never edited live)
   steps/01 ... 07/     change-request.{es,en}.md, prompt-a.es.md, prompt-b.es.md, answer-card.{es,en}.md,
                        rung/, slide.json
-                       and rung-addition.md from step 2 (steps/README.md)
+                       and rung-addition.md from step 2 (steps/README.md);
+                       01 to 03 are Day 1, 04 to 07 are Day 180 (docs/rung-map.md)
     rounds/            day1.md and day180.md, each round's GUIDE.md
   vault/               encrypted zips (judge, rescue, solutions, the Day 180 round)
   deck/                slideshow.html (EN) and slideshow_es.html, their data and scripts; assets/ for illustrations
   scripts/             facilitator tooling (vault and deck builds) and the gate with its ratchets
   tests/               tests for src/workshop and scripts
-  docs/                layout.md, architecture.mmd, ratchet rules, workshop documents
+  docs/                layout.md, architecture.mmd, rung-map.md, ratchet rules, workshop documents
   .ratchets/           ratchet baselines
   facilitator/source/  plain-text contract tests and solutions, git-ignored
   facilitator/passwords.env  the vault passwords, git-ignored
@@ -35,6 +36,7 @@ two-lanes-workshop/
 - Facilitator tooling that participants never run: `scripts/`, run from the root as `python -m scripts.<name>`.
 - Tests: `tests/`, mirroring what they test, with their sample data under `tests/fixtures/`. The starter's own tests stay inside the starter, because they travel with it into both workshop lanes.
 - Anything a workshop lane receives: `starter/` or a step's `rung/` folder, never `src/`.
+- Which rung lane B meets at which step, and where each is expected to pay: [rung-map.md](rung-map.md).
 - The rounds live under the participant's user folder, outside the clone, one folder per opened round with a sandbox per workshop lane, each with its own `.venv`. The typed passwords and the downloaded packages live in a per-user application folder that is not a parent of any sandbox ([lanes.md](lanes.md)).
 
 ## Declared exceptions

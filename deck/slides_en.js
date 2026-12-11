@@ -134,7 +134,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "Lane B's rung: Instructions and a layout map",
-          "text": "An agent that reads the map before writing puts code where it belongs, not where it lands."
+          "text": "Today it is paperwork: lane B reads and writes a map before its first line. An agent that reads the map puts code where it belongs, not where it lands."
         },
         {
           "label": "Lane A",
@@ -170,7 +170,7 @@ window.DECK = {
       "kind": "debrief",
       "time": "10:47",
       "kicker": "Step 1 · debrief",
-      "title": "What did lane B read before writing a line?",
+      "title": "What did lane B read and write before its first line of code, and how much longer did it take than lane A?",
       "text": "Two volunteers: lane A next to lane B.",
       "image": "debrief.png"
     },
@@ -184,7 +184,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "Lane B's rung: Grill, then spec",
-          "text": "Every question the agent asks now is a guess it will not make silently later."
+          "text": "Today it costs a question round and a spec. Every question the agent asks now is a guess it will not make silently."
         },
         {
           "label": "Lane A",
@@ -220,7 +220,7 @@ window.DECK = {
       "kind": "debrief",
       "time": "11:02",
       "kicker": "Step 2 · debrief",
-      "title": "Which question did lane A silently answer for you?",
+      "title": "Which question did lane A silently answer for you? Was the round worth its minutes?",
       "text": "Two volunteers: lane A next to lane B.",
       "image": "debrief.png"
     },
@@ -234,7 +234,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "Lane B's rung: One gate command",
-          "text": "\"Done\" becomes a line the machine prints, not a claim the agent makes."
+          "text": "Today it costs running the gate until it is green. \"Done\" becomes a line the machine prints, not a claim the agent makes."
         },
         {
           "label": "Lane A",
@@ -270,7 +270,7 @@ window.DECK = {
       "kind": "debrief",
       "time": "11:17",
       "kicker": "Step 3 · debrief",
-      "title": "How do you know lane A's fees are right?",
+      "title": "How do you know lane A's fees are right? And what did it cost lane B to know?",
       "text": "Two volunteers: lane A next to lane B.",
       "image": "debrief.png"
     },

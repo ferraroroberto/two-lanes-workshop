@@ -14,12 +14,12 @@
       "en": "Instructions and a layout map"
     },
     "why": {
-      "es": "Un agente que lee el mapa antes de escribir pone el código donde toca, no donde cae.",
-      "en": "An agent that reads the map before writing puts code where it belongs, not where it lands."
+      "es": "Hoy es papeleo: el carril B lee y escribe un mapa antes de la primera línea. Un agente que lee el mapa pone el código donde toca, no donde cae.",
+      "en": "Today it is paperwork: lane B reads and writes a map before its first line. An agent that reads the map puts code where it belongs, not where it lands."
     }
   },
   "debrief": {
-    "es": "¿Qué leyó el carril B antes de escribir una línea?",
-    "en": "What did lane B read before writing a line?"
+    "es": "¿Qué leyó y escribió el carril B antes de su primera línea de código, y cuánto más tardó que el carril A?",
+    "en": "What did lane B read and write before its first line of code, and how much longer did it take than lane A?"
   }
 }
