@@ -4,7 +4,7 @@ One folder per step, `01` to `07`. Each holds:
 
 - `change-request.es.md`: the change request pasted into both workshop lanes, and `change-request.en.md`, its English text for the deck.
 - `prompt-a.es.md`: lane A's prompt, the change request alone.
-- `prompt-b.es.md`: lane B's prompt, the same change request with one or two lines about the step's rung.
+- `prompt-b.es.md`: lane B's prompt, the same change request with one or two lines about the step's rung. From step 2 it opens with the grill line, so lane B asks its question round at every step instead of guessing what the request leaves open.
 - `rung/`: the template files `rung.bat N` copies into lane B, at the paths they take there.
 - `rung-addition.md` (steps 2 to 7): only the lines the rung adds to lane B's `.github/copilot-instructions.md`, for a person who adapted theirs and merges by hand. The full file is in `rung/`.
 - `answer-card.es.md` and `answer-card.en.md`: the step's rules and the contract's "Settled" answers, as the person in the room gives them when lane B asks. The dry run replies with the Spanish card ([dry run](../docs/dry-run.md#what-one-step-does)).

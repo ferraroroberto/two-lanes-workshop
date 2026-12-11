@@ -81,6 +81,14 @@ def test_prompts_carry_the_change_request_verbatim(step: int) -> None:
     assert request.rstrip("\n") in prompt_b and prompt_b != request
 
 
+@pytest.mark.parametrize("step", range(2, 8))
+def test_lane_b_opens_every_step_from_2_with_the_grill(step: int) -> None:
+    # Without this first line the agent skips the question round, and the rules the request
+    # leaves open are guessed silently, as lane A guesses them.
+    first_line = _read(_folder(step) / "prompt-b.es.md").splitlines()[0]
+    assert first_line.startswith("Sigue prompts/grill.md")
+
+
 @pytest.mark.parametrize("step", NUMBERS)
 def test_change_requests_name_exactly_the_contract_endpoints(step: int) -> None:
     expected = _endpoints(_contract_section(step))

@@ -1,3 +1,5 @@
+Sigue prompts/grill.md: primero una ronda de preguntas, luego la spec en docs/specs/03-fees.md, y solo después construye.
+
 Los préstamos vencen a los 7 días. Añade un reloj de pruebas (`PUT /api/clock`), marca los préstamos vencidos en la página y calcula multas de 1 € por día, máximo 20 € por préstamo.
 
 - `PUT /api/clock` con `{today}` en formato `YYYY-MM-DD`: responde 200 y la fecha de la aplicación pasa a ser `today`. Responde 422 si no es una fecha ISO.
