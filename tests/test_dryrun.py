@@ -165,6 +165,17 @@ def test_a_failure_that_is_not_the_network_is_not_retried(tmp_path: Path) -> Non
     assert copilot.network_error(failed, tmp_path) == "Copilot could not connect to the Copilot API"
 
 
+def test_a_session_cut_short_by_the_sign_in_counts_as_the_network(tmp_path: Path) -> None:
+    # The CLI exports the session and exits 1; the cause is only in the session's events.
+    cut = Call(name="x", session_sent="s", session_reported="s", seconds=70, exit_code=1, timed_out=False)
+    (tmp_path / "x.stderr.txt").write_text("Session exported to: x.md\n", encoding="utf-8")
+    message = ("Execution failed: CAPI header preparation failed: GitHub credential authority error: "
+               "GitHub CLI token lookup timed out after 5 seconds")
+    events = [{"type": "assistant.turn_end", "data": {}}, {"type": "session.error", "data": {"message": message}}]
+    (tmp_path / "x.events.jsonl").write_text("".join(json.dumps(event) + "\n" for event in events), encoding="utf-8")
+    assert copilot.network_error(cut, tmp_path) == message
+
+
 def test_a_killed_run_continues_without_redoing_finished_work(isolated: Path) -> None:
     with pytest.raises(Killed):
         run.dry_run(_options(isolated, "1-2"), agent=FakeAgent(kill_at="b-02"))

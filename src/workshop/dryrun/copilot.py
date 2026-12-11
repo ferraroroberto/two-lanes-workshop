@@ -22,9 +22,9 @@ MODEL_ID = "mai-code-2-flash"
 MULTIPLIER = 1.0
 #: Lane B's reply when its first call asked nothing: the person lets it carry on.
 GO_AHEAD = "Adelante, construye."
-#: Stderr lines that mean the call never reached the model, so trying once more is fair.
+#: Errors that mean the call could not reach the model, or lost it mid-session, so trying once more is fair.
 NETWORK_ERRORS = ("could not connect", "failed to load models", "econnreset", "etimedout", "enotfound",
-                  "network error", "socket hang up")
+                  "network error", "socket hang up", "credential authority error", "token lookup timed out")
 UNKNOWN = "unknown"
 
 #: The usage file's session totals, by the name the run records them under.
@@ -135,14 +135,32 @@ def reply(message: str, card: str) -> str:
 
 
 def network_error(done: Call, folder: Path) -> Optional[str]:
-    """The stderr line showing that a failed call never got through, or None."""
+    """The stderr line or session error showing that a failed call lost the model, or None."""
     if done.timed_out or done.exit_code in (0, None):
         return None
     try:
         lines = (folder / f"{done.name}.stderr.txt").read_text(encoding="utf-8", errors="replace").splitlines()
     except FileNotFoundError:
-        return None
+        lines = []
+    lines += session_errors(folder / f"{done.name}.events.jsonl")
     return next((line.strip() for line in lines if any(mark in line.lower() for mark in NETWORK_ERRORS)), None)
+
+
+def session_errors(events: Path) -> list[str]:
+    """The messages of the call's `session.error` events: a session cut short exits with only these."""
+    try:
+        lines = events.read_text(encoding="utf-8", errors="replace").splitlines()
+    except FileNotFoundError:
+        return []
+    found = []
+    for line in lines:
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(event, dict) and event.get("type") == "session.error":
+            found.append(str((event.get("data") or {}).get("message", "")))
+    return found
 
 
 def read_usage(path: Path) -> dict[str, object]:
