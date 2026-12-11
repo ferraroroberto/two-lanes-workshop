@@ -1,31 +1,49 @@
 # Workshop lanes
 
-What `setup.bat` puts on a participant's laptop, and which VS Code settings make lane A an autopilot lane and lane B an asking one.
+What a participant's laptop holds for the two rounds, Day 1 and Day 180, and which VS Code settings make lane A an autopilot lane and lane B an asking one.
 
 ## On disk
 
 ```
-%USERPROFILE%\two-lanes\
-  lane-a\     a copy of starter/, its own git repository, one commit: starter
-  lane-b\     the same
-  .venv\      the app's packages, for both lanes
-  .keys       vault passwords already typed (never inside a lane or the clone)
+%USERPROFILE%\two-lanes\                  the participant's folder: the rounds, and nothing sealed
+  day1\                                   made by `open.bat day1`, from starter/
+    A\        lane A's sandbox: its own git repository (one commit, starter) and its own .venv
+    B\        lane B's sandbox, the same
+    GUIDE.md  the round's short guide, beside the sandboxes, so neither agent reads it
+  day180\                                 unlocked by `open.bat day180`, from the vault
+    A\  B\    the aged apps, with their git history; the aged commit is tagged day-180
+    GUIDE.md
+  results.jsonl  judge-N.md               what the judge records
+%LOCALAPPDATA%\two-lanes\                 kept out of reach of every sandbox
+  keys.json   vault passwords already typed
+  wheels\     the app's packages, downloaded once by `setup.bat`
 ```
 
-The lanes are outside the clone, so neither agent can read the vault. A lane commits with the person's own git identity, hooks and signing; only a laptop with no identity gets a fallback one. A commit hook that rejects these commits stops `setup.bat` with the hook's own message.
+Each sandbox is a self-contained project. A participant opens the agent session **inside one sandbox**, so the agent sees that context only. What it can reach by walking up is the round's folder and the participant's folder, and neither holds a later round, a judge pack, a solution or a password: a round exists on disk only once it is opened, and the typed passwords live in a folder that is not a parent of any sandbox. `tests/test_no_spoilers.py` opens Day 1 in a temporary user folder and proves it. An agent with a terminal can still read anywhere on the disk; the guide asks people not to point it elsewhere.
 
-`setup.bat --force` renames the old lanes to `lane-a.old-<time>` and `lane-b.old-<time>`; nothing is deleted.
+The rounds are outside the clone, so neither agent can read the vault. A sandbox commits with the person's own git identity, hooks and signing; only a laptop with no identity gets a fallback one. A commit hook that rejects these commits stops `open.bat` with the hook's own message.
+
+## Opening a round
+
+- `setup.bat` is the one-time install: the clone's `.venv` and the app's packages, downloaded into `wheels\`. It needs the network; nothing after it does.
+- `open.bat day1` makes Day 1 from `starter/`. Day 1 is not sealed: all of it is already in the clone.
+- `open.bat day180` asks for the password on the Day 180 slide, opens `day180.zip` from the vault, and checks that every entry sits under `A/` or `B/` and that both carry a git history.
+- Either way the round is built in a hidden folder beside it and renamed into place only once complete, so a wrong password or a broken zip leaves nothing on disk.
+- Each sandbox then gets its own `.venv`, installed from `wheels\` with no network, and its settings. Run again, `open.bat` only installs what is missing and reopens the two windows; it never replaces a sandbox.
+- `reset.bat a` (or `b`) puts a Day 180 sandbox back at its aged commit, the tag `day-180`. What was there is committed first and kept on a `before-reset-<time>` branch.
+
+Commands that take a step find its round: steps 0 to 3 are Day 1, steps 4 to 7 and `final` are Day 180.
 
 ## Settings written to each lane
 
-`setup.bat` writes `.vscode/settings.json` in each lane, and `rescue.bat` writes lane B's again.
+`open.bat` writes `.vscode/settings.json` in each sandbox, and `rescue.bat` writes lane B's again. The settings name this laptop's paths, so git ignores them along with `.venv` (`.git/info/exclude`).
 
 | Key | Lane A | Lane B | What it does |
 |---|---|---|---|
 | `chat.agent.enabled` | `true` | `true` | Agent mode is available (the default; a machine-level setting can switch it off) |
 | `chat.newSession.defaultMode` | `agent` | `agent` | A new chat opens in agent mode |
 | `chat.permissions.default` | `autopilot` | `autoApprove` | The permission level of a new chat: **Autopilot** or **Allow all** (called Bypass Approvals in the settings editor) |
-| `terminal.integrated.env.windows` | `VIRTUAL_ENV`, `PATH` | the same | `python` in the lane's terminal is the one in `two-lanes\.venv` |
+| `terminal.integrated.env.windows` | `VIRTUAL_ENV`, `PATH` | the same | `python` in the sandbox's terminal is the one in its own `.venv` |
 
 The one difference between the lanes is the permission level. Both levels run tools and terminal commands without asking. Autopilot also answers the agent's own questions and keeps going until the work is done, while the other level leaves a question waiting for the person.
 
@@ -51,7 +69,7 @@ Behaviour is confirmed by running both lanes in a real VS Code with Copilot: lan
 
 ## What the workspace cannot control
 
-- **Trust.** VS Code asks "Do you trust the authors of the files in this folder?" on first open. Until the answer is yes, the folder is in Restricted Mode and the agent is off. Ticking "trust the parent folder" covers both lanes.
+- **Trust.** VS Code asks "Do you trust the authors of the files in this folder?" on first open. Until the answer is yes, the folder is in Restricted Mode and the agent is off. Ticking "trust the parent folder" covers both sandboxes of the round.
 - **`chat.autoReply`.** If a person has switched it on in their user settings, lane B stops asking. It is off by default, and `selfcheck.bat` fails its line when it is on.
 - **Machine-level settings.** Where a machine-level setting disables auto-approval, a new chat falls back to Default Permissions in both lanes.
 - **The model.** Each person picks it in both windows.

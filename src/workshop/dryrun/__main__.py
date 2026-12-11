@@ -21,7 +21,7 @@ log = logging.getLogger("workshop")
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="dryrun", description="Run both workshop lanes on the Copilot CLI.")
-    parser.add_argument("--steps", default="1-7", help="a step or a range, such as 1-4 (default 1-7)")
+    parser.add_argument("--steps", default="1-3", help="a Day 1 step or a range, such as 1-2 (default 1-3)")
     parser.add_argument("--run", dest="name", help="name of a new run (default: the date and time)")
     parser.add_argument("--resume-run", metavar="NAME", help="continue this run after its last finished phase")
     parser.add_argument("--budget", type=float, default=DEFAULT_BUDGET,

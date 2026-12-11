@@ -23,7 +23,7 @@ MANUAL = [question[0] for question in sc.QUESTIONS]
 @pytest.fixture
 def shop(tmp_path: Path) -> Workshop:
     (tmp_path / "clone").mkdir()
-    return Workshop(clone=tmp_path / "clone", home=tmp_path / "user" / "two-lanes")
+    return Workshop(clone=tmp_path / "clone", home=tmp_path / "user" / "two-lanes", keep=tmp_path / "user" / "keep")
 
 
 def _result_file(shop: Workshop) -> list[str]:
@@ -149,6 +149,28 @@ def test_packages_already_installed_do_not_hide_an_unreachable_index(
 
     assert sc.check_pip(shop).state == sc.FAIL
     assert "--no-cache-dir" in asked[-1] and asked[-1][-1] == "pyzipper==0.4.0"
+
+
+def test_the_packages_line_fails_until_setup_has_downloaded_them(shop: Workshop) -> None:
+    assert sc.check_wheels(shop).state == sc.FAIL
+
+
+@pytest.mark.parametrize(("pip_exit", "state"), [(0, "pass"), (1, "fail")])
+def test_the_packages_line_asks_pip_for_an_install_with_no_network(
+    shop: Workshop, monkeypatch: pytest.MonkeyPatch, pip_exit: int, state: str
+) -> None:
+    shop.wheels.mkdir(parents=True)
+    (shop.wheels / "fastapi-0-py3-none-any.whl").write_bytes(b"")
+    asked = []
+
+    def pip(args: list[str], **options: object) -> subprocess.CompletedProcess[str]:
+        asked.append(args)
+        return subprocess.CompletedProcess(args, pip_exit, "", "")
+
+    monkeypatch.setattr(sc, "run", pip)
+
+    assert sc.check_wheels(shop).state == state
+    assert {"--dry-run", "--no-index"} <= set(asked[-1]) and str(shop.wheels) in asked[-1]
 
 
 def _app(shop: Workshop, main: str) -> None:

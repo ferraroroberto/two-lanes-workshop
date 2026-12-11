@@ -22,12 +22,13 @@ from src.workshop.dryrun.copilot import MULTIPLIER, UNKNOWN, Call, Prompt
 from src.workshop.dryrun.records import RUNS, load_json, save_json, save_text
 from src.workshop.judge.command import judge, load_results
 from src.workshop.judge.model import PASSED
-from src.workshop.judge.packs import LAST_STEP
 from src.workshop.lanes import commit_all, git
+from src.workshop.rounds import open_round
 from src.workshop.rung import copy_rung
 from src.workshop.setup_command import setup
 from src.workshop.shop import (
     CLONE_ROOT,
+    DAY180_FIRST_STEP,
     EXIT_NOT_CONFIRMED,
     LANES,
     Workshop,
@@ -35,6 +36,7 @@ from src.workshop.shop import (
     run,
 )
 from src.workshop.vault import store_key
+from src.workshop.writes import move_folder
 
 log = logging.getLogger("workshop")
 
@@ -44,6 +46,8 @@ DEFAULT_BUDGET = 200.0
 #: Long enough for an agent that has lost its way; the room's hard stop is 7 minutes of agent time.
 DEFAULT_TIMEOUT_MIN = 30.0
 LANES_ROOT = Path(tempfile.gettempdir()) / "two-lanes-dryrun"
+#: The dry run drives the Day 1 round, whose steps run from 1 up to Day 180's first.
+LAST_DRY_RUN_STEP = DAY180_FIRST_STEP - 1
 MULTIPLIER_SOURCE = "probe of 2026-12-10, docs/dry-run.md"
 
 Agent = Callable[..., Call]
@@ -62,14 +66,14 @@ class Options:
 
 
 def parse_steps(text: str) -> list[int]:
-    """'1-4' or '3' as a list of steps, each 1 to LAST_STEP."""
+    """'1-3' or '3' as a list of Day 1 steps."""
     first, _, last = text.strip().partition("-")
     try:
         low, high = int(first), int(last or first)
     except ValueError as exc:
-        raise WorkshopError(f"--steps takes a step or a range such as 1-4; got {text!r}.") from exc
-    if not 1 <= low <= high <= LAST_STEP:
-        raise WorkshopError(f"--steps must lie within 1-{LAST_STEP}; got {text!r}.")
+        raise WorkshopError(f"--steps takes a step or a range such as 1-3; got {text!r}.") from exc
+    if not 1 <= low <= high <= LAST_DRY_RUN_STEP:
+        raise WorkshopError(f"--steps must lie within Day 1's steps, 1-{LAST_DRY_RUN_STEP}; got {text!r}.")
     return list(range(low, high + 1))
 
 
@@ -111,7 +115,9 @@ class DryRun:
                  agent: Agent = copilot.call) -> None:
         self.record, self.folder, self.options = record, folder, options
         self.passwords, self.agent = passwords, agent
-        self.shop = Workshop(clone=CLONE_ROOT, home=Path(record["lanes"]))
+        home = Path(record["lanes"])
+        # Beside the run's folder, never above its sandboxes, as on a participant's laptop.
+        self.shop = Workshop(clone=CLONE_ROOT, home=home, keep=home.with_name(f"{home.name}-keep"))
 
     def save(self) -> None:
         save_json(self.folder / "run.json", self.record)
@@ -119,8 +125,12 @@ class DryRun:
     def prepare(self) -> None:
         if self.record.get("setup_done"):
             return
-        log.info("ℹ️ creating fresh lanes in %s", self.shop.home)
-        setup(self.shop, force=any(self.shop.lane(name).exists() for name in LANES), open_windows=False)
+        log.info("ℹ️ creating a fresh Day 1 round in %s", self.shop.home)
+        setup(self.shop)
+        stale = self.shop.round_folder
+        if stale.exists():
+            move_folder(stale, stale.with_name(f"{stale.name}.old-{time.strftime('%Y%m%d-%H%M%S')}"))
+        open_round(self.shop, self.shop.day, open_windows=False)
         self.record["setup_done"] = True
         self.save()
 
@@ -139,7 +149,7 @@ class DryRun:
         return retried
 
     def _send(self, prompt: Prompt, name: str, lane: str) -> Call:
-        env = copilot.isolated_env(self.shop.home / "copilot-profile", self.shop.venv)
+        env = copilot.isolated_env(self.shop.home / "copilot-profile", self.shop.venv(lane))
         log.info("ℹ️ %s: sending %s", name, "the reply" if prompt.resume and lane == "b" else "the prompt")
         done = self.agent(prompt, name=name, lane=self.shop.lane(lane), folder=self.folder, env=env,
                           model=self.record["model"], timeout=self.options.timeout_s)

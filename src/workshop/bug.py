@@ -19,6 +19,8 @@ log = logging.getLogger("workshop")
 # Seed ids: the field report is Noa and the family tent.
 TENT, TENT_NAME = 3, "family tent"
 NOA, IKER = 1, 2
+#: The step whose field report this replays, which also names the round it runs in.
+BUG_STEP = 7
 START_DAY, AFTER_EXPIRY = "2027-03-01", "2027-03-04"
 
 AGREE, DISAGREE, NOT_CONFIRMED = "agree", "DISAGREE", "not confirmed"
@@ -112,12 +114,13 @@ def _report(seen: Seen) -> None:
 
 
 def replay_both(shop: Workshop) -> int:
+    shop = shop.for_step(str(BUG_STEP))
     lanes = [(name, require_lane(shop, name)) for name in LANES]
     result = 0
     for name, folder in lanes:
         log.info("\nLANE %s", name.upper())
         try:
-            with LaneApp(folder, venv_python(shop.venv)) as app:
+            with LaneApp(folder, venv_python(shop.venv(name))) as app:
                 seen = replay(app)
         except DidNotStart as exc:
             log.error("  ❌ the app did not start: %s", exc)

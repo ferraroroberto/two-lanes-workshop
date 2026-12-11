@@ -21,13 +21,13 @@ Each call's usage file gives the session's totals so far, not that call's alone:
 From the clone, with the vault passwords file in place ([facilitator guide](facilitator-guide.md#vault)) and the CLI signed in:
 
 ```powershell
-& .\.venv\Scripts\python.exe -m src.workshop.dryrun --steps 1-4
-& .\.venv\Scripts\python.exe -m src.workshop.dryrun --resume-run <name> --steps 1-7
+& .\.venv\Scripts\python.exe -m src.workshop.dryrun --steps 1-2
+& .\.venv\Scripts\python.exe -m src.workshop.dryrun --resume-run <name> --steps 1-3
 ```
 
 | Option | Meaning |
 |---|---|
-| `--steps 1-4` | The steps to run, as a range or one step. A new run starts at step 1, because every step builds on the ones before it. |
+| `--steps 1-2` | The steps to run, as a range or one step, within Day 1's steps 1 to 3: the dry run opens a Day 1 round in a temporary folder. A new run starts at step 1, because every step builds on the ones before it. The results below ran steps 1-7 in one pair of lanes, before the day had rounds. |
 | `--run <name>` | The new run's name. The default is the date and time. |
 | `--resume-run <name>` | Continue a run that was killed, or extend one to more steps. Finished phases are skipped. A phase that was cut off is redone from that lane's commit at its start. |
 | `--budget 200` | Refuse to start when the estimate is over this many premium requests. |

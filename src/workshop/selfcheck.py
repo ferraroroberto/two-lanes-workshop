@@ -19,7 +19,8 @@ from pathlib import Path
 from typing import Callable, Optional
 
 from src.workshop.lane_app import DidNotStart, LaneApp
-from src.workshop.setup_command import MIN_PYTHON, ensure_venv, find_code, make_lane
+from src.workshop.rounds import find_code, make_sandbox
+from src.workshop.setup_command import MIN_PYTHON, ensure_venv
 from src.workshop.shop import (
     EXIT_NOT_CONFIRMED,
     Workshop,
@@ -50,6 +51,7 @@ PYTHON_CHECK = "Git and Python 3.11+"
 PIP_CHECK = "pip through the proxy"
 APP_CHECK = "The app runs locally"
 CODE_CHECK = "VS Code and Copilot Chat"
+WHEELS_CHECK = "App packages downloaded"
 COMMIT_CHECK = "Lane commits (git hooks)"
 REPLY_CHECK = "Lane B questions (chat.autoReply)"
 
@@ -62,9 +64,9 @@ QUESTIONS = (
     ),
     (
         "Autopilot allowed",
-        "Abre en VS Code la carpeta two-lanes\\lane-a de tu carpeta de usuario (la crea setup.bat), confía en ella "
+        "Abre en VS Code la carpeta two-lanes\\day1\\A de tu carpeta de usuario (la crea open.bat day1), confía en ella "
         "y abre un chat nuevo. ¿El nivel de permisos sigue en Autopilot?",
-        "In VS Code, open the folder two-lanes\\lane-a in your user folder (setup.bat makes it), trust it and open "
+        "In VS Code, open the folder two-lanes\\day1\\A in your user folder (open.bat day1 makes it), trust it and open "
         "a new chat. Does the permission level stay on Autopilot?",
     ),
     (
@@ -193,15 +195,33 @@ def check_vscode(shop: Workshop) -> Result:
     return Result(CODE_CHECK, FAIL, "Copilot Chat is not installed in VS Code")
 
 
+def check_wheels(shop: Workshop) -> Result:
+    """The packages `setup.bat` downloaded install the app without the network, as opening a round needs."""
+    if not any(shop.wheels.glob("*.whl")):
+        return Result(WHEELS_CHECK, FAIL, "run setup.bat, with the network")
+    python = venv_python(shop.clone / ".venv")
+    requirements = shop.clone / "starter" / "requirements.txt"
+    try:
+        done = run([str(python), "-m", "pip", "install", "--dry-run", "-q", "--disable-pip-version-check",
+                    "--no-index", "--find-links", str(shop.wheels), "-r", str(requirements)], timeout=300)
+    except WorkshopError as exc:
+        log.warning("⚠️ %s", exc)
+        return Result(WHEELS_CHECK, NOT_CONFIRMED, "pip could not be run")
+    if done.returncode != 0:
+        log.warning("⚠️ %s", (done.stderr or done.stdout).strip())
+        return Result(WHEELS_CHECK, FAIL, "some are missing: run setup.bat again, with the network")
+    return Result(WHEELS_CHECK, PASS)
+
+
 def check_commits(shop: Workshop) -> Result:
-    """Make a throwaway lane exactly as `setup.bat` does, to meet the same hooks and signing."""
+    """Make a throwaway sandbox exactly as `open.bat day1` does, to meet the same hooks and signing."""
     make_folder(shop.home)
     with tempfile.TemporaryDirectory(dir=shop.home, prefix=".selfcheck-") as scratch:
         try:
-            make_lane(Workshop(clone=shop.clone, home=Path(scratch)), "a")
+            make_sandbox(shop.clone, Path(scratch) / "A")
         except WorkshopError as exc:
             log.warning("⚠️ %s", exc)
-            return Result(COMMIT_CHECK, FAIL, "a git hook or signing setting would stop setup.bat; "
+            return Result(COMMIT_CHECK, FAIL, "a git hook or signing setting would stop open.bat; "
                           "see docs/prework.md")
     return Result(COMMIT_CHECK, PASS)
 
@@ -232,6 +252,7 @@ CHECKS: tuple[tuple[str, Callable[[Workshop], Result]], ...] = (
     (PYTHON_CHECK, check_git_and_python),
     (PIP_CHECK, check_pip),
     (APP_CHECK, check_app),
+    (WHEELS_CHECK, check_wheels),
     (CODE_CHECK, check_vscode),
     (COMMIT_CHECK, check_commits),
     (REPLY_CHECK, check_auto_reply),

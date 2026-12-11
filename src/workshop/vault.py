@@ -10,7 +10,7 @@ import logging
 import zipfile
 import zlib
 from collections.abc import Callable, Sequence
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 import pyzipper
 
@@ -38,6 +38,14 @@ def read_vault(zip_path: Path, password: str) -> dict[str, bytes]:
         raise WrongPassword(f"that password does not open {zip_path.name}.") from exc
     except (zipfile.BadZipFile, pyzipper.BadZipFile, zlib.error, OSError) as exc:
         raise WorkshopError(f"{zip_path.name} is damaged or unreadable ({exc}). Try `git pull`.") from exc
+
+
+def entry_parts(name: str) -> tuple[str, ...]:
+    """A zip entry's path parts; one that is absolute, climbs out or names a drive is refused."""
+    parts = PurePosixPath(name).parts
+    if not parts or name.startswith("/") or "\\" in name or any(part == ".." or ":" in part for part in parts):
+        raise WorkshopError(f"the zip holds a path that is not allowed: {name!r}. Nothing was changed.")
+    return parts
 
 
 def load_keys(keys_file: Path) -> dict[str, str]:
