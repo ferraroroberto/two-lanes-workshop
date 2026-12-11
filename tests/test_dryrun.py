@@ -312,9 +312,36 @@ def test_the_factory_commits_one_request_at_a_time_from_day1s_end(isolated: Path
     # The hidden suite grows by one file per request, and the record shows when a lane broke an old one.
     first, second = record["requests"]["1"]["suite"], record["requests"]["2"]["suite"]
     day1 = len(list(STEP0.glob("step_*.py"))) + 3
-    assert first["a"] == {"passed": day1 + 1, "tests": day1 + 1, "failed": []}, "step 0, Day 1's packs, request 1"
+    assert first["a"] == {"passed": day1 + 1, "tests": day1 + 1, "failed": [], "retired": []}, \
+        "step 0, Day 1's packs, request 1"
     assert second["a"]["failed"] == ["backlog_01_x.py"] and second["b"]["passed"] == day1 + 2
     assert record["requests"]["1"]["shape"]["a"]["loc"] >= 0
+
+
+def test_a_later_request_retires_a_test_only_while_its_rule_is_out(tmp_path: Path) -> None:
+    suite = _suite(tmp_path, 4)
+    backlog = tmp_path / "source" / "backlog"
+    (backlog / "backlog_02_x.py").write_text('RETIRES = {"step_03_x.py::test_rate": 4}\n', encoding="utf-8")
+    (backlog / "backlog_03_x.py").write_text('RETIRES = {"backlog_01_x.py::test_old": None}\n', encoding="utf-8")
+    assert suite.retired(1) == set()
+    assert suite.retired(3) == {"step_03_x.py::test_rate", "backlog_01_x.py::test_old"}
+    assert suite.retired(4) == {"backlog_01_x.py::test_old"}, "a reversal brings the Day 1 test back"
+
+    def runner(pack: dict[str, bytes], lane: Path, python: Path) -> list[Outcome]:
+        return [Outcome(name="backlog_01_x.py::test_old", sentence="", outcome=FAILED),
+                Outcome(name="backlog_01_x.py::test_new", sentence="", outcome=PASSED)]
+
+    score = factory.HiddenSuite(suite.source, runner).score(3, tmp_path, tmp_path)
+    assert score == {"passed": 1, "tests": 1, "failed": [], "retired": sorted(suite.retired(3))}
+
+
+def test_the_judge_collects_the_hidden_suites_files(tmp_path: Path) -> None:
+    from src.workshop.judge.runner import run_tests
+
+    pack = {"backlog_01_x.py": b"def test_collected():\n    pass\n", "step_00_x.py": b"def test_too():\n    pass\n"}
+    outcomes = run_tests(pack, tmp_path, tmp_path, dead_reason="no app is needed here")
+    assert {(outcome.name, outcome.outcome) for outcome in outcomes} == {
+        ("backlog_01_x.py::test_collected", PASSED), ("step_00_x.py::test_too", PASSED)}
 
 
 def test_the_factory_needs_the_hidden_suite_before_anything_runs(isolated: Path) -> None:

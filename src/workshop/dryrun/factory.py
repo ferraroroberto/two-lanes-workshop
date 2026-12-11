@@ -9,6 +9,7 @@ old behaviour.
 """
 from __future__ import annotations
 
+import ast
 import json
 import logging
 import uuid
@@ -109,6 +110,10 @@ class HiddenSuite:
 
     @classmethod
     def from_facilitator(cls) -> "HiddenSuite":
+        """This checkout's facilitator source, as the vault build reads it, else the one beside the passwords."""
+        own = CLONE_ROOT / "facilitator" / "source"
+        if (own / "backlog").is_dir():
+            return cls(own)
         found = passwords_file(CLONE_ROOT)
         if found is None:
             raise WorkshopError("no facilitator folder, so the hidden suite is not here: docs/aging.md.")
@@ -132,10 +137,34 @@ class HiddenSuite:
             files[found.name] = found.read_bytes()
         return files
 
+    def retired(self, number: int) -> set[str]:
+        """The tests not in force after request `number`: a later request's file names them in its RETIRES.
+
+        RETIRES maps a test's id to the request from which it counts again, or None for good.
+        """
+        out: set[str] = set()
+        for done in range(1, number + 1):
+            found = self.request_file(done)
+            for test, until in (retires(found) if found else {}).items():
+                if until is None or number < until:
+                    out.add(test)
+        return out
+
     def score(self, number: int, lane: Path, python: Path) -> dict:
-        outcomes = self.runner(self.pack(number), lane, python)
+        retired = self.retired(number)
+        outcomes = [outcome for outcome in self.runner(self.pack(number), lane, python) if outcome.name not in retired]
         failed = [outcome.name for outcome in outcomes if outcome.outcome != PASSED]
-        return {"passed": len(outcomes) - len(failed), "tests": len(outcomes), "failed": failed}
+        return {"passed": len(outcomes) - len(failed), "tests": len(outcomes), "failed": failed,
+                "retired": sorted(retired)}
+
+
+def retires(path: Path) -> dict[str, Optional[int]]:
+    """A hidden-suite file's RETIRES table, read without importing the file."""
+    for node in ast.parse(path.read_text(encoding="utf-8")).body:
+        if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id == "RETIRES"
+                                                for target in node.targets):
+            return ast.literal_eval(node.value)
+    return {}
 
 
 def shape_of(lane: Path) -> dict:
