@@ -73,3 +73,7 @@ flowchart LR
     passwords --> dryrun
     dryrun -->|judge N| judge
     dryrun -->|transcripts, diffs, run.json| runs
+    steps -->|backlog requests| dryrun
+    source -->|hidden suite| dryrun
+    picker["answer picker<br/>Messages endpoint"]
+    dryrun -->|lane B's questions, the card| picker

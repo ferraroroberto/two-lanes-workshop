@@ -6,7 +6,9 @@ import logging
 import sys
 from typing import Optional
 
+from src.workshop.dryrun.answers import ASKED, CARD, MODES
 from src.workshop.dryrun.copilot import MODEL_ID
+from src.workshop.dryrun.factory import SIZE_BUDGET, load_backlog, parse_requests
 from src.workshop.dryrun.run import (
     DEFAULT_BUDGET,
     DEFAULT_TIMEOUT_MIN,
@@ -22,6 +24,13 @@ log = logging.getLogger("workshop")
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="dryrun", description="Run both workshop lanes on the Copilot CLI.")
     parser.add_argument("--steps", default="1-3", help="a Day 1 step or a range, such as 1-2 (default 1-3)")
+    parser.add_argument("--backlog", help="then these backlog requests, such as 1-10: the aging factory (docs/aging.md)")
+    parser.add_argument("--answers", choices=MODES,
+                        help=f"how lane B's questions are answered in a new run: '{ASKED}', only the card lines "
+                             f"that answer them, or '{CARD}', the whole card (default: {ASKED} with --backlog, "
+                             f"else {CARD})")
+    parser.add_argument("--size-budget", type=int, default=SIZE_BUDGET,
+                        help=f"stop when a lane's app passes this many lines (default {SIZE_BUDGET})")
     parser.add_argument("--run", dest="name", help="name of a new run (default: the date and time)")
     parser.add_argument("--resume-run", metavar="NAME", help="continue this run after its last finished phase")
     parser.add_argument("--budget", type=float, default=DEFAULT_BUDGET,
@@ -40,9 +49,11 @@ def main(argv: Optional[list[str]] = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(message)s", stream=sys.stdout, force=True)
     args = build_parser().parse_args(argv)
     try:
+        backlog = parse_requests(args.backlog, len(load_backlog().requests)) if args.backlog else []
         options = Options(steps=parse_steps(args.steps), name=args.resume_run or args.name,
                           resume=bool(args.resume_run), budget=args.budget, model=args.model,
-                          timeout_s=args.timeout * 60)
+                          timeout_s=args.timeout * 60, backlog=backlog,
+                          answers=args.answers or (ASKED if backlog else CARD), size_budget=args.size_budget)
         return dry_run(options)
     except WorkshopError as exc:
         log.error("❌ %s", exc)

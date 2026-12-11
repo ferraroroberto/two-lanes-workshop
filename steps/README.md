@@ -20,3 +20,7 @@ One folder per step, `01` to `07`, and `rounds/` with each round's guide (`day1.
 - A rung's instruction lines fit in 15 lines and each rung document in 40, so the person reads it in the minute the step gives them.
 
 The tests in `tests/test_steps.py` hold every folder to this.
+
+## The backlog
+
+`backlog/` holds the aging factory's change requests, which make the Day 180 apps ([aging](../docs/aging.md)). It has one folder per request, `01` to `36`, and `backlog.json`, which gives each request's title (the commit message), its kind and the rung that arrives with it. A request folder holds `change-request.{es,en}.md` and `answer-card.{es,en}.md`, written as a step's are. Where a rung arrives, it also holds `rung-lead.es.md`: the rung's lines for lane B. The prompts are not stored, because the factory builds them: lane A's is the change request, and lane B's is the grill line, then the rung's lines, then the change request. The rung's templates are the ones in `NN/rung/` of the step with the rung's number. `tests/test_backlog.py` holds the folder to this, and the schedule to the [rung map](../docs/rung-map.md).

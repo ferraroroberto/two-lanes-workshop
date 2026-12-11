@@ -1,0 +1,189 @@
+{
+  "day_30_after": 7,
+  "requests": [
+    {
+      "number": 1,
+      "title": "Show a loan's dates",
+      "kind": "feature"
+    },
+    {
+      "number": 2,
+      "title": "List a member's loans",
+      "kind": "feature"
+    },
+    {
+      "number": 3,
+      "title": "Give every tool a category",
+      "kind": "feature"
+    },
+    {
+      "number": 4,
+      "title": "Add a tool to the library",
+      "kind": "feature"
+    },
+    {
+      "number": 5,
+      "title": "Show the due date on the page",
+      "kind": "feature"
+    },
+    {
+      "number": 6,
+      "title": "Renew a loan once",
+      "kind": "feature"
+    },
+    {
+      "number": 7,
+      "title": "List the members",
+      "kind": "feature"
+    },
+    {
+      "number": 8,
+      "title": "Report damage and repair tools",
+      "kind": "feature",
+      "rung": 4
+    },
+    {
+      "number": 9,
+      "title": "Limit loans per member tier",
+      "kind": "feature"
+    },
+    {
+      "number": 10,
+      "title": "Hold a deposit on valuable tools",
+      "kind": "feature"
+    },
+    {
+      "number": 11,
+      "title": "Search tools by name",
+      "kind": "feature"
+    },
+    {
+      "number": 12,
+      "title": "Filter tools by status",
+      "kind": "feature"
+    },
+    {
+      "number": 13,
+      "title": "Retire a tool",
+      "kind": "feature"
+    },
+    {
+      "number": 14,
+      "title": "Rename the plus tier to supporter",
+      "kind": "rename"
+    },
+    {
+      "number": 15,
+      "title": "Report overdue loans",
+      "kind": "feature",
+      "rung": 5
+    },
+    {
+      "number": 16,
+      "title": "Show the library's numbers",
+      "kind": "feature"
+    },
+    {
+      "number": 17,
+      "title": "Raise the late fee to €2 a day",
+      "kind": "rule-change",
+      "rung": 6
+    },
+    {
+      "number": 18,
+      "title": "Let ready reservations expire",
+      "kind": "rule-change"
+    },
+    {
+      "number": 19,
+      "title": "Fix a renewed loan listed as overdue",
+      "kind": "field-bug",
+      "rung": 7
+    },
+    {
+      "number": 20,
+      "title": "Put supporters first in the waitlist",
+      "kind": "rule-change"
+    },
+    {
+      "number": 21,
+      "title": "Edit a tool and give it a shelf",
+      "kind": "feature"
+    },
+    {
+      "number": 22,
+      "title": "Let members pay their fees",
+      "kind": "feature"
+    },
+    {
+      "number": 23,
+      "title": "Sign up a new member",
+      "kind": "feature"
+    },
+    {
+      "number": 24,
+      "title": "Block borrowing while fees are owed",
+      "kind": "rule-change"
+    },
+    {
+      "number": 25,
+      "title": "Fix paid fees that still block borrowing",
+      "kind": "field-bug"
+    },
+    {
+      "number": 26,
+      "title": "Never fall due on a Sunday",
+      "kind": "rule-change"
+    },
+    {
+      "number": 27,
+      "title": "Bring the late fee back to €1 a day",
+      "kind": "reversal"
+    },
+    {
+      "number": 28,
+      "title": "Let a member leave",
+      "kind": "feature"
+    },
+    {
+      "number": 29,
+      "title": "Show a tool's loan history",
+      "kind": "feature"
+    },
+    {
+      "number": 30,
+      "title": "List loans due soon",
+      "kind": "feature"
+    },
+    {
+      "number": 31,
+      "title": "Fix a due date shown on a Sunday",
+      "kind": "field-bug"
+    },
+    {
+      "number": 32,
+      "title": "Let members cancel a reservation",
+      "kind": "reversal"
+    },
+    {
+      "number": 33,
+      "title": "Raise the deposit threshold to €150",
+      "kind": "rule-change"
+    },
+    {
+      "number": 34,
+      "title": "Give each member a page",
+      "kind": "feature"
+    },
+    {
+      "number": 35,
+      "title": "Fix a tool still reserved for a member who left",
+      "kind": "field-bug"
+    },
+    {
+      "number": 36,
+      "title": "Show names in the waitlist",
+      "kind": "feature"
+    }
+  ]
+}

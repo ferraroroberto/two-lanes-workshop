@@ -24,6 +24,12 @@ _Spellings_: day180 (its folder and command argument), day-180 (the git tag on t
 **Change request**: The text that states what a step must add to the app, pasted identically into both workshop lanes. The bare word `task` stays allowed for the workshop's title ("same model, same task, different structure"), so only phrases that point at one are avoided.\
 _Avoid_: ticket, a task, the task, this task, each task
 
+**Backlog**: The aging factory's ordered change requests, standing for half a year of a tool library, in `steps/backlog/`.
+
+**Aging factory**: The dry run carried on past Day 1 through the backlog, which produces the Day 180 apps with their git history (`docs/aging.md`).
+
+**Hidden suite**: The factory's contract tests, one sealed file per backlog request, run on both workshop lanes after every request.
+
 **Judge pack**: The encrypted set of contract tests for one step, which the judge runs against both workshop lanes.\
 _Avoid_: test pack
 
