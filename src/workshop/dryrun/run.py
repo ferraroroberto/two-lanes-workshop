@@ -12,13 +12,15 @@ import logging
 import tempfile
 import time
 import uuid
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Callable, Optional
 
 from scripts.vault_material import passwords_file, read_passwords
-from src.workshop.dryrun import copilot
+from src.workshop.dryrun import answers, copilot
+from src.workshop.dryrun.answers import CARD, Picker
 from src.workshop.dryrun.copilot import MULTIPLIER, UNKNOWN, Call, Prompt
+from src.workshop.dryrun.factory import SIZE_BUDGET, Factory, HiddenSuite, load_backlog
 from src.workshop.dryrun.records import RUNS, load_json, save_json, save_text
 from src.workshop.judge.command import judge, load_results
 from src.workshop.judge.model import PASSED
@@ -63,6 +65,10 @@ class Options:
     timeout_s: float
     runs: Path = RUNS
     lanes_root: Path = LANES_ROOT
+    #: Backlog requests to work after the Day 1 steps: the aging factory (docs/aging.md).
+    backlog: list[int] = field(default_factory=list)
+    answers: str = CARD
+    size_budget: int = SIZE_BUDGET
 
 
 def parse_steps(text: str) -> list[int]:
@@ -112,9 +118,9 @@ class DryRun:
     """One run: its record, its lanes and the agents that work them."""
 
     def __init__(self, record: dict, folder: Path, options: Options, passwords: dict[str, str],
-                 agent: Agent = copilot.call) -> None:
+                 agent: Agent = copilot.call, picker: Picker = answers.ask_picker) -> None:
         self.record, self.folder, self.options = record, folder, options
-        self.passwords, self.agent = passwords, agent
+        self.passwords, self.agent, self.picker = passwords, agent, picker
         home = Path(record["lanes"])
         # Beside the run's folder, never above its sandboxes, as on a participant's laptop.
         self.shop = Workshop(clone=CLONE_ROOT, home=home, keep=home.with_name(f"{home.name}-keep"))
@@ -163,7 +169,7 @@ class DryRun:
             log.info("ℹ️ step %s is already recorded; skipped", number)
             return
         if "start" not in step:
-            step["start"] = {name: head(self.shop.lane(name)) for name in LANES}
+            step["start"] = {name: self.head(name) for name in LANES}
             self.save()
         if not step.get("a", {}).get("done"):
             self.lane_a(number, step)
@@ -174,18 +180,28 @@ class DryRun:
         step["done"] = True
         self.save()
 
+    def head(self, name: str) -> str:
+        return head(self.shop.lane(name))
+
+    def reset(self, name: str, commit: str) -> None:
+        reset(self.shop.lane(name), commit)
+
+    def spent(self, name: str, usage: dict) -> dict:
+        """What the lane's long session spent on this call; lane A's totals carry on across calls."""
+        spent = delta(usage, self.record.get(f"lane_{name}_totals"))
+        self.record[f"lane_{name}_totals"] = usage
+        return spent
+
     def lane_a(self, number: int, step: dict) -> None:
-        lane = self.shop.lane("a")
-        reset(lane, step["start"]["a"])
+        self.reset("a", step["start"]["a"])
         session = self.record["lane_a_session"]
         prompt = Prompt(text=step_text(number, "prompt-a.es.md"), session=session,
                         resume=bool(self.record.get("lane_a_started")), autopilot=True)
         done = self.ask(prompt, f"a-{number:02d}", "a")
         if done.session_reported == session:
             self.record["lane_a_started"] = True
-        diff, commit = self.close(number, "a", step["start"]["a"])
-        spent = delta(done.usage, self.record.get("lane_a_totals"))
-        self.record["lane_a_totals"] = done.usage
+        diff, commit = self.close(f"a-{number:02d}", "a", step["start"]["a"], f"dry run step {number}")
+        spent = self.spent("a", done.usage)
         step["a"] = {"done": True, "calls": [asdict(done)], "seconds": done.seconds, "usage": spent,
                      "session": done.session_reported, "resumed": prompt.resume,
                      "same_session": done.session_reported == session, "diff": diff, "commit": commit}
@@ -204,26 +220,27 @@ class DryRun:
         questions = self.ask(Prompt(text=step_text(number, "prompt-b.es.md"), session=session, resume=False,
                                     autopilot=False), f"b-{number:02d}.questions", "b")
         message = copilot.last_message(self.folder / f"{questions.name}.events.jsonl")
-        answer = copilot.reply(message, step_text(number, "answer-card.es.md"))
-        build = self.ask(Prompt(text=answer, session=session, resume=True, autopilot=False), f"b-{number:02d}", "b")
+        said = answers.answer(self.record.get("answers", CARD), message, step_text(number, "answer-card.es.md"),
+                              picker=self.picker)
+        build = self.ask(Prompt(text=said.text, session=session, resume=True, autopilot=False), f"b-{number:02d}", "b")
         earlier = {self.record["steps"][str(n)].get("b", {}).get("session") for n in range(1, number)
                    if str(n) in self.record["steps"]}
-        diff, commit = self.close(number, "b", step["rung"])
+        diff, commit = self.close(f"b-{number:02d}", "b", step["rung"], f"dry run step {number}")
         step["b"] = {"done": True, "calls": [asdict(questions), asdict(build)],
                      "seconds": round(questions.seconds + build.seconds, 1), "usage": build.usage,
-                     "asked": copilot.asks_questions(message), "session": session,
+                     "asked": copilot.asks_questions(message), "card_lines_sent": said.lines, "session": session,
                      "new_session": session not in earlier
                      and questions.session_reported == session and build.session_reported == session,
                      "diff": diff, "commit": commit}
         self.save()
 
-    def close(self, number: int, name: str, base: str) -> tuple[str, str]:
-        """Save what the lane's agent changed since `base`, then commit it."""
+    def close(self, label: str, name: str, base: str, message: str) -> tuple[str, str]:
+        """Save what the lane's agent changed since `base` as `<label>.diff`, then commit it as `message`."""
         lane = self.shop.lane(name)
         git(lane, "add", "-A")
-        diff = f"{name}-{number:02d}.diff"
+        diff = f"{label}.diff"
         save_text(self.folder / diff, git(lane, "diff", "--cached", base))
-        commit_all(lane, f"dry run step {number}")
+        commit_all(lane, message)
         return diff, head(lane)
 
     def judge(self, number: int, step: dict) -> None:
@@ -275,41 +292,65 @@ def new_record(options: Options) -> tuple[dict, Path]:
         raise WorkshopError(f"run {name} already exists; continue it with --resume-run {name}.")
     record = {"run": name, "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "cli_version": cli_version(),
               "model": options.model, "multiplier": MULTIPLIER, "multiplier_source": MULTIPLIER_SOURCE,
-              "lanes": str(lanes), "lane_a_session": str(uuid.uuid4()), "steps": {}}
+              "lanes": str(lanes), "lane_a_session": str(uuid.uuid4()), "answers": options.answers, "steps": {}}
     return record, folder
 
 
-def dry_run(options: Options, *, agent: Agent = copilot.call) -> int:
-    if options.resume:
-        if not options.name:
-            raise WorkshopError("--resume-run needs the run's name.")
-        folder = options.runs / options.name
-        record = load_json(folder / "run.json")
-    else:
-        record, folder = new_record(options)
-    done = {int(number) for number, step in record["steps"].items() if step.get("done")}
-    missing = [n for n in range(1, options.steps[0]) if n not in done]
+def _load_or_start(options: Options) -> tuple[dict, Path]:
+    if not options.resume:
+        return new_record(options)
+    if not options.name:
+        raise WorkshopError("--resume-run needs the run's name.")
+    folder = options.runs / options.name
+    return load_json(folder / "run.json"), folder
+
+
+def _todo(record: dict, key: str, wanted: list[int], what: str) -> list[int]:
+    """The wanted steps or requests not yet recorded; raises when an earlier one never ran."""
+    done = {int(number) for number, entry in record.get(key, {}).items() if entry.get("done")}
+    missing = [n for n in range(1, wanted[0]) if n not in done] if wanted else []
     if missing:
-        raise WorkshopError(f"step {missing[0]} has not run yet; every step builds on the ones before it.")
-    todo = [n for n in options.steps if n not in done]
-    expected = estimate(len(todo))
-    log.info("ℹ️ estimate: %s steps × %s lanes × about %s calls × multiplier %s = %.0f premium requests (cap %.0f)",
-             len(todo), len(LANES), CALLS_PER_LANE_STEP, MULTIPLIER, expected, options.budget)
+        raise WorkshopError(f"{what} {missing[0]} has not run yet; each one builds on the ones before it.")
+    return [n for n in wanted if n not in done]
+
+
+def dry_run(options: Options, *, agent: Agent = copilot.call, suite: Optional[HiddenSuite] = None,
+            picker: Picker = answers.ask_picker) -> int:
+    record, folder = _load_or_start(options)
+    todo = _todo(record, "steps", options.steps, "step")
+    requests = _todo(record, "requests", options.backlog, "request")
+    day1 = {int(n) for n, step in record["steps"].items() if step.get("done")} | set(todo)
+    if requests and not set(range(1, LAST_DRY_RUN_STEP + 1)) <= day1:
+        raise WorkshopError(f"the backlog starts from Day 1's end state: run steps 1-{LAST_DRY_RUN_STEP} first.")
+    expected = estimate(len(todo) + len(requests))
+    log.info("ℹ️ estimate: %s steps and %s requests × %s lanes × about %s calls × multiplier %s = %.0f premium "
+             "requests (cap %.0f)", len(todo), len(requests), len(LANES), CALLS_PER_LANE_STEP, MULTIPLIER,
+             expected, options.budget)
     if expected > options.budget:
         log.error("❌ the estimate is over the --budget cap, so nothing was run.")
         return 1
     try:
         passwords = facilitator_passwords()
+        if requests:
+            suite = suite or HiddenSuite.from_facilitator()
+            if gaps := suite.missing(list(range(1, requests[-1] + 1))):
+                raise WorkshopError(f"the hidden suite has no file for requests {gaps} in {suite.source / 'backlog'}.")
     except WorkshopError as exc:
         log.error("❌ not confirmed: %s", exc)
         return EXIT_NOT_CONFIRMED
     record.setdefault("budget", options.budget)
-    trip = DryRun(record, folder, options, passwords, agent)
+    trip = DryRun(record, folder, options, passwords, agent, picker)
     trip.save()
-    log.info("ℹ️ run %s: records in %s, lanes in %s", record["run"], folder, record["lanes"])
+    log.info("ℹ️ run %s: records in %s, lanes in %s (answers: %s)", record["run"], folder, record["lanes"],
+             record.get("answers", CARD))
     trip.prepare()
     for number in todo:
         log.info("ℹ️ step %s", number)
         trip.step(number)
-    log.info("✅ run %s recorded steps %s", record["run"], ", ".join(map(str, options.steps)))
+    if requests and suite is not None:
+        code = Factory(trip, load_backlog(), suite, options.size_budget).run(requests)
+        if code:
+            return code
+    log.info("✅ run %s recorded steps %s and requests %s", record["run"], ", ".join(map(str, options.steps)) or "-",
+             ", ".join(map(str, options.backlog)) or "-")
     return 0

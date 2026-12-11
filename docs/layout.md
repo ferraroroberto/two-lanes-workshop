@@ -17,13 +17,14 @@ two-lanes-workshop/
                        and rung-addition.md from step 2 (steps/README.md);
                        01 to 03 are Day 1, 04 to 07 are Day 180 (docs/rung-map.md)
     rounds/            day1.md and day180.md, each round's GUIDE.md
+    backlog/           the aging factory's change requests, 01 ... 36, and backlog.json (docs/aging.md)
   vault/               encrypted zips (judge, rescue, solutions, the Day 180 round)
   deck/                slideshow.html (EN) and slideshow_es.html, their data and scripts; assets/ for illustrations
   scripts/             facilitator tooling (vault and deck builds) and the gate with its ratchets
   tests/               tests for src/workshop and scripts
   docs/                layout.md, architecture.mmd, rung-map.md, ratchet rules, workshop documents
   .ratchets/           ratchet baselines
-  facilitator/source/  plain-text contract tests and solutions, git-ignored
+  facilitator/source/  plain-text contract tests and solutions, and the factory's hidden suite in backlog/, git-ignored
   facilitator/passwords.env  the vault passwords, git-ignored
   dryrun/runs/         dry-run transcripts and results, git-ignored
   selfcheck-result.txt the result `selfcheck` writes for the person to send, git-ignored

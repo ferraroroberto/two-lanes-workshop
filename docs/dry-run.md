@@ -33,6 +33,9 @@ From the clone, with the vault passwords file in place ([facilitator guide](faci
 | `--budget 200` | Refuse to start when the estimate is over this many premium requests. |
 | `--model` | The CLI model id. The default is the pinned one above. A resumed run keeps the model it started with. |
 | `--timeout 30` | Minutes one agent call may take. A call that runs over is stopped and recorded as `timed_out`, and the step is judged as it stands. |
+| `--backlog 1-10` | After Day 1, the aging factory's backlog requests: [aging](aging.md#running-the-factory). |
+| `--answers asked` | How lane B's questions are answered in a new run: `asked`, only the card lines that answer them, or `card`, the whole card, an upper bound. The default is `asked` with `--backlog` and `card` without it. |
+| `--size-budget 4000` | With `--backlog`, stop when a lane's app passes this many lines. |
 
 Before it starts, the run prints its estimate: steps × 2 lanes × about 5 calls × the multiplier. Without the passwords file it stops before spending anything and reports `not confirmed`.
 

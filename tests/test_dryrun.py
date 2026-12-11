@@ -8,9 +8,11 @@ from typing import Optional
 import pytest
 
 from src.workshop import rounds, setup_command
-from src.workshop.dryrun import copilot, run
+from src.workshop.dryrun import answers, copilot, factory, run
 from src.workshop.dryrun.copilot import GO_AHEAD, UNKNOWN, Call, Prompt
 from src.workshop.dryrun.records import load_json
+from src.workshop.judge.model import FAILED, PASSED, Outcome
+from src.workshop.judge.packs import STEP0
 from src.workshop.lanes import git
 from src.workshop.shop import WorkshopError
 
@@ -212,3 +214,117 @@ def test_records_refuse_a_code_folder() -> None:
 
     with pytest.raises(WorkshopError, match="code folder"):
         save_text(CLONE_ROOT / "src" / "workshop" / "x.txt", "no")
+
+
+def _suite(root: Path, requests: int) -> factory.HiddenSuite:
+    """A hidden suite on disk whose runner passes every file but lane A's from request 2 on."""
+    (root / "source" / "judge").mkdir(parents=True)
+    (root / "source" / "backlog").mkdir()
+    for step in (1, 2, 3, 4):
+        (root / "source" / "judge" / f"step_0{step}_x.py").write_text("", encoding="utf-8")
+    for number in range(1, requests + 1):
+        (root / "source" / "backlog" / f"backlog_{number:02d}_x.py").write_text("", encoding="utf-8")
+
+    def runner(pack: dict[str, bytes], lane: Path, python: Path) -> list[Outcome]:
+        broken = lane.name == "A" and "backlog_02_x.py" in pack
+        return [Outcome(name=name, sentence="", outcome=FAILED if broken and name == "backlog_01_x.py" else PASSED)
+                for name in sorted(pack)]
+
+    return factory.HiddenSuite(root / "source", runner)
+
+
+def _factory(root: Path, backlog: str, *, resume: bool = False, size_budget: int = factory.SIZE_BUDGET) -> run.Options:
+    return run.Options(steps=run.parse_steps("1-3"), name="t", resume=resume, budget=1000, model=copilot.MODEL_ID,
+                       timeout_s=60, runs=root / "runs", lanes_root=root / "lanes",
+                       backlog=factory.parse_requests(backlog, 36), answers=answers.ASKED, size_budget=size_budget)
+
+
+def test_the_factory_commits_one_request_at_a_time_from_day1s_end(isolated: Path) -> None:
+    agent = FakeAgent(ask_at=("b-r02.questions",))
+    backlog = factory.load_backlog()
+    assert run.dry_run(_factory(isolated, "1-8"), agent=agent, suite=_suite(isolated, 8),
+                       picker=lambda message, lines: [2]) == 0
+
+    record = load_json(isolated / "runs" / "t" / "run.json")
+    lanes = Path(record["lanes"]) / "day1"
+    for lane in ("A", "B"):
+        subjects = git(lanes / lane, "log", "--format=%s", "-8").splitlines()
+        assert subjects == [backlog.get(n).title for n in range(8, 0, -1)], "one commit per request, titled"
+        tagged = git(lanes / lane, "rev-list", "-n", "1", factory.DAY_30_TAG).strip()
+        assert tagged == record["requests"][str(backlog.day_30_after)][lane.lower()]["commit"]
+    # Lane A stays in its Day 1 session; lane B opens a new one per request, with its grill line first.
+    lane_a = [prompt for name, prompt in agent.calls if name.startswith("a-")]
+    assert {p.session for p in lane_a} == {record["lane_a_session"]} and all(p.resume for p in lane_a[1:])
+    assert lane_a[3].text == backlog.prompt_a(1)
+    questions = {name: prompt for name, prompt in agent.calls if name.startswith("b-r") and "questions" in name}
+    assert len({p.session for p in questions.values()}) == 8
+    assert questions["b-r08.questions"].text.startswith(factory.GRILL.format(number=8))
+    assert backlog.text(8, "rung-lead.es.md") in questions["b-r08.questions"].text
+    assert backlog.text(7, "change-request.es.md") in questions["b-r07.questions"].text
+    # The rung goes in with the request's own commit.
+    rung_commit = record["requests"]["8"]["b"]["commit"]
+    assert "docs/state-machine.md" in git(lanes / "B", "show", "--name-only", "--format=", rung_commit)
+    # Only the card line the picker chose is sent back.
+    reply = next(prompt.text for name, prompt in agent.calls if name == "b-r02")
+    card = answers.card_lines(backlog.text(2, "answer-card.es.md"))
+    assert reply == f"{card[1]}\n\n{answers.BUILD}" and record["requests"]["2"]["b"]["card_lines_sent"] == [2]
+    # The hidden suite grows by one file per request, and the record shows when a lane broke an old one.
+    first, second = record["requests"]["1"]["suite"], record["requests"]["2"]["suite"]
+    day1 = len(list(STEP0.glob("step_*.py"))) + 3
+    assert first["a"] == {"passed": day1 + 1, "tests": day1 + 1, "failed": []}, "step 0, Day 1's packs, request 1"
+    assert second["a"]["failed"] == ["backlog_01_x.py"] and second["b"]["passed"] == day1 + 2
+    assert record["requests"]["1"]["shape"]["a"]["loc"] >= 0
+
+
+def test_the_factory_needs_the_hidden_suite_before_anything_runs(isolated: Path) -> None:
+    agent = FakeAgent()
+    code = run.dry_run(_factory(isolated, "1-3"), agent=agent, suite=_suite(isolated, 2))
+    assert code == run.EXIT_NOT_CONFIRMED and agent.calls == []
+
+
+def test_the_factory_stops_and_reports_past_the_size_budget(isolated: Path) -> None:
+    code = run.dry_run(_factory(isolated, "1-3", size_budget=0), agent=FakeAgent(), suite=_suite(isolated, 3))
+    record = load_json(isolated / "runs" / "t" / "run.json")
+    assert code == 1 and "after request 1" in record["stopped"] and "2" not in record["requests"]
+
+
+def test_a_killed_factory_continues_where_it_stopped(isolated: Path) -> None:
+    suite = _suite(isolated, 2)
+    with pytest.raises(Killed):
+        run.dry_run(_factory(isolated, "1-2"), agent=FakeAgent(kill_at="b-r02.questions"), suite=suite)
+    agent = FakeAgent()
+    assert run.dry_run(_factory(isolated, "1-2", resume=True), agent=agent, suite=suite) == 0
+    assert [name for name, _ in agent.calls] == ["b-r02.questions", "b-r02"]
+    record = load_json(isolated / "runs" / "t" / "run.json")
+    lane_b = Path(record["lanes"]) / "day1" / "B"
+    assert git(lane_b, "log", "--format=%s", "-1").strip() == factory.load_backlog().get(2).title
+
+
+def test_the_backlog_needs_day1s_end_state(isolated: Path) -> None:
+    options = run.Options(steps=run.parse_steps("1-2"), name="t", resume=False, budget=1000, model=copilot.MODEL_ID,
+                          timeout_s=60, runs=isolated / "runs", lanes_root=isolated / "lanes", backlog=[1])
+    with pytest.raises(WorkshopError, match="Day 1's end state"):
+        run.dry_run(options, agent=FakeAgent(), suite=_suite(isolated, 1))
+
+
+def test_requests_parse_as_a_range_within_the_backlog() -> None:
+    assert factory.parse_requests("1-10", 36) == list(range(1, 11))
+    for wrong in ("0-2", "3-2", "1-37", "x"):
+        with pytest.raises(WorkshopError):
+            factory.parse_requests(wrong, 36)
+
+
+def test_the_person_answers_only_what_was_asked() -> None:
+    card = "# Tarjeta\n\n- Uno.\n- Dos,\n  sigue.\n- Tres.\n"
+    assert answers.card_lines(card) == ["- Uno.", "- Dos,\n  sigue.", "- Tres."]
+    asked = "¿Cuántos?"
+    assert answers.answer(answers.ASKED, "Listo, construyo.", card, picker=_no_picker).text == GO_AHEAD
+    assert answers.answer(answers.ASKED, asked, card, picker=lambda m, lines: [3, 1]).text == \
+        f"- Uno.\n- Tres.\n\n{answers.BUILD}"
+    assert answers.answer(answers.ASKED, asked, card, picker=lambda m, lines: []).text == answers.NOT_DECIDED
+    whole = answers.answer(answers.CARD, asked, card, picker=_no_picker)
+    assert whole.text.startswith(card.strip()) and whole.lines == [1, 2, 3]
+
+
+def _no_picker(message: str, lines: list[str]) -> list[int]:
+    raise AssertionError("the picker must not be asked")

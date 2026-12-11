@@ -1,0 +1,1 @@
+Antes de tocar el código, reproduce el fallo con un test que falle, ejecútalo y enséñame que falla. Después arréglalo, deja gate.bat en verde y añade una línea a ## Lessons en .github/copilot-instructions.md.
