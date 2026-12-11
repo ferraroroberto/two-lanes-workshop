@@ -7,7 +7,7 @@ from typing import Optional
 
 import pytest
 
-from src.workshop import setup_command
+from src.workshop import rounds, setup_command
 from src.workshop.dryrun import copilot, run
 from src.workshop.dryrun.copilot import GO_AHEAD, UNKNOWN, Call, Prompt
 from src.workshop.dryrun.records import load_json
@@ -53,7 +53,12 @@ def isolated(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     (tmp_path / "gitconfig").write_text("", encoding="utf-8")
     monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(tmp_path / "gitconfig"))
     monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-    monkeypatch.setattr(setup_command, "ensure_venv", lambda venv, requirements: None)
+    # Installing is pip's job: the install downloads nothing, and each sandbox gets no environment.
+    monkeypatch.setattr(setup_command, "ensure_venv", lambda venv, requirements, wheels=None: None)
+    monkeypatch.setattr(setup_command, "download_wheels",
+                        lambda shop: (shop.wheels.mkdir(parents=True, exist_ok=True),
+                                      (shop.wheels / "fastapi-0-py3-none-any.whl").write_bytes(b"")))
+    monkeypatch.setattr(rounds, "ensure_venv", lambda venv, requirements, wheels=None: None)
     monkeypatch.setattr(run, "facilitator_passwords", lambda: {f"STEP_{n}": f"pw-{n}" for n in range(1, 8)})
     monkeypatch.setattr(run, "cli_version", lambda: "1.0.124")
 
@@ -141,7 +146,7 @@ def test_a_killed_run_continues_without_redoing_finished_work(isolated: Path) ->
         run.dry_run(_options(isolated, "1-2"), agent=FakeAgent(kill_at="b-02"))
     record = load_json(isolated / "runs" / "t" / "run.json")
     assert record["steps"]["1"]["done"] and record["steps"]["2"]["a"]["done"]
-    lane_b = Path(record["lanes"]) / "lane-b"
+    lane_b = Path(record["lanes"]) / "day1" / "B"
     assert (lane_b / "b-02.questions.txt").exists(), "the interrupted phase left its work behind"
 
     agent = FakeAgent()
@@ -155,19 +160,19 @@ def test_a_killed_run_continues_without_redoing_finished_work(isolated: Path) ->
 def test_the_budget_guard_refuses_before_anything_runs(isolated: Path) -> None:
     agent = FakeAgent()
     assert run.estimate(7) == 7 * 2 * run.CALLS_PER_LANE_STEP * copilot.MULTIPLIER
-    assert run.dry_run(_options(isolated, "1-7", budget=run.estimate(7) - 1), agent=agent) == 1
+    assert run.dry_run(_options(isolated, "1-3", budget=run.estimate(3) - 1), agent=agent) == 1
     assert agent.calls == [] and not (isolated / "runs").exists() and not (isolated / "lanes").exists()
 
 
 def test_a_later_step_needs_the_ones_before_it(isolated: Path) -> None:
     with pytest.raises(WorkshopError, match="step 1 has not run"):
-        run.dry_run(_options(isolated, "3-4"), agent=FakeAgent())
+        run.dry_run(_options(isolated, "2-3"), agent=FakeAgent())
 
 
-def test_steps_parse_as_a_range_within_the_day() -> None:
-    assert run.parse_steps("1-4") == [1, 2, 3, 4]
+def test_steps_parse_as_a_range_within_day1() -> None:
+    assert run.parse_steps("1-3") == [1, 2, 3]
     assert run.parse_steps("3") == [3]
-    for wrong in ("0-2", "5-3", "8", "x"):
+    for wrong in ("0-2", "3-2", "1-4", "4", "x"):
         with pytest.raises(WorkshopError):
             run.parse_steps(wrong)
 

@@ -13,14 +13,18 @@ flowchart LR
         deck["deck/<br/>EN and ES slides"]
     end
 
-    subgraph home["Participant's user folder, outside the clone"]
-        laneA["lane A<br/>vibes"]
-        laneB["lane B<br/>one rung per step"]
-        keys["entered passwords"]
+    subgraph home["Participant's folder, outside the clone: one folder per opened round"]
+        laneA["lane A sandbox<br/>day1/A or day180/A, own .venv"]
+        laneB["lane B sandbox<br/>day1/B or day180/B, own .venv"]
+        guide["GUIDE.md<br/>beside the sandboxes"]
         results["results.jsonl<br/>every judge run"]
-        usersettings["VS Code and git settings"]
-        lanevenv["shared .venv<br/>the app's packages"]
     end
+
+    subgraph keep["Application folder, never a parent of a sandbox"]
+        keys["entered passwords"]
+        wheels["wheels<br/>the app's packages"]
+    end
+    usersettings["VS Code and git settings"]
 
     source["facilitator/source<br/>(git-ignored)"]
     runs["dryrun/runs<br/>(git-ignored)"]
@@ -28,11 +32,15 @@ flowchart LR
     form["facilitation-suite<br/>feedback form"]
     ready["selfcheck-result.txt<br/>(git-ignored)"]
 
-    starter -->|setup| laneA
-    starter -->|setup| laneB
-    cli -->|setup| lanevenv
-    lanevenv --> laneA
-    lanevenv --> laneB
+    cli -->|setup downloads| wheels
+    starter -->|open day1| laneA
+    starter -->|open day1| laneB
+    vault -->|open day180, reset| laneA
+    vault -->|open day180, reset| laneB
+    steps -->|round guides| guide
+    wheels -->|offline install| laneA
+    wheels -->|offline install| laneB
+    keys --> vault
     cli -->|bug replays| laneA
     cli -->|bug replays| laneB
     steps -->|rung| laneB
@@ -57,8 +65,8 @@ flowchart LR
     build -->|zips| vault
     copilotcli["Copilot CLI<br/>own profile per run"]
     passwords["facilitator/passwords.env<br/>(git-ignored)"]
-    dryrun -->|setup in a temp folder| laneA
-    dryrun -->|setup in a temp folder| laneB
+    dryrun -->|Day 1 in a temp folder| laneA
+    dryrun -->|Day 1 in a temp folder| laneB
     dryrun -->|prompts| copilotcli
     copilotcli -->|edits| laneA
     copilotcli -->|edits| laneB

@@ -9,14 +9,26 @@ import logging
 import sys
 from typing import Optional
 
-from src.workshop.shop import Workshop, WorkshopError, default_workshop
+from src.workshop.shop import LANES, ROUNDS, Workshop, WorkshopError, default_workshop
 
 log = logging.getLogger("workshop")
 
 def _setup(shop: Workshop, args: argparse.Namespace) -> int:
     from src.workshop.setup_command import setup
 
-    return setup(shop, force=args.force, open_windows=not args.no_open)
+    return setup(shop)
+
+
+def _open(shop: Workshop, args: argparse.Namespace) -> int:
+    from src.workshop.rounds import open_round
+
+    return open_round(shop, args.day, open_windows=not args.no_open)
+
+
+def _reset(shop: Workshop, args: argparse.Namespace) -> int:
+    from src.workshop.rounds import reset_lane
+
+    return reset_lane(shop, args.lane)
 
 
 def _rung(shop: Workshop, args: argparse.Namespace) -> int:
@@ -53,10 +65,17 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="workshop", description="Two Lanes workshop commands.")
     commands = parser.add_subparsers(dest="command", required=True, metavar="command")
 
-    setup = commands.add_parser("setup", help="create both workshop lanes and open them")
-    setup.add_argument("--force", action="store_true", help="start again; the old lanes are renamed, not deleted")
-    setup.add_argument("--no-open", action="store_true", help="do not open VS Code")
+    setup = commands.add_parser("setup", help="one-time install: the environment and the app's packages")
     setup.set_defaults(run=_setup)
+
+    opening = commands.add_parser("open", help="open a round: unlock it once, then open its two windows")
+    opening.add_argument("day", type=str.lower, choices=ROUNDS, help="the round: day1 or day180")
+    opening.add_argument("--no-open", action="store_true", help="do not open VS Code")
+    opening.set_defaults(run=_open)
+
+    reset = commands.add_parser("reset", help="put a Day 180 sandbox back at its aged commit")
+    reset.add_argument("lane", type=str.lower, choices=LANES, help="the workshop lane: a or b")
+    reset.set_defaults(run=_reset)
 
     rung = commands.add_parser("rung", help="copy a step's rung templates into lane B")
     rung.add_argument("step", type=int, help="step number, 1 to 7")

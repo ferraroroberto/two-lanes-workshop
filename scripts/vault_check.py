@@ -166,7 +166,8 @@ def score_checkpoints(root: Path, source: dict[str, bytes], passwords: dict[str,
     """Each solution against its step's pack, then its own gate; the last one against the final pack too."""
     for step in material.STEPS:
         what = f"checkpoint {step:02d}"
-        shop = Workshop(clone=root, home=work / f"checkpoint-{step}")
+        home = work / f"checkpoint-{step}"
+        shop = Workshop(clone=root, home=home, keep=home.with_name(f"{home.name}-keep")).for_step(str(step))
         lane = _write_lane(shop, material.solution(source, step))
         _record(f"{what} on judge {step}", score(shop, str(step), passwords), report)
         if step == LAST_STEP:
@@ -183,7 +184,8 @@ def score_rescues(root: Path, source: dict[str, bytes], passwords: dict[str, str
                   report: Report) -> None:
     """The real rescue on a broken lane B restores a lane the previous step's judge scores 100%."""
     for step in material.RESCUES:
-        shop = Workshop(clone=root, home=work / f"rescue-{step}")
+        home = work / f"rescue-{step}"
+        shop = Workshop(clone=root, home=home, keep=home.with_name(f"{home.name}-keep")).for_step(str(step))
         lane = _write_lane(shop, {"app/main.py": b"this lane is broken(\n", "notes.txt": b"left over\n"})
         try:
             rescue(shop, step, ask=lambda prompt: passwords[f"STEP_{step - 1}"])

@@ -1,12 +1,16 @@
 """Every file the CLI writes goes through here, and none of it may land in the clone.
 
-The workshop lanes and the typed passwords belong to the participant's own folder.
+The rounds belong to the participant's own folder, the typed passwords to a folder of their own.
 Refusing at the write is what keeps that true wherever a command is pointed. The one
 exception is `selfcheck`'s result file, which the person submits from the clone.
 """
 from __future__ import annotations
 
+import os
 import shutil
+import stat
+import sys
+from collections.abc import Callable
 from pathlib import Path
 
 from src.workshop.shop import CLONE_ROOT, WorkshopError
@@ -46,3 +50,28 @@ def append_line(path: Path, line: str) -> None:
     # runtime-write-exempt: refused above when it is inside the clone
     with _outside_the_clone(path).open("a", encoding="utf-8") as record:
         record.write(line + "\n")
+
+
+def move_folder(source: Path, target: Path) -> None:
+    """Put a finished folder in place in one rename, so a half-made one is never seen there."""
+    # runtime-write-exempt: refused above when either end is inside the clone
+    _outside_the_clone(source).rename(_outside_the_clone(target))
+
+
+def remove_folder(folder: Path) -> None:
+    """Take away a folder this CLI made and could not finish; a missing one is fine."""
+    target = _outside_the_clone(folder)
+    if not target.exists():
+        return
+    # git marks its object files read-only, and Windows will not delete those as they are.
+    if sys.version_info >= (3, 12):
+        # runtime-write-exempt: refused above when it is inside the clone
+        shutil.rmtree(target, onexc=_writable_again)
+    else:
+        # runtime-write-exempt: refused above when it is inside the clone
+        shutil.rmtree(target, onerror=_writable_again)
+
+
+def _writable_again(function: Callable[[str], object], path: str, _error: object) -> None:
+    os.chmod(path, stat.S_IWRITE)
+    function(path)

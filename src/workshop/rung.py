@@ -19,7 +19,7 @@ def copy_rung(shop: Workshop, step: int) -> int:
     templates = sorted(p for p in source.rglob("*") if p.is_file() and "__pycache__" not in p.parts)
     if not templates:
         raise WorkshopError(f"this clone has no rung templates for step {step}. Try `git pull`.")
-    lane = require_lane(shop, "b")
+    lane = require_lane(shop.for_step(str(step)), "b")
     for template in templates:
         relative = template.relative_to(source)
         earlier = _earlier_versions(shop.clone / "steps", step, relative)

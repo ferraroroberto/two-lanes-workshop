@@ -89,7 +89,7 @@ def test_a_checkpoint_below_100_percent_fails(tmp_path: Path, monkeypatch: pytes
     source = _source()
     source["judge/step_01_x.py"] = b'def test_x(api):\n    """The starter has no loans"""\n    assert api.post("/api/loans", json={}).status_code == 422\n'
     _seal_all(clone, source)
-    shop = Workshop(clone=clone, home=tmp_path / "home")
+    shop = Workshop(clone=clone, home=tmp_path / "home", keep=tmp_path / "keep")
     vault_check._write_lane(shop, material.read_tree(CLONE_ROOT / "starter"))
     report = vault_check.Report()
 

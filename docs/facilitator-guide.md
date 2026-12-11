@@ -41,7 +41,7 @@ Read it the night before and keep it open on the day. English throughout; the li
 
 ### Setup (slide 9, 15 minutes)
 
-1. `git clone`, then `setup.bat` in the cloned folder.
+1. `git clone`, then `setup.bat` and `open.bat day1` in the cloned folder.
 2. Each VS Code window asks whether to trust the folder. Until the answer is yes, the agent is off ([workshop lanes](lanes.md#what-the-workspace-cannot-control)). Trusting the parent folder covers both.
 3. Everyone picks **Microsoft AI Code Flash 2** in both windows.
 4. `judge.bat 0` shows 3/3 in both lanes. Step 0 needs no password.
@@ -117,7 +117,7 @@ Step by step:
 | The agent is off | The folder is not trusted yet: trust it and open a new chat. |
 | Lane B never asks a question | Check that `chat.autoReply` is off in that person's user settings. Otherwise it is data: the card stays face down, and lane B guesses like lane A. |
 | Lane A asks for approval at every command | A user- or machine-level setting has switched auto-approval off, in both lanes. They approve by hand and carry on. |
-| `setup.bat` stops on a commit | A global git hook rejected the lane's first commit; the message on screen is the hook's. |
+| `open.bat day1` stops on a commit | A global git hook rejected the sandbox's first commit; the message on screen is the hook's. Nothing was left on disk, so `open.bat day1` can simply be run again. |
 | `judge.bat` refuses the password | Check the step number against the slide. A password opens only its own step. |
 | The scoreboard refuses a line | Paste both lines, as copied. If the clipboard failed, copy them from the screen. |
 

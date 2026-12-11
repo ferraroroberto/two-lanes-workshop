@@ -12,16 +12,16 @@ import pyzipper
 from src.workshop import __main__ as cli
 from src.workshop.shop import CLONE_ROOT, Workshop
 
-WRAPPERS = ("rung", "rescue", "bug")
+WRAPPERS = ("open", "reset", "rung", "rescue", "bug")
 
 
 @pytest.fixture
 def shop(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Workshop:
-    built = Workshop(clone=tmp_path / "clone", home=tmp_path / "two-lanes")
+    built = Workshop(clone=tmp_path / "clone", home=tmp_path / "two-lanes", keep=tmp_path / "keep")
     (built.lane("b") / ".git").mkdir(parents=True)
     vault = built.clone / "vault"
     vault.mkdir(parents=True)
-    with pyzipper.AESZipFile(vault / "rescue-04.zip", "w", encryption=pyzipper.WZ_AES) as archive:
+    with pyzipper.AESZipFile(vault / "rescue-03.zip", "w", encryption=pyzipper.WZ_AES) as archive:
         archive.setpassword(b"right")
         archive.writestr("app/main.py", "pass\n")
     monkeypatch.setattr(cli, "default_workshop", lambda: built)
@@ -32,14 +32,15 @@ def test_a_wrong_password_fails_plainly_and_is_not_stored(
     shop: Workshop, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     monkeypatch.setattr(getpass, "getpass", lambda prompt: "guess")
-    shop.keys.write_text(json.dumps({"judge-03.zip": "stale"}), encoding="utf-8")
+    shop.keys.parent.mkdir(parents=True)
+    shop.keys.write_text(json.dumps({"judge-02.zip": "stale"}), encoding="utf-8")
 
-    assert cli.main(["rescue", "4"]) == 1
+    assert cli.main(["rescue", "3"]) == 1
 
     shown = capsys.readouterr().out
-    assert "that password does not open rescue-04.zip" in shown
+    assert "that password does not open rescue-03.zip" in shown
     assert "guess" not in shown and "stale" not in shown
-    assert json.loads(shop.keys.read_text(encoding="utf-8")) == {"judge-03.zip": "stale"}
+    assert json.loads(shop.keys.read_text(encoding="utf-8")) == {"judge-02.zip": "stale"}
     assert not (shop.lane("b") / "app").exists()
 
 

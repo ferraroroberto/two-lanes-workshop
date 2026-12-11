@@ -1,6 +1,6 @@
 # Steps
 
-One folder per step, `01` to `07`. Each holds:
+One folder per step, `01` to `07`, and `rounds/` with each round's guide (`day1.md`, `day180.md`), which `open.bat` puts beside the round's two sandboxes as `GUIDE.md`. A round's guide names no later round. Each step folder holds:
 
 - `change-request.es.md`: the change request pasted into both workshop lanes, and `change-request.en.md`, its English text for the deck.
 - `prompt-a.es.md`: lane A's prompt, the change request alone.

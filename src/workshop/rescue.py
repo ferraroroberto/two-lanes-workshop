@@ -5,11 +5,11 @@ Lane A is never touched.
 from __future__ import annotations
 
 import logging
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 
 from src.workshop.lanes import commit_all, git, require_lane, write_settings
 from src.workshop.shop import Workshop, WorkshopError
-from src.workshop.vault import Ask, ask_password, unlock
+from src.workshop.vault import Ask, ask_password, entry_parts, unlock
 from src.workshop.writes import put_bytes
 
 log = logging.getLogger("workshop")
@@ -21,6 +21,7 @@ FIRST, LAST = 2, 7
 def rescue(shop: Workshop, step: int, *, ask: Ask = ask_password) -> int:
     if not FIRST <= step <= LAST:
         raise WorkshopError(f"there is a rescue for steps {FIRST} to {LAST}; step 1 starts from the starter.")
+    shop = shop.for_step(str(step))
     lane = require_lane(shop, "b")
     previous = step - 1
     # Opened and checked first, so a wrong password or a bad zip leaves the lane as it was.
@@ -53,11 +54,7 @@ def rescue(shop: Workshop, step: int, *, ask: Ask = ask_password) -> int:
 
 def _inside(lane: Path, name: str) -> Path:
     """Where a zip entry lands; one that would leave the lane or touch its git is refused."""
-    parts = PurePosixPath(name).parts
-    unsafe = (
-        not parts or name.startswith("/") or "\\" in name
-        or any(part == ".." or ":" in part or part.lower() == ".git" for part in parts)
-    )
-    if unsafe:
+    parts = entry_parts(name)
+    if any(part.lower() == ".git" for part in parts):
         raise WorkshopError(f"the rescue zip holds a path that is not allowed: {name!r}. Lane B was not touched.")
     return lane.joinpath(*parts)

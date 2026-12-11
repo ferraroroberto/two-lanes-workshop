@@ -60,7 +60,7 @@ def shop(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Workshop:
     monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
     # The test machine's clipboard is not the test's to change.
     monkeypatch.setattr(command, "copy_to_clipboard", lambda text: True)
-    return Workshop(clone=tmp_path / "clone", home=tmp_path / "two-lanes")
+    return Workshop(clone=tmp_path / "clone", home=tmp_path / "two-lanes", keep=tmp_path / "keep")
 
 
 @pytest.fixture
@@ -135,7 +135,7 @@ def test_an_app_that_does_not_start_scores_zero(shop: Workshop, started: list[su
 def test_final_adds_the_cost_from_the_recorded_answers(shop: Workshop, caplog: pytest.LogCaptureFixture,
                                                        monkeypatch: pytest.MonkeyPatch) -> None:
     for name in ("a", "b"):
-        _lane(shop, name)
+        _lane(shop.for_step("final"), name)
     shop.home.mkdir(parents=True, exist_ok=True)
     answers = [{"step": "1", "prompts": {"a": 5, "b": 2}}, {"step": "2", "prompts": {"a": 4, "b": 1}}]
     (shop.home / "results.jsonl").write_text("".join(json.dumps(a) + "\n" for a in answers), encoding="utf-8")

@@ -1,6 +1,7 @@
 """`workshop judge N`: score both workshop lanes for a step, print what was found, keep the record.
 
-The lanes are only read and run, never changed. Results go beside the lanes, in results.jsonl.
+The step names its round. The lanes are only read and run, never changed. Results go in the
+participant's folder, in results.jsonl.
 """
 from __future__ import annotations
 
@@ -81,7 +82,7 @@ def copy_to_clipboard(text: str) -> bool:
 
 def judge_lane(shop: Workshop, name: str, pack: dict[str, bytes], step: int) -> LaneScore:
     folder = require_lane(shop, name)
-    python = venv_python(shop.venv)
+    python = venv_python(shop.venv(name))
     shape, spellings = measure(folder)
     started, error, page = True, "", None
     try:
@@ -141,6 +142,7 @@ def judge(shop: Workshop, step_text: str, *, explain: bool = False, ask: Ask = a
           answer: Answer = ask_prompt_count, copy: bool = True) -> int:
     """Score both lanes; `copy=False` leaves the clipboard alone, for a run with nobody at the keyboard."""
     label = parse_step(step_text)
+    shop = shop.for_step(label)
     for name in LANES:
         require_lane(shop, name)
     pack = load_pack(shop, label, ask=ask)

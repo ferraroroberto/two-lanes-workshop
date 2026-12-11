@@ -13,20 +13,22 @@ shape       = "pipeline-cli"
 # Workshop material is neither package code nor a one-off script, so each kind keeps
 # its own root folder:
 #   starter -- the app both workshop lanes are copied from, shipped as its own small project
-#   steps   -- per-step change requests, prompts, rung templates and slide text
-#   vault   -- the AES-encrypted judge, rescue and solution zips
+#   steps   -- per-step change requests, prompts, rung templates and slide text, and the round guides
+#   vault   -- the AES-encrypted judge, rescue and solution zips, and the sealed Day 180 round
 #   deck    -- the generated slide decks and their illustrations
 extra_roots = ["starter", "steps", "vault", "deck"]
 
 # The commands participants type, one .bat per command, directly in the clone they
 # were just told to open:
-#   setup.bat     -- one-time install and creation of both workshop lanes
+#   setup.bat     -- one-time install: the environment and the app's packages
+#   open.bat      -- open a round (day1 or day180) and its two sandboxes' windows
+#   reset.bat     -- put a Day 180 sandbox back at its aged commit
 #   rung.bat      -- copy a step's rung templates into lane B
 #   judge.bat     -- score both lanes for a step
 #   rescue.bat    -- reset lane B to the start of a step
 #   bug.bat       -- replay the step 7 scenario in both lanes
 #   selfcheck.bat -- pre-work readiness check for a laptop
-extra_root_files = ["setup.bat", "rung.bat", "judge.bat", "rescue.bat", "bug.bat", "selfcheck.bat"]
+extra_root_files = ["setup.bat", "open.bat", "reset.bat", "rung.bat", "judge.bat", "rescue.bat", "bug.bat", "selfcheck.bat"]
 
 # [vendored] -- components copied byte-for-byte from project-scaffolding, with the
 # scaffold commit each came from. Re-vendor through /propagate-vendored, never by hand.
