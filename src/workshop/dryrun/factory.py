@@ -24,7 +24,6 @@ from src.workshop.judge.model import PASSED, Outcome
 from src.workshop.judge.packs import STEP0
 from src.workshop.judge.runner import run_tests
 from src.workshop.lanes import git
-
 from src.workshop.rung import place_rung
 from src.workshop.shop import CLONE_ROOT, LANES, WorkshopError, venv_python
 
