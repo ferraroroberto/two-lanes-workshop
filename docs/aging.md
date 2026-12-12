@@ -99,19 +99,19 @@ No cherry-picking: the rule was committed before the first full run.
 
 Per request, for the shipped run and in summary for the other two: both lanes' lines, largest file, status spellings and hidden-suite score, plus the premium requests the run spent. Transcripts stay in the git-ignored `dryrun/runs/`; only distilled numbers come here.
 
-The owner approved the backlog, the rung schedule and this rule on 2026-12-11 and asked for one run first: the premise check, then one full run, before runs 2 and 3. On 2026-12-12 the owner moved the premise check from request 10 to request 20 and chose to continue `f1` from request 11 rather than start it again.
+The owner approved the backlog, the rung schedule and this rule on 2026-12-11 and asked for one run first: the premise check, then one full run, before runs 2 and 3. On 2026-12-12 the owner moved the premise check from request 10 to request 20 and chose to continue `f1` from request 11 rather than start it again. After reading the check at request 20, the owner chose to continue `f1` to request 36; runs 2 and 3 and the Day 180 seal wait for the owner to read its record.
 
 | Run | Started | Requests reached | Lane A suite at the end | Lane B suite at the end | Lane A lines | Lane B lines | Premium requests | Ships |
 |---|---|---|---|---|---|---|---|---|
-| f1 | 2026-12-11 | 20, the premise check | 71/76 | 74/76 | 665 | 936 | 66 | not yet: stopped at the check for the owner |
+| f1 | 2026-12-11 | 36, the whole backlog | 109/116 | 112/116 | 957 | 1,359 | 115 | not yet: runs 2 and 3 wait for the owner |
 | f2 | | | | | | | | |
 | f3 | | | | | | | | |
 
-### f1: the premise check
+### f1
 
 `f1` first ran Day 1's steps 1 to 3 and requests 1 to 10 with `mai-code-2-flash`, lane B's questions answered with only the card lines it asked about (`asked`). After request 10 the two lanes were the same by the rule's measure: the hidden suite 50/52 in both, 548 and 596 lines (48 apart, under 10%), one spelling per status in both, the app in three files with `app/main.py` the largest in both, and no function over 50 lines. So the run stopped there, as the rule then said. The owner moved the check to request 20, and `f1` was resumed from request 11, not started again.
 
-**The check at request 20.** After request 20 the lanes are no longer the same by the rule's measure. The hidden suite is 71/76 in lane A and 74/76 in lane B, three tests apart where the rule allows one. Lines are 665 and 936, 41% apart where the rule allows 10%. Status spellings are still one per status in both. The shapes split too: lane A keeps the app in three files, and its `app/main.py` grew to 513 lines. Lane B moved to seven files from request 15 on, when rung 5 arrived, and its largest file stayed under 500 lines. Neither lane has a function over 50 lines. By the rule the premise holds from request 20, so the rest of the backlog is worth spending on. The run stops here anyway, for the owner to read the record before requests 21 to 36.
+**The check at request 20.** After request 20 the lanes are no longer the same by the rule's measure. The hidden suite is 71/76 in lane A and 74/76 in lane B, three tests apart where the rule allows one. Lines are 665 and 936, 41% apart where the rule allows 10%. Status spellings are still one per status in both. The shapes split too: lane A keeps the app in three files, and its `app/main.py` grew to 513 lines. Lane B moved to seven files from request 15 on, when rung 5 arrived, and its largest file stayed under 500 lines. Neither lane has a function over 50 lines. By the rule the premise holds from request 20, so the rest of the backlog is worth spending on. The run stopped there for the owner to read the record, and was then resumed from request 21 to 36.
 
 | # | Lane A lines | Lane B lines | Largest file, A / B | Lane A suite | Lane B suite | Card lines sent to lane B |
 |---|---|---|---|---|---|---|
@@ -135,6 +135,22 @@ The owner approved the backlog, the rung schedule and this rule on 2026-12-11 an
 | 18 | 647 | 903 | 495 / 475 | 67/71 | 69/71 | 2 |
 | 19 | 647 | 898 | 495 / 475 | 69/73 | 71/73 | none (asked nothing) |
 | 20 | 665 | 936 | 513 / 490 | 71/76 | 74/76 | 1, 2 |
+| 21 | 702 | 972 | 549 / 490 | 75/80 | 77/80 | 1, 3, 5 |
+| 22 | 747 | 1004 | 594 / 485 | 77/82 | 79/82 | none (asked, card silent) |
+| 23 | 763 | 1038 | 610 / 487 | 80/85 | 82/85 | 3 |
+| 24 | 776 | 1045 | 623 / 490 | 83/88 | 85/88 | 1 |
+| 25 | 776 | 1048 | 623 / 489 | 85/90 | 87/90 | 1 |
+| 26 | 784 | 1056 | 631 / 490 | 87/92 | 89/92 | 2 |
+| 27 | 784 | 1056 | 631 / 490 | 89/94 | 91/94 | 1, 2 |
+| 28 | 807 | 1146 | 654 / 486 | 90/97 | 94/97 | 1, 2 |
+| 29 | 827 | 1180 | 674 / 488 | 92/99 | 96/99 | none (asked nothing) |
+| 30 | 846 | 1206 | 693 / 488 | 95/102 | 99/102 | 1 |
+| 31 | 851 | 1206 | 698 / 488 | 97/104 | 101/104 | none (asked nothing) |
+| 32 | 874 | 1249 | 721 / 489 | 100/107 | 104/107 | none (asked nothing) |
+| 33 | 874 | 1268 | 721 / 484 | 101/108 | 105/108 | 1, 2, 3 |
+| 34 | 929 | 1347 | 743 / 486 | 103/111 | 107/111 | 2 |
+| 35 | 947 | 1357 | 761 / 486 | 106/113 | 109/113 | none (asked nothing) |
+| 36 | 957 | 1359 | 771 / 488 | 109/116 | 112/116 | 1 |
 
 Each lane fails one Day 1 test from request 1 on, a rule the Day 1 change requests leave to a question: lane A "joining the queue of a reserved tool" (`step_02`), lane B "fees after the tool comes back" (`step_03`). From request 6 both lanes also fail the same backlog test: an overdue loan can still be renewed. Only request 6's answer card states that rule; lane A was never told it, and lane B asked only how the new date is counted, so the card line that states it was not sent. No test that passed after one request failed after a later one, so neither lane broke a behaviour it had built.
 
@@ -143,3 +159,10 @@ Each lane fails one Day 1 test from request 1 on, a rule the Day 1 change reques
 From request 11 to 20, each lane failed a new test only in the request that brought it, never one it had passed before. Lane A missed three new rules: a retired tool empties its waitlist (13), an expired reservation passes to the next in line (18), and a ready reservation keeps its place when supporters go first (20). Lane B missed one: the library's numbers when nothing is on loan (16). From request 17 the €2 rate retires Day 1's fee tests, so lane B's Day 1 miss, fees after the tool comes back, leaves its score. Lane A's Day 1 miss, joining the queue of a reserved tool, stays. Both lanes still fail the overdue-renewal test from request 6. The shape measure counts spellings only of Day 1's five statuses, so request 13's `retired` is not in it yet.
 
 Requests 11 to 20 spent 30 premium requests: 10 in lane A's session, 20 across lane B's sessions. With the 36 before them, `f1` has spent 66 so far, and the two voided attempts 23 more. The harness was checked on request 11 before the rest was spent: lane A stayed in its Day 1 session, lane B got a new session, each lane made one commit titled with the request, and the hidden suite scored both. No call needed a retry.
+
+**Requests 21 to 36.** After request 36, lane A passes 109 of the 116 tests in force and lane B 112, three apart, as at request 20. Lane A's app is 957 lines in four files, with `app/main.py` at 771 lines, and it has grown with every request. Lane B's is 1,359 lines in 15 files, and its largest file, `app/main.py`, has stayed between 484 and 490 lines since request 13. Both are well under the 4,000-line size budget. Status spellings are still one per status in both, and neither lane has a function over 50 lines.
+
+Again, neither lane failed a test it had passed before. Each new miss came in the request that brought its test. Lane A missed both of request 28's rules for a member who leaves, then fixed one of them at request 35, the field bug about a tool still reserved for a member who left. Lane A also missed request 34's member page showing what the member owes. Lane B missed that same test, plus one other: an edited tool keeps its status (21). From request 27 the €1 rate brings Day 1's fee tests back into the score, and lane B, which failed "fees after the tool comes back" on Day 1, now passes it. So after request 36 lane A fails seven tests and lane B four. Both lanes fail the overdue renewal from request 6 and request 34's test. Lane A alone fails its Day 1 waitlist test and request 13's, 18's, 20's and 28's rules. Lane B alone fails request 16's numbers at rest and request 21's.
+
+Requests 21 to 36 spent 49 premium requests: 16 in lane A's session and 33 across lane B's sessions, against a cap of 90 for this part. Request 21 ran alone first to check the harness before the rest was spent. Lane A's call stayed in its Day 1 session, lane B's opened a new session, each lane committed once with the request's title, and the suite scored both. At request 31, lane B's question round hit a network error: the model's stream went quiet for 700 seconds, twice. The harness retried it once, as it does for network errors, and the retry went through, which is the one extra request. `f1` has spent 115 premium requests on Day 1 and the 36 requests, plus the 23 of the two voided attempts. Each lane's sandbox holds one commit per request.
+
