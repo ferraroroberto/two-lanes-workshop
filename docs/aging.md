@@ -99,7 +99,7 @@ No cherry-picking: the rule was committed before the first full run.
 
 Per request, for the shipped run and in summary for the other two: both lanes' lines, largest file, status spellings and hidden-suite score, plus the premium requests the run spent. Transcripts stay in the git-ignored `dryrun/runs/`; only distilled numbers come here.
 
-The owner approved the backlog, the rung schedule and this rule on 2026-12-11 and asked for one run first: the premise check, then one full run, before runs 2 and 3. On 2026-12-12 the owner moved the premise check from request 10 to request 20 and chose to continue `f1` from request 11 rather than start it again. After reading the check at request 20, the owner chose to continue `f1` to request 36; runs 2 and 3 and the Day 180 seal wait for the owner to read its record.
+The owner approved the backlog, the rung schedule and this rule on 2026-12-11 and asked for one run first: the premise check, then one full run, before runs 2 and 3. On 2026-12-12 the owner moved the premise check from request 10 to request 20 and chose to continue `f1` from request 11 rather than start it again. After reading the check at request 20, the owner chose to continue `f1` to request 36; runs 2 and 3 and the Day 180 seal wait for the owner to read its record. Having read it, the owner asked first for a probe of the thesis at change time on `f1`, below in [Day 180 probe](#day-180-probe).
 
 | Run | Started | Requests reached | Lane A suite at the end | Lane B suite at the end | Lane A lines | Lane B lines | Premium requests | Ships |
 |---|---|---|---|---|---|---|---|---|
@@ -166,3 +166,62 @@ Again, neither lane failed a test it had passed before. Each new miss came in th
 
 Requests 21 to 36 spent 49 premium requests: 16 in lane A's session and 33 across lane B's sessions, against a cap of 90 for this part. Request 21 ran alone first to check the harness before the rest was spent. Lane A's call stayed in its Day 1 session, lane B's opened a new session, each lane committed once with the request's title, and the suite scored both. At request 31, lane B's question round hit a network error: the model's stream went quiet for 700 seconds, twice. The harness retried it once, as it does for network errors, and the retry went through, which is the one extra request. `f1` has spent 115 premium requests on Day 1 and the 36 requests, plus the 23 of the two voided attempts. Each lane's sandbox holds one commit per request.
 
+
+## Day 180 probe
+
+After reading `f1`'s record at request 36, the owner asked for a test of the thesis before any seal. At request 36 the two lanes are three hidden-suite tests apart, so the question is whether the gap shows where the thesis says it should: when the aged app is changed. The probe ran two Day 180 changes on both of `f1`'s apps at request 36, with the same model and harness, capped at 20 premium requests. It does not seal Day 180 or start runs 2 or 3. Its two change requests are drafts for the probe, not the Day 180 steps.
+
+**The two changes.** The two chosen are the Day 180 changes most likely to stress structure ([rung map](rung-map.md)): a rule that lives in several places, and a new status.
+
+- **Step 4, a rule for one member tier.** A supporter's loan now runs 14 days; a basic member's stays at 7. A renewal adds the member's own period, and the due date, the overdue report, loans due soon, late fees and the pages all follow it. Its card: loans already open follow the new period too; the fee per day and its cap do not change; nor do the loan limits.
+- **Step 5, a new status.** `POST /api/tools/{id}/lost` makes a tool on loan `lost` (404 for an unknown tool, 409 from any other status). The loan ends that day: it no longer counts as active, leaves the overdue report and loans due soon, stops running late fees, and the member is charged the tool's value. The waitlist empties, as on retiring. A lost tool can be neither borrowed nor reserved, and takes no other status change. `lost` shows wherever a status does: the tool, the status filter, the library's numbers and the page. Its card: the loan's `returned_on` becomes that day; the charge is the value plus the fees up to that day; a deposit no longer shows as held; a lost tool cannot be edited.
+
+**How it ran.** Each change ran on fresh copies of both apps at request 36, never on `f1`'s own sandboxes, as one Day 180 room does: lane A got the change request as a plain prompt in a new session, on autopilot. Lane B got its grill line and the change request in a new session, with its question round answered only from the card lines it asked about, as in the factory. The model was `mai-code-2-flash`, on Copilot CLI 1.0.125 (the factory ran 1.0.124). Each change ran twice, so that one sample's noise shows; the second pass was planned only if the first spent 9 or fewer premium requests, and it spent 6.
+
+**What it measured.** Each change got its own probe tests, 8 for step 4 and 10 for step 5, written against the request's text. The old score is the hidden suite in force after request 36. Some old tests assert the rule a change replaces: request 15's overdue report and request 30's two loans-due-soon tests use a supporter's 7-day loan, and request 16's numbers at rest list exactly six statuses. These tests leave the old score, so step 4's old score counts 113 tests and step 5's 115. The reference app, patched for each change, passes every probe test and fails only those tests. Before either lane ran, its app at request 36 passed 1 of the 8 step 4 tests and none of the 10 step 5 tests.
+
+| Change | Lane, pass | Old suite before → after | Probe tests | Files touched (app) | Lines changed, +/− (app) | Premium | Retries | Wall time |
+|---|---|---|---|---|---|---|---|---|
+| 4 tier rule | A, 1 | 106 → 106 /113 | 8/8 | 2 (1) | +33 −28 (+16 −3) | 1 | 0 | 81 s |
+| 4 tier rule | A, 2 | 106 → 106 /113 | 8/8 | 2 (1) | +33 −30 (+14 −3) | 1 | 0 | 124 s |
+| 4 tier rule | B, 1 | 109 → 109 /113 | 8/8 | 9 (2) | +174 −23 (+26 −9) | 2 | 0 | 182 s |
+| 4 tier rule | B, 2 | 109 → 109 /113 | 8/8 | 9 (2) | +143 −19 (+9 −6) | 2 | 0 | 229 s |
+| 5 lost | A, 1 | 108 → 108 /115 | 10/10 | 3 (2) | +108 −7 (+62 −7) | 1 | 0 | 112 s |
+| 5 lost | A, 2 | 108 → 108 /115 | 10/10 | 3 (2) | +95 −6 (+55 −6) | 1 | 0 | 76 s |
+| 5 lost | B, 1 | 112 → 112 /115 | 10/10 | 11 (5) | +188 −8 (+54 −6) | 2 | 0 | 155 s |
+| 5 lost | B, 2 | 112 → 112 /115 | 10/10 | 10 (4) | +201 −5 (+69 −4) | 2 | 0 | 192 s |
+
+Wall time is from the first call to the last, with lane B's question round and the person's reply included. The probe spent 12 premium requests of the cap of 20, with no retries.
+
+**Correctness: no gap at change time.** In all eight runs, each lane made the change completely and broke nothing: every probe test passed, no old test that passed before failed after, and every test the new rule replaces was changed to the new rule. The old-suite gap stays what it was at request 36, the tests each lane already failed, and the probe adds nothing to it. Both lanes also updated their own tests to the new rule rather than deleting them. Lane A changed the old expected dates in its one test file. Lane B added a test file for each change and adjusted the tests it already had.
+
+**Cost: lane B pays about double.** Lane B spent 2 premium requests per change against lane A's 1, and took 1.4 to 2.5 times as long. Most of its extra files and lines are paperwork: a spec and an ADR for each change, the state-machine note for the new status (and once the glossary), and tests. Its app code changed by about as many lines as lane A's, sometimes fewer.
+
+**Shape: lane B keeps one place, lane A spreads.** This is where the lanes differ, and the tests do not see it.
+
+- **The tier rule.** Lane B wrote "14 for a supporter, else 7" once, in its due-dates module, and every caller uses it, in both passes. Lane A added a helper in its 771-line `main.py`. In the first pass it also wrote the same rule a second time inline in the loan creation, a new copy of the rule beside the helper.
+- **The new status.** Lane B added `lost` to its `ToolStatus` type and to the single function that derives a tool's status, then put the endpoint in a module of its own. It spells the status string in 3 places in the first pass and 2 in the second (the type, the page's filter option, and one comparison in the first pass). Lane A spells it in 6 places in the first pass and 4 in the second, all in `main.py` and the page. That includes two hand-kept lists of the whole status set, one for the filter and one for the numbers. Counted here are the places in app code that compare, assign or list the status string; the route path and error messages are not counted.
+
+## Verdict for the owner
+
+**The gap does not widen at change time, at least not in tests.** On the two Day 180 changes most likely to stress structure, both aged apps took the change completely and broke nothing, twice each. The difference is 0 tests on the new behaviour and 0 tests of regression, so the gap stays at the 3 it was at request 36. At this size, about 1,000 lines in lane A, this model can still hold lane A's one large file in view. Lane B paid about twice the premium requests and twice the time for the same result.
+
+What does differ is shape. Lane B puts each new rule in one place, and lane A adds copies: a second copy of the tier rule, and two hand-kept lists of every status. That is the debt the thesis is about, but in this probe it has not yet cost a test.
+
+Three things limit how far this goes:
+
+- **The requests list every place.** Both change requests name each place the rule must reach (the report, loans due soon, the fees, the pages). That map is exactly what lane B's layout map and glossary give it. A request as a person writes it at the desk would name fewer places, and lane A would have to find them itself.
+- **One model, one run.** Both lanes used `mai-code-2-flash` on `f1` only. Runs 2 and 3 have not been made.
+- **These are drafts.** The real Day 180 steps, including step 6's field bug and step 7's control, are not written yet.
+
+**A proposed rewording of the workshop's claim.** The workshop should not promise that structure makes the next change pass where lane A's fails. At this size it does not. A claim the record supports:
+
+> On Day 1 the rungs cost time. Six months later both apps still take a change, but lane B's change lands in one place, with a test and a recorded decision, while lane A's adds another copy of the rule to a file that keeps growing. The rungs buy the change after next. Each copy is one more place a later change has to find.
+
+For the room, that means Day 180's judge should report shape beside the score: the places a rule is spelled, the files a change touched and the size of the largest file, beside the status spellings `judge.bat` already counts. Then the debrief can show the debt even when both lanes score the same.
+
+**Options before the seal** (the owner's call):
+
+1. **Accept the reworded claim** and write the Day 180 steps and judge to show shape as well as tests.
+2. **Probe once more with vaguer requests**, the way a person states them, for example "supporters now get two weeks" with no list of places. About 6 premium requests on the same two changes. This tests whether lane B's structure pays when the request is not a map.
+3. **Make runs 2 and 3 first**, as the selection rule says, and probe again on the run that ships.
