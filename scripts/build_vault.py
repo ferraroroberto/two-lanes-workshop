@@ -87,6 +87,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         if args.new_passwords:
             target = CLONE_ROOT / "facilitator" / "passwords.env"
             material.new_passwords(target)
+            # security-exempt: logs the path of the passwords file, never a password
             log.info("✅ new passwords written to %s. Open it to read them; keep a copy safe.", target)
             return 0
         return check(CLONE_ROOT) if args.check else build(CLONE_ROOT)

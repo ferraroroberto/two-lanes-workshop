@@ -87,6 +87,7 @@ def unlock(zip_path: Path, keys_file: Path, *, prompt: str, ask: Ask = ask_passw
         try:
             files = read_vault(zip_path, keys[name])
         except WrongPassword:
+            # security-exempt: logs the two zip names; the stored password is not an argument
             log.warning("⚠️ the password stored for %s does not open %s.", name, zip_path.name)
             continue
         store_key(keys_file, zip_path.name, keys[name])
