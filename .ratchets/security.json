@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "entries": [
+    {"key": "semgrep:python.lang.security.audit.logging.logger-credential-leak.python-logger-credential-disclosure:scripts/build_vault.py:e87243e02079", "file": "scripts/build_vault.py"},
+    {"key": "semgrep:python.lang.security.audit.logging.logger-credential-leak.python-logger-credential-disclosure:src/workshop/vault.py:627fe53bedd8", "file": "src/workshop/vault.py"}
+  ]
+}
