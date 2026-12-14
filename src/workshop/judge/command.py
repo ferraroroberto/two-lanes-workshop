@@ -16,11 +16,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
+from src.workshop.judge import maintenance
 from src.workshop.judge.metrics import measure
 from src.workshop.judge.model import LaneScore
 from src.workshop.judge.packs import (
     FINAL,
     LAST_STEP,
+    PLACES_FILE,
     load_pack,
     parse_step,
     step_number,
@@ -30,7 +32,7 @@ from src.workshop.judge.runner import run_tests
 from src.workshop.judge.summary import numbers, score_line, summary
 from src.workshop.lane_app import DidNotStart, LaneApp
 from src.workshop.lanes import require_lane
-from src.workshop.shop import LANES, NO_WINDOW, Workshop, venv_python
+from src.workshop.shop import DAY180_FIRST_STEP, LANES, NO_WINDOW, Workshop, venv_python
 from src.workshop.vault import Ask, ask_password
 from src.workshop.writes import append_line, put_text
 
@@ -80,7 +82,9 @@ def copy_to_clipboard(text: str) -> bool:
     return True
 
 
-def judge_lane(shop: Workshop, name: str, pack: dict[str, bytes], step: int) -> LaneScore:
+def judge_lane(shop: Workshop, name: str, pack: dict[str, bytes], step: int, *,
+               record: Optional[dict] = None, day180: bool = False) -> LaneScore:
+    """One lane's score; a Day 180 step adds the maintenance checks against the places record."""
     folder = require_lane(shop, name)
     python = venv_python(shop.venv(name))
     shape, spellings = measure(folder)
@@ -91,8 +95,9 @@ def judge_lane(shop: Workshop, name: str, pack: dict[str, bytes], step: int) -> 
     except DidNotStart as exc:
         started, error = False, str(exc)
     tests = run_tests(pack, folder, python, dead_reason=error)
+    kept = maintenance.check(name, folder, tests, record, step) if day180 else None
     return LaneScore(name=name, started=started, start_error=error, tests=tests, page=page,
-                     shape=shape, spellings=spellings)
+                     shape=shape, spellings=spellings, maintenance=kept)
 
 
 def load_results(path: Path) -> list[dict]:
@@ -146,8 +151,10 @@ def judge(shop: Workshop, step_text: str, *, explain: bool = False, ask: Ask = a
     for name in LANES:
         require_lane(shop, name)
     pack = load_pack(shop, label, ask=ask)
+    record = maintenance.read_record(pack.pop(PLACES_FILE, None))
+    day180 = label != FINAL and step_number(label) >= DAY180_FIRST_STEP
     log.info("ℹ️ judging step %s in both lanes: each test gets a fresh copy of the app", label)
-    lanes = [judge_lane(shop, name, pack, step_number(label)) for name in LANES]
+    lanes = [judge_lane(shop, name, pack, step_number(label), record=record, day180=day180) for name in LANES]
     line, text = score_line(label, lanes), summary(lanes)
     results = shop.home / "results.jsonl"
     if label == FINAL:

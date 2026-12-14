@@ -47,12 +47,14 @@ def test_lane_b_meets_the_first_rungs_at_the_day1_step_of_the_same_number() -> N
     assert all(rows[rung][1].startswith("Factory") for rung in RUNGS if rung not in DAY1_STEPS)
 
 
-def test_every_day180_step_is_briefed_and_one_is_a_control() -> None:
-    briefs = {int(step): line for step, line in DAY180_BRIEF.findall(_section("Day 180 steps"))}
+def test_every_day180_step_is_briefed_and_the_control_is_left_unnamed() -> None:
+    """The map says a control exists; which step it is stays sealed (tests/test_no_spoilers.py)."""
+    section = _section("Day 180 steps")
+    briefs = {int(step): line for step, line in DAY180_BRIEF.findall(section)}
 
     assert sorted(briefs) == list(DAY180_STEPS)
-    assert all("Pays:" in line or "Control:" in line for line in briefs.values()), briefs
-    assert [step for step, line in briefs.items() if "Control:" in line] != []
+    assert "a control" in _section("The map") or "a control" in RUNG_MAP.read_text(encoding="utf-8")
+    assert not any("control" in line.lower() for line in briefs.values()), briefs
 
 
 def test_the_layout_links_the_map() -> None:

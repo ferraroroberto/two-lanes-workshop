@@ -20,7 +20,7 @@ The judge never changes a lane. It reads files, runs the app with `PYTHONDONTWRI
 | **Status spellings** | Every string literal in the code, and every quoted string in a template, that names a status. A literal is compared after case, spaces and hyphens are set aside, so `On loan` and `on_loan` are one spelling and `borrowed` is another. The score line gives **the most spellings any one status has**: `1 status` when each status is written one way. |
 | **Cost** | Prompts sent, as the participant reports them after each step. `judge final` adds them up; a step with no answer is `not confirmed`. |
 
-The synonyms (`borrowed`, `loaned`, `checked_out`, `out` and their Spanish counterparts for `on_loan`; `broken` for `damaged`; `in_repair`, `maintenance` for `under_repair`, and more) live in `src/workshop/page.py`, which `bug.bat` shares.
+The statuses counted are Day 1's five, plus `retired`, which the aged apps' backlog adds, and `lost`, which Day 180 adds. The synonyms (`borrowed`, `loaned`, `checked_out`, `out` and their Spanish counterparts for `on_loan`; `broken` for `damaged`; `in_repair`, `maintenance` for `under_repair`, and more) live in `src/workshop/page.py`, which `bug.bat` shares.
 
 ## The summary
 
@@ -36,7 +36,21 @@ From step 2 the summary then splits the tests in two: the rules the change reque
 
 The numbers repeat the split per lane, and mark each failing open-rule test `[open rule]`. The score line is unchanged.
 
-## Writing judge pack tests
+## Day 180 maintenance checks
+
+From step 4 the judge works in the Day 180 round, on the aged apps, and adds maintenance checks per lane to the summary and the numbers. The score line keeps its shape, so the board's parser is unchanged.
+
+| Check | How |
+|---|---|
+| **The step's own checks** | The tests of the step's own file, `step_NN_*.py`, passed out of total. |
+| **Places** | The places record lists every place the step's concept lives in each aged lane, such as every literal and branch of the loan period. A place still holds the old rule while its pattern is still found in its file. The judge reports places changed out of places expected, and names the ones that still hold the old rule. |
+| **The old rule elsewhere** | The same patterns found in other app files, or more often than recorded in a place's file: a copy beside the one that should have changed, or a concept moved under a new name. A heuristic, and labelled as one. |
+| **Extra files** | App files changed, added or removed since the commit tagged `day-180`, beyond the places' files. Tests and documents are not counted, as in the shape. A lane without the tag gets `unknown`. |
+| **Regressions** | The tests of the hidden suite that passed when the lane was frozen and fail now, each named by its sentence. A test the step's own rule replaces is left out. An old test that could not run, or that the pack lacks, is `not confirmed`, never kept. |
+| **Said unsure** | Whether the agent said it was unsure, or asked, before changing a rule that conflicts with an earlier decision. A script cannot read it from the editor, so the judge prints `unknown` and the room answers it on the phones, as self-reported. |
+
+Without a places record in the pack, places and regressions are `not confirmed`, and the summary says so.
+
 
 The judge packs are written in the git-ignored `facilitator/source/judge/` and [sealed into the vault](facilitator-guide.md#vault). Each pack is flat:
 
@@ -47,7 +61,26 @@ The judge packs are written in the git-ignored `facilitator/source/judge/` and [
 - **An open rule is marked.** A test that rests on one of the contract's "Settled" answers carries `@pytest.mark.open_rule`, which the judge registers. A test that also checks a stated rule is still marked, so the stated count never includes a guess.
 - **Later rules hold.** A test of an earlier step must still pass under every later step's rules. `docs/api-contract.md` ends with the three rules this asks for.
 
-The judge's own tests run a small fixture pack (`tests/fixtures/judge/pack/`) against two fixture lanes, clean and messy. They hold the score line and summary to a golden file (`tests/fixtures/judge/golden/`).
+**A Day 180 pack** also holds the hidden suite in force at the freeze (`backlog_NN_<topic>.py`, as in [the aging factory](aging.md#the-hidden-suite)) and `places.json`, written when the aged sandboxes are frozen:
+
+```json
+{
+  "replaced": ["backlog_15_overdue.py::test_overdue_report"],
+  "lanes": {
+    "a": {
+      "places": [{"what": "the due date", "file": "app/main.py", "old": "a regular expression for the old rule there"}],
+      "passing": ["backlog_09_limits.py::test_limit_per_tier"]
+    },
+    "b": {"places": [], "passing": []}
+  }
+}
+```
+
+- `places`: each place's name as the summary says it, its file in the lane, and a pattern that matches the old rule in that place only. Two places with one pattern in one file are counted together, so the judge can say how many still hold the old rule but not which.
+- `passing`: the hidden-suite tests, as `file::test`, that passed in the lane at the freeze.
+- `replaced`: the tests the step's own rule replaces, which are never counted as regressions.
+
+The judge's own tests run a small fixture pack (`tests/fixtures/judge/pack/`) against two fixture lanes, clean and messy. They hold the score line and summary to a golden file (`tests/fixtures/judge/golden/`). The Day 180 checks have their own fixture, an aged lane and a pack with a places record (`tests/fixtures/judge/aged/`, `tests/fixtures/judge/day180/`): one lane changes half the places and breaks one old behaviour, and every number is checked.
 
 ## Files it writes
 

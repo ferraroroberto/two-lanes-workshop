@@ -5,10 +5,19 @@ Every sentence is a template filled from the numbers, so every laptop says the s
 from __future__ import annotations
 
 from src.workshop.judge.metrics import LONG_FUNCTION
-from src.workshop.judge.model import FAILED, NOT_RUN, PASSED, LaneScore
+from src.workshop.judge.model import (
+    FAILED,
+    NOT_RUN,
+    PASSED,
+    LaneScore,
+    Maintenance,
+    Places,
+)
 
 #: Failing tests named one by one in a lane's summary; the rest are counted.
 NAMED_FAILURES = 3
+SAID_UNSURE_SENTENCE = ("Whether each lane said it was unsure, or asked, before changing a rule is unknown "
+                        "to the judge: the room answers it on the phones, as self-reported.")
 
 
 def _plural(count: int, one: str, many: str) -> str:
@@ -91,9 +100,46 @@ def _shape_sentences(lane: LaneScore) -> list[str]:
     return [sentence + "."]
 
 
+def _named(items: list[str]) -> str:
+    shown = ", ".join(items[:NAMED_FAILURES])
+    return shown + (f" and {len(items) - NAMED_FAILURES} more" if len(items) > NAMED_FAILURES else "")
+
+
+def _places_sentences(places: Places) -> list[str]:
+    sentence = f"Places: {places.changed} of {places.expected} changed"
+    if places.still_old:
+        sentence += f", {len(places.still_old)} still {'holds' if len(places.still_old) == 1 else 'hold'} the old rule ({_named(places.still_old)})"
+    sentences = [sentence + "."]
+    if places.outside:
+        sentences.append(f"The old rule also shows outside the recorded places, in {_named(places.outside)} (a heuristic).")
+    if places.extra_files is None:
+        sentences.append("The files touched beyond the places are unknown: the lane has no aged commit to compare with.")
+    else:
+        sentences.append(f"{_plural(len(places.extra_files), 'more app file was', 'more app files were')} touched beyond them.")
+    return sentences
+
+
+def _maintenance_sentences(kept: Maintenance) -> list[str]:
+    passed, total = kept.step_tests
+    sentences = [f"The step's own checks: {passed}/{total}."]
+    if kept.places is None or kept.regressions is None:
+        return sentences + ["Places and regressions are not confirmed: the judge pack holds no places record for this lane."]
+    sentences += _places_sentences(kept.places)
+    if kept.regressions:
+        broken = [test.sentence for test in kept.regressions]
+        sentences.append(f"{_plural(len(broken), 'old behaviour broke', 'old behaviours broke')}: {'; '.join(broken)}.")
+    else:
+        sentences.append("No old behaviour broke.")
+    if kept.unconfirmed:
+        sentences.append(f"{_plural(len(kept.unconfirmed), 'old check', 'old checks')} could not run, so {'it is' if len(kept.unconfirmed) == 1 else 'they are'} not confirmed.")
+    return sentences
+
+
 def lane_summary(lane: LaneScore) -> str:
     sentences = (_tests_sentences(lane) + _status_sentences(lane) + _page_sentences(lane)
                  + _shape_sentences(lane))
+    if lane.maintenance is not None:
+        sentences += _maintenance_sentences(lane.maintenance)
     return f"Lane {lane.name.upper()}: " + " ".join(sentences)
 
 
@@ -120,6 +166,8 @@ def summary(lanes: list[LaneScore]) -> str:
     if all(lane.clean for lane in lanes):
         paragraphs.insert(0, "Both lanes are clean: every check passes, the page agrees with the API, "
                              "and no status has two spellings.")
+    if any(lane.maintenance is not None for lane in lanes):
+        paragraphs.append(SAID_UNSURE_SENTENCE)
     return "\n".join(paragraphs)
 
 
@@ -153,4 +201,28 @@ def numbers(lane: LaneScore) -> list[str]:
     lines += [f"    unparsed   {name} (not counted for functions or statuses)" for name in shape.unparsed]
     for status, words in lane.spellings.items():
         lines.append(f"  status       {status}: {', '.join(words)}")
+    if lane.maintenance is not None:
+        lines += _maintenance_numbers(lane.maintenance)
+    return lines
+
+
+def _maintenance_numbers(kept: Maintenance) -> list[str]:
+    passed, total = kept.step_tests
+    lines = [f"  step tests   {passed}/{total}"]
+    places = kept.places
+    if places is None or kept.regressions is None:
+        lines.append("  places       not confirmed: no places record for this lane")
+        lines.append("  regressions  not confirmed: no places record for this lane")
+    else:
+        lines.append(f"  places       {places.changed} of {places.expected} changed, "
+                     f"{len(places.still_old)} still hold the old rule")
+        lines += [f"    old        {what}" for what in places.still_old]
+        lines += [f"    outside    {where} (a heuristic)" for where in places.outside]
+        extra = "unknown (no aged commit)" if places.extra_files is None else str(len(places.extra_files))
+        lines.append(f"  extra files  {extra}")
+        lines += [f"    extra      {name}" for name in places.extra_files or []]
+        lines.append(f"  regressions  {len(kept.regressions)}")
+        lines += [f"    broke      {test.name}: {test.sentence}" for test in kept.regressions]
+        lines += [f"    not run    {name}" for name in kept.unconfirmed]
+    lines.append(f"  said unsure  {kept.said_unsure}: self-reported on the phones")
     return lines

@@ -103,11 +103,12 @@ trees   = true
 
 [dead_code_ratchet]
 enabled = true
-# Judge pack tests are read by name, not imported: the judge runs `step_*.py` files through pytest,
+# Judge pack tests are read by name, not imported: the judge runs `step_*.py` and `backlog_*.py` files through pytest,
 # and pytest calls the judge plugin's hook methods by name.
 allow   = [
     "src/workshop/judge/step0/step_*.py:test_*",
     "tests/fixtures/judge/pack/step_*.py:test_*",
+    "tests/fixtures/judge/day180/*.py:test_*",
     "src/workshop/judge/runner.py:_Judging.pytest_*",
 ]
 
