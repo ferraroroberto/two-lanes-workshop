@@ -5,7 +5,14 @@ Every sentence is a template filled from the numbers, so every laptop says the s
 from __future__ import annotations
 
 from src.workshop.judge.metrics import LONG_FUNCTION
-from src.workshop.judge.model import FAILED, NOT_RUN, PASSED, LaneScore, Maintenance, Places
+from src.workshop.judge.model import (
+    FAILED,
+    NOT_RUN,
+    PASSED,
+    LaneScore,
+    Maintenance,
+    Places,
+)
 
 #: Failing tests named one by one in a lane's summary; the rest are counted.
 NAMED_FAILURES = 3

@@ -49,7 +49,9 @@ def load_pack(shop: Workshop, label: str, *, ask: Ask = ask_password) -> dict[st
     pack = unlock(shop.clone / "vault" / zip_name, shop.keys, prompt=prompt, ask=ask, same_password_as=same)
     # Only the file name is kept, so nothing in a zip can choose where it is written.
     tests = {PurePosixPath(name).name: data for name, data in pack.items() if _is_test_file(PurePosixPath(name).name)}
-    tests.update({PLACES_FILE: data for name, data in pack.items() if PurePosixPath(name).name == PLACES_FILE})
+    for name, data in pack.items():
+        if PurePosixPath(name).name == PLACES_FILE:
+            tests[PLACES_FILE] = data
     if not tests:
         raise WorkshopError(f"{zip_name} holds no contract tests. Try `git pull`.")
     return {**files, **tests}

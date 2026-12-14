@@ -14,7 +14,14 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Optional
 
 from src.workshop.judge.metrics import counted_files, is_app_code
-from src.workshop.judge.model import FAILED, NOT_RUN, PASSED, Maintenance, Outcome, Places
+from src.workshop.judge.model import (
+    FAILED,
+    NOT_RUN,
+    PASSED,
+    Maintenance,
+    Outcome,
+    Places,
+)
 from src.workshop.judge.packs import PLACES_FILE
 from src.workshop.rounds import AGED_TAG
 from src.workshop.shop import WorkshopError, run
