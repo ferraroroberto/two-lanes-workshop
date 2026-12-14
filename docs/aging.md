@@ -212,7 +212,7 @@ Three things limit how far this goes:
 
 - **The requests list every place.** Both change requests name each place the rule must reach (the report, loans due soon, the fees, the pages). That map is exactly what lane B's layout map and glossary give it. A request as a person writes it at the desk would name fewer places, and lane A would have to find them itself.
 - **One model, one run.** Both lanes used `mai-code-2-flash` on `f1` only. Runs 2 and 3 have not been made.
-- **These are drafts.** The real Day 180 steps, including step 6's field bug and step 7's control, are not written yet.
+- **These are drafts.** The real Day 180 steps, including the field bug and the control, are not written yet.
 
 **A proposed rewording of the workshop's claim.** The workshop should not promise that structure makes the next change pass where lane A's fails. At this size it does not. A claim the record supports:
 

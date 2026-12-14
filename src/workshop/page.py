@@ -8,7 +8,8 @@ import re
 from html.parser import HTMLParser
 from typing import Optional
 
-STATUSES = ("available", "on_loan", "reserved", "damaged", "under_repair")
+#: Day 1's five, then `retired` from the aged apps' backlog and `lost`, which Day 180 adds.
+STATUSES = ("available", "on_loan", "reserved", "damaged", "under_repair", "retired", "lost")
 #: The spellings an unguided lane invents, mapped to the contract's word. The Spanish ones
 #: are there because both lanes are prompted in Spanish.
 SYNONYMS = {

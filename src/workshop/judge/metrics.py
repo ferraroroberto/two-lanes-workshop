@@ -25,10 +25,11 @@ def counted_files(lane: Path) -> list[str]:
     if done.returncode != 0:
         raise WorkshopError(f"git could not list the files of {lane.name}: {done.stderr.strip()}")
     names = {name for name in done.stdout.split("\0") if name}
-    return sorted(name for name in names if _is_app_code(name) and (lane / name).is_file())
+    return sorted(name for name in names if is_app_code(name) and (lane / name).is_file())
 
 
-def _is_app_code(name: str) -> bool:
+def is_app_code(name: str) -> bool:
+    """A git path the shape counts: Python or a template, and not a test."""
     path = PurePosixPath(name)
     if path.suffix not in (".py", *TEMPLATE_SUFFIXES):
         return False

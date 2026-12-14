@@ -1,0 +1,65 @@
+{
+  "replaced": [
+    "backlog_02_period.py::test_loan_is_seven_days"
+  ],
+  "lanes": {
+    "a": {
+      "places": [
+        {
+          "what": "the due date",
+          "file": "app/main.py",
+          "old": "due_on\\(start: date\\) -> date:\\n    return start \\+ timedelta\\(days=7\\)"
+        },
+        {
+          "what": "a renewal",
+          "file": "app/main.py",
+          "old": "renewed_until\\(due: date\\) -> date:\\n    return due \\+ timedelta\\(days=7\\)"
+        },
+        {
+          "what": "the overdue report",
+          "file": "app/main.py",
+          "old": "overdue_from\\(start: date\\) -> date:\\n    return start \\+ timedelta\\(days=7\\)"
+        },
+        {
+          "what": "the reminder",
+          "file": "app/main.py",
+          "old": "reminder_window\\(\\) -> timedelta:\\n    return timedelta\\(days=7\\)"
+        }
+      ],
+      "passing": [
+        "backlog_01_members.py::test_list_members",
+        "backlog_01_members.py::test_tool_by_id",
+        "backlog_02_period.py::test_loan_is_seven_days"
+      ]
+    },
+    "b": {
+      "places": [
+        {
+          "what": "the due date",
+          "file": "app/main.py",
+          "old": "due_on\\(start: date\\) -> date:\\n    return start \\+ timedelta\\(days=7\\)"
+        },
+        {
+          "what": "a renewal",
+          "file": "app/main.py",
+          "old": "renewed_until\\(due: date\\) -> date:\\n    return due \\+ timedelta\\(days=7\\)"
+        },
+        {
+          "what": "the overdue report",
+          "file": "app/main.py",
+          "old": "overdue_from\\(start: date\\) -> date:\\n    return start \\+ timedelta\\(days=7\\)"
+        },
+        {
+          "what": "the reminder",
+          "file": "app/main.py",
+          "old": "reminder_window\\(\\) -> timedelta:\\n    return timedelta\\(days=7\\)"
+        }
+      ],
+      "passing": [
+        "backlog_01_members.py::test_list_members",
+        "backlog_01_members.py::test_tool_by_id",
+        "backlog_02_period.py::test_loan_is_seven_days"
+      ]
+    }
+  }
+}

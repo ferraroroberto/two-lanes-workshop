@@ -43,6 +43,39 @@ class Shape:
 
 
 @dataclass(frozen=True)
+class Places:
+    """Where a Day 180 change should reach, against what the lane now holds (docs/judge.md).
+
+    `extra_files` is None when the lane has no aged commit to diff against, so the count is unknown.
+    """
+
+    expected: int
+    still_old: list[str]
+    outside: list[str]
+    extra_files: Optional[list[str]]
+
+    @property
+    def changed(self) -> int:
+        return self.expected - len(self.still_old)
+
+
+#: Whether the agent said it was unsure is never read by the judge: the room answers it on the phones.
+SAID_UNSURE = "unknown"
+
+
+@dataclass(frozen=True)
+class Maintenance:
+    """A Day 180 step's checks for one lane; `places` and `regressions` are None without a places record."""
+
+    places: Optional[Places]
+    regressions: Optional[list[Outcome]]
+    #: Old tests that could not run, or that the pack lacks: never counted as kept.
+    unconfirmed: list[str]
+    step_tests: tuple[int, int]
+    said_unsure: str = SAID_UNSURE
+
+
+@dataclass(frozen=True)
 class LaneScore:
     name: str
     started: bool
@@ -52,6 +85,7 @@ class LaneScore:
     shape: Shape
     #: Each contract status found in the code, with every spelling it is written in.
     spellings: dict[str, list[str]]
+    maintenance: Optional[Maintenance] = None
 
     def count(self, outcome: str) -> int:
         return sum(test.outcome == outcome for test in self.tests)

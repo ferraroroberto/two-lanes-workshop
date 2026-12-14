@@ -1,6 +1,7 @@
 """Which step is judged, and the contract tests for it: step 0's ship in the clone, the rest in the vault.
 
-A pack is flat: `step_NN_<topic>.py` files of ordinary pytest tests (docs/judge.md).
+A pack is flat: `step_NN_<topic>.py` files of ordinary pytest tests (docs/judge.md). A Day 180
+pack adds the aging factory's hidden suite, `backlog_NN_<topic>.py`, and its places record.
 """
 from __future__ import annotations
 
@@ -12,6 +13,8 @@ from src.workshop.vault import Ask, ask_password, unlock
 FINAL = "final"
 LAST_STEP = 7
 STEP0 = Path(__file__).parent / "step0"
+#: A Day 180 pack's record of where each step's rule lives in each aged lane (maintenance.py).
+PLACES_FILE = "places.json"
 
 
 def parse_step(text: str) -> str:
@@ -28,7 +31,7 @@ def step_number(label: str) -> int:
 
 
 def _is_test_file(name: str) -> bool:
-    return name.startswith("step_") and name.endswith(".py")
+    return name.startswith(("step_", "backlog_")) and name.endswith(".py")
 
 
 def load_pack(shop: Workshop, label: str, *, ask: Ask = ask_password) -> dict[str, bytes]:
@@ -46,6 +49,7 @@ def load_pack(shop: Workshop, label: str, *, ask: Ask = ask_password) -> dict[st
     pack = unlock(shop.clone / "vault" / zip_name, shop.keys, prompt=prompt, ask=ask, same_password_as=same)
     # Only the file name is kept, so nothing in a zip can choose where it is written.
     tests = {PurePosixPath(name).name: data for name, data in pack.items() if _is_test_file(PurePosixPath(name).name)}
+    tests.update({PLACES_FILE: data for name, data in pack.items() if PurePosixPath(name).name == PLACES_FILE})
     if not tests:
         raise WorkshopError(f"{zip_name} holds no contract tests. Try `git pull`.")
     return {**files, **tests}

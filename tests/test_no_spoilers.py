@@ -8,6 +8,7 @@ is not confirmed, and fails like a find.
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -19,7 +20,7 @@ from src.workshop.judge import command
 from src.workshop.judge.command import judge
 from src.workshop.judge.metrics import measure
 from src.workshop.judge.model import LaneScore
-from src.workshop.shop import CLONE_ROOT, Workshop
+from src.workshop.shop import CLONE_ROOT, Workshop, run
 from src.workshop.vault import store_key
 
 ROUND_PASSWORD = "canary-word-71"
@@ -28,6 +29,9 @@ JUDGE_PASSWORD = "canary-word-42"
 CANARIES = (b"SEALED-DAY180-CANARY", b"SEALED-JUDGE-CANARY", ROUND_PASSWORD.encode(), JUDGE_PASSWORD.encode())
 #: Names a later round, a vault zip, a judge pack, a solution or a password file goes by.
 SPOILER_NAMES = ("day180", "day-180", ".zip", "step_0", "solution", "keys", "passwords")
+#: A Day 180 step and the word "control" in one sentence, either way round, in English or Spanish.
+_DAY180_STEP = r"(?:\b(?:step|paso)\s*0?[4-7]\b|steps/0[4-7]\b)"
+CONTROL_NAMED = re.compile(rf"{_DAY180_STEP}[^.\n]{{0,80}}\bcontrol\b|\bcontrol\b[^.\n]{{0,80}}{_DAY180_STEP}", re.I)
 
 
 def spoilers(home: Path, sandboxes: list[Path]) -> list[str]:
@@ -120,7 +124,41 @@ def test_sealed_content_under_an_innocent_name_is_caught(day1: Workshop) -> None
                                                                      "SEALED-DAY180-CANARY"]
 
 
-def _empty_score(shop: Workshop, name: str, pack: dict[str, bytes], step: int) -> LaneScore:
+def _empty_score(shop: Workshop, name: str, pack: dict[str, bytes], step: int, **options: object) -> LaneScore:
     shape, spellings = measure(shop.lane(name))
     return LaneScore(name=name, started=False, start_error="not started in this test", tests=[], page=None,
                      shape=shape, spellings=spellings)
+
+
+def public_files() -> list[str]:
+    """Every file the public repo holds or would hold: tracked, or new and not ignored."""
+    done = run(["git", "-C", str(CLONE_ROOT), "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+               timeout=60)
+    assert done.returncode == 0, done.stderr
+    return sorted(name for name in done.stdout.split("\0") if name and (CLONE_ROOT / name).is_file())
+
+
+def control_named(text: str) -> list[str]:
+    return [match.group(0) for match in CONTROL_NAMED.finditer(text)]
+
+
+def test_the_public_tree_never_names_the_control_step() -> None:
+    """Which Day 180 step is the control is sealed facilitator material, revealed only in the room.
+
+    This file is left out: its examples below are made up, and hold the patterns on purpose.
+    """
+    named = {name: found for name in public_files() if name != Path(__file__).relative_to(CLONE_ROOT).as_posix()
+             if (found := control_named((CLONE_ROOT / name).read_bytes().decode("utf-8", errors="ignore")))}
+    assert named == {}
+
+
+@pytest.mark.parametrize("text", ["Step 4, the control.", "El paso 5 es el de control.",
+                                  "The control is step 6.", "see steps/04 for the control"])
+def test_a_named_control_step_is_caught(text: str) -> None:
+    assert control_named(text) != []
+
+
+@pytest.mark.parametrize("text", ["One Day 180 step is a control.", "Step 6: the rules change. That run is the control.",
+                                  "Step 3 is the control of Day 1."])
+def test_an_unnamed_control_passes(text: str) -> None:
+    assert control_named(text) == []
