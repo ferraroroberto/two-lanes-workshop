@@ -5,7 +5,7 @@
 ## What one run does
 
 1. **The judge pack.** Step 0's contract tests ship in the clone (`src/workshop/judge/step0/`), so step 0 needs no password. From step 1 the judge opens the step's zip in `vault/`, `judge-01.zip` to `judge-07.zip` or `judge-final.zip`, through the vault module and asks for the slide's password once. Every run also includes step 0's tests, so a run is cumulative: step N tests steps 0 to N.
-2. **Each lane, A then B.** The judge measures the code, starts the app once for the page check, then runs the pack's tests. Every test gets a **fresh copy of the app** on a free port, so one failure never spills into the next test. A few copies start ahead while a test runs. Every copy is stopped before the judge moves on.
+2. **Each lane, A then B.** The judge measures the code, starts the app once for the page check, then runs the pack's tests. Every test gets a **fresh copy of the app** on a free port, so one failure never spills into the next test. A few copies start ahead while a test runs. Every copy is stopped before the judge moves on. Each copy is reached over one keep-alive connection that the start-up poll, the page check and the test share, and the judge closes it with a reset, so a full pass leaves almost no sockets in TIME_WAIT on the machine.
 3. **The output.** It prints the score line, the summary and the numbers. It copies the score line for steps 1 to 7, asks how many prompts each lane took, and appends the run to `results.jsonl`.
 
 The judge never changes a lane. It reads files, runs the app with `PYTHONDONTWRITEBYTECODE`, and talks to it over HTTP. Nothing is installed into a lane.
@@ -57,7 +57,7 @@ Without a places record in the pack, places and regressions are `not confirmed`,
 The judge packs are written in the git-ignored `facilitator/source/judge/` and [sealed into the vault](facilitator-guide.md#vault). Each pack is flat:
 
 - **Files:** `step_NN_<topic>.py`, ordinary pytest, one file per step. A Day 1 pack includes every earlier step's files. Any folder inside the zip is ignored; only the file name is kept.
-- **The fixture:** `api`, an `httpx.Client` bound to a fresh copy of the lane's app, freshly seeded. Tests take no other fixture, and no `conftest.py` is read.
+- **The fixture:** `api`, the `httpx.Client` of a fresh copy of the lane's app, freshly seeded and already connected. Tests take no other fixture, and no `conftest.py` is read.
 - **A file is self-contained.** It imports nothing from the pack. A helper is a function in the same file.
 - **The docstring names the behaviour** ("The waitlist after a return"). Each `assert` carries a message saying what the app did instead ("the tool goes back to {status} instead of reserved").
 - **An open rule is marked.** A test that rests on one of the contract's "Settled" answers carries `@pytest.mark.open_rule`, which the judge registers. A test that also checks a stated rule is still marked, so the stated count never includes a guess.

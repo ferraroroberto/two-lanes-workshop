@@ -1,29 +1,39 @@
 """Run a workshop lane's app on its own port and talk to it, for `bug`, the judge and `selfcheck`.
 
 Each start is a fresh process, so it begins from the seed data whatever the
-participant's own copy, if one is running, has been through.
+participant's own copy, if one is running, has been through. One app keeps one connection to
+itself: the readiness poll, the page check and a judged test all ride it, so a judge pass opens
+one loopback connection per app and not one per request.
 """
 from __future__ import annotations
 
 import json
+import logging
 import os
 import socket
+import struct
 import subprocess
 import sys
 import tempfile
 import time
-import urllib.error
-import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 from types import TracebackType
 from typing import Any, Optional
 
+import httpx
+
 from src.workshop.shop import NO_WINDOW
 
-# The default opener would send a loopback request through a network proxy.
-_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-_REQUEST_TIMEOUT_S = 5
+REQUEST_TIMEOUT_S = 5
+# httpx logs every request at INFO; the judge makes hundreds, and the person at the keyboard reads this output.
+logging.getLogger("httpx").setLevel(logging.WARNING)
+#: Readiness polls wait this long at first and back off to the cap, so a slow start costs few attempts.
+_POLL_FIRST_S, _POLL_CAP_S = 0.05, 0.5
+#: Closing the client resets the connection instead of ending it politely. A polite close parks the
+#: client's port in TIME_WAIT for minutes, and a full judge pass starts a hundred apps; those parked
+#: ports are what drained the machine's dynamic range. The app is stopped right after, so nothing is lost.
+_ABORT_ON_CLOSE = [(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0))]
 
 
 class DidNotStart(Exception):
@@ -55,20 +65,25 @@ class LaneApp:
         self.port = port
         self._wanted_port = port
         self._process: Optional[subprocess.Popen[bytes]] = None
+        self._client: Optional[httpx.Client] = None
+
+    @property
+    def client(self) -> httpx.Client:
+        """The app's one keep-alive client, made on first use and closed when the app stops."""
+        if self._client is None:
+            # trust_env off: a network proxy must not see a loopback request.
+            self._client = httpx.Client(
+                base_url=f"http://127.0.0.1:{self.port}", timeout=REQUEST_TIMEOUT_S, trust_env=False,
+                transport=httpx.HTTPTransport(socket_options=_ABORT_ON_CLOSE),
+            )
+        return self._client
 
     def request(self, method: str, path: str, body: Optional[dict] = None) -> Reply:
-        request = urllib.request.Request(
-            f"http://127.0.0.1:{self.port}{path}", method=method,
-            data=None if body is None else json.dumps(body).encode("utf-8"),
-            headers={} if body is None else {"Content-Type": "application/json"},
-        )
         try:
-            with _OPENER.open(request, timeout=_REQUEST_TIMEOUT_S) as response:
-                return Reply(response.status, response.read().decode("utf-8", "replace"))
-        except urllib.error.HTTPError as exc:
-            return Reply(exc.code, exc.read().decode("utf-8", "replace"))
-        except OSError as exc:
+            response = self.client.request(method, path, json=body, follow_redirects=True)
+        except httpx.HTTPError as exc:
             return Reply(None, str(exc))
+        return Reply(response.status_code, response.content.decode("utf-8", "replace"))
 
     def __enter__(self) -> "LaneApp":
         if not self._wanted_port:
@@ -94,11 +109,13 @@ class LaneApp:
 
     def _answers(self) -> bool:
         deadline = time.monotonic() + self.start_timeout
+        pause = _POLL_FIRST_S
         # request-budget-exempt: a bounded wait for one app to start, with someone waiting on it
         while self._process is not None and self._process.poll() is None and time.monotonic() < deadline:
             if self.request("GET", "/api/tools").status is not None:
                 return True
-            time.sleep(0.2)
+            time.sleep(pause)
+            pause = min(pause * 2, _POLL_CAP_S)
         return False
 
     def __exit__(self, kind: Optional[type[BaseException]], value: Optional[BaseException],
@@ -106,6 +123,9 @@ class LaneApp:
         self._stop()
 
     def _stop(self) -> None:
+        if self._client is not None:
+            self._client.close()
+            self._client = None
         if self._process is None:
             return
         self._process.terminate()
