@@ -19,7 +19,8 @@ two-lanes-workshop/
     rounds/            day1.md and day180.md, each round's GUIDE.md
     backlog/           the aging factory's change requests, 01 ... 36, and backlog.json (docs/aging.md)
   vault/               encrypted zips (judge, rescue, solutions, the Day 180 round)
-  deck/                slideshow.html (EN) and slideshow_es.html, their data and scripts; assets/ for illustrations
+  deck/                slideshow.html (EN) and slideshow_es.html, their data and scripts; assets/ for illustrations,
+                       prompts/ for the prompt behind each one
   scripts/             facilitator tooling (vault and deck builds) and the gate with its ratchets
   tests/               tests for src/workshop and scripts
   docs/                layout.md, architecture.mmd, rung-map.md, ratchet rules, workshop documents
@@ -49,6 +50,6 @@ Extra root folders:
 - `starter/`: a self-contained project that is copied out of the clone, so it keeps its own app and tests.
 - `steps/`: per-step teaching material mixing Markdown, templates and slide data.
 - `vault/`: binary encrypted zips.
-- `deck/`: the two HTML decks and their images. `slideshow.html`, `deck.js`, `deck.css` and `slides.json` are edited by hand; `scripts/build_deck.py` writes the rest. `passwords.local.js` and `assets/scoreboard-qr.png` are local and git-ignored.
+- `deck/`: the two HTML decks, their images and the prompts behind them. `slideshow.html`, `deck.js`, `deck.css` and `slides.json` are edited by hand; `scripts/build_deck.py` writes the rest. `passwords.local.js` and `assets/scoreboard-qr.png` are local and git-ignored.
 
 Extra root files: `setup.bat`, `open.bat`, `reset.bat`, `rung.bat`, `judge.bat`, `rescue.bat`, `bug.bat` and `selfcheck.bat`. Participants type these in the folder they have just cloned, so they sit at the root.
