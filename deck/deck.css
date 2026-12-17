@@ -86,12 +86,18 @@ code {
 
 .art { flex: 0 0 30%; }
 
+.art.wide { flex-basis: 40%; }
+
 .art img, .placeholder {
     display: block;
     width: 100%;
     aspect-ratio: 1;
     object-fit: contain;
 }
+
+.art.wide img, .art.wide .placeholder { aspect-ratio: 16 / 9; }
+
+.art.wide img { border-radius: 0.6em; }
 
 .placeholder {
     display: flex;

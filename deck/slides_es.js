@@ -161,7 +161,8 @@ window.DECK = {
           "text": "`rung.bat 1`, léelo un minuto. Chat nuevo: pega `steps/01/prompt-b.es.md`."
         }
       ],
-      "image": "step-01.png"
+      "image": "step-01.png",
+      "wide": true
     },
     {
       "id": "password-01",
@@ -211,7 +212,8 @@ window.DECK = {
           "text": "`rung.bat 2`, léelo un minuto. Chat nuevo: pega `steps/02/prompt-b.es.md`."
         }
       ],
-      "image": "step-02.png"
+      "image": "step-02.png",
+      "wide": true
     },
     {
       "id": "password-02",
@@ -261,7 +263,8 @@ window.DECK = {
           "text": "`rung.bat 3`, léelo un minuto. Chat nuevo: pega `steps/03/prompt-b.es.md`."
         }
       ],
-      "image": "step-03.png"
+      "image": "step-03.png",
+      "wide": true
     },
     {
       "id": "password-03",
@@ -304,6 +307,7 @@ window.DECK = {
       "kind": "list",
       "time": "11:25",
       "image": "fast-forward.png",
+      "wide": true,
       "title": "Han pasado seis meses",
       "bullets": [
         "Cada carril tiene ahora una app que ha vivido medio año de peticiones de cambio.",
@@ -316,6 +320,7 @@ window.DECK = {
       "kind": "list",
       "time": "11:26",
       "image": "fast-forward.png",
+      "wide": true,
       "title": "De dónde salen las apps envejecidas",
       "bullets": [
         "De una fábrica: un agente real, con el mismo modelo y las mismas peticiones en los dos carriles.",
@@ -363,7 +368,8 @@ window.DECK = {
           "text": "Chat nuevo. Pega `steps/04/prompt-b.es.md` y contesta su ronda de preguntas con la tarjeta del paso."
         }
       ],
-      "image": "step-04.png"
+      "image": "step-04.png",
+      "wide": true
     },
     {
       "id": "predict-04",
@@ -424,7 +430,8 @@ window.DECK = {
           "text": "Chat nuevo. Pega `steps/05/prompt-b.es.md` y contesta su ronda de preguntas con la tarjeta del paso."
         }
       ],
-      "image": "step-05.png"
+      "image": "step-05.png",
+      "wide": true
     },
     {
       "id": "predict-05",
@@ -485,7 +492,8 @@ window.DECK = {
           "text": "Chat nuevo. Pega `steps/06/prompt-b.es.md` y contesta su ronda de preguntas con la tarjeta del paso."
         }
       ],
-      "image": "step-06.png"
+      "image": "step-06.png",
+      "wide": true
     },
     {
       "id": "predict-06",
@@ -546,7 +554,8 @@ window.DECK = {
           "text": "Chat nuevo. Pega `steps/07/prompt-b.es.md` y contesta su ronda de preguntas con la tarjeta del paso."
         }
       ],
-      "image": "step-07.png"
+      "image": "step-07.png",
+      "wide": true
     },
     {
       "id": "predict-07",

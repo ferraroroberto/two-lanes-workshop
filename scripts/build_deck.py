@@ -79,7 +79,7 @@ def _step_slides(clone: Path, texts: dict[str, str], language: str, step: int, s
         judging.append({"label": text("rescue_label"), "text": text("rescue")})
     slides = [{"id": f"step-{folder}", "kind": "step", "time": start, "kicker": text("kicker"),
                "title": source["title"], "text": source["change_request"], "blocks": blocks,
-               "image": f"step-{folder}.png"}]
+               "image": f"step-{folder}.png", "wide": True}]
     if day180:
         slides.append({"id": f"predict-{folder}", "kind": "predict", "time": _later(start, PREDICT_MINUTE),
                        "kicker": text("predict_kicker"), "title": text("predict_title"),
