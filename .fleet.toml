@@ -72,7 +72,7 @@ runtime_write_ratchet_doc = { src = "docs/runtime-write-ratchet.md", sha = "9a69
 request_budget_ratchet_doc = { src = "docs/request-budget-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/request-budget-ratchet.md" }
 personal_data_ratchet_doc = { src = "docs/personal-data-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/personal-data-ratchet.md" }
 glossary_ratchet_doc = { src = "docs/glossary-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/glossary-ratchet.md" }
-fleet_glossary = { src = "docs/fleet-glossary.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/fleet-glossary.md" }
+fleet_glossary = { src = "docs/fleet-glossary.md", sha = "c1db5cbeafae0131e5fd1b8cc5288eaaf8f7af4a", dest = "docs/fleet-glossary.md" }
 
 # Ratchet tables: each is one baseline-and-ratchet stage of scripts/verify-before-ship.ps1.
 # A stage fails only when its measure rises above its committed .ratchets/<name>.json; exit 3
