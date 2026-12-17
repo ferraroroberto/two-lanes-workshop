@@ -24,8 +24,9 @@ two-lanes-workshop/
   tests/               tests for src/workshop and scripts
   docs/                layout.md, architecture.mmd, rung-map.md, ratchet rules, workshop documents
   .ratchets/           ratchet baselines
-  facilitator/source/  plain-text contract tests and solutions, and the factory's hidden suite with its
-                       reference app in backlog/, git-ignored
+  facilitator/source/  plain-text contract tests and solutions, the factory's hidden suite with its
+                       reference app in backlog/, and in day180/ the frozen aged lanes A/ and B/, their
+                       freeze.json, each step's places record and the control record, git-ignored
   facilitator/passwords.env  the vault passwords, git-ignored
   dryrun/runs/         dry-run transcripts and results, git-ignored
   selfcheck-result.txt the result `selfcheck` writes for the person to send, git-ignored

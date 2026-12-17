@@ -65,10 +65,10 @@ window.DECK = {
         "Instrucciones y mapa del repo",
         "Preguntar y luego especificar",
         "Una sola orden de verificación",
+        "Instrucciones y mapa del repo",
         "Máquina de estados y glosario",
-        "Trinquete",
-        "Registro de decisiones (ADR)",
-        "Reproducir antes de arreglar"
+        "Reproducir antes de arreglar",
+        "Una sola orden de verificación"
       ]
     },
     {
@@ -351,8 +351,8 @@ window.DECK = {
       "kind": "step",
       "time": "12:05",
       "kicker": "Día 180 · paso 4",
-      "title": "Daños y reparación",
-      "text": "Al devolver, se puede marcar una herramienta como dañada. Pasa a reparación y vuelve a estar disponible al terminar, o reservada si hay lista de espera. Mientras esté dañada o en reparación no se presta ni se reserva.",
+      "title": "Préstamos más largos para supporters",
+      "text": "Los socios supporter pedían préstamos más largos, y la junta lo ha aprobado: un préstamo a un socio `supporter` dura ahora 14 días. El de un socio `basic` sigue en 7.",
       "blocks": [
         {
           "label": "Carril A",
@@ -399,7 +399,7 @@ window.DECK = {
       "kind": "debrief",
       "time": "12:17",
       "kicker": "Día 180 · paso 4 · el resultado",
-      "title": "Cuenta cuántas formas de escribir los estados tiene el carril A.",
+      "title": "¿Cuántos sitios tuvo que tocar cada carril? ¿Queda alguno con 7 días?",
       "text": "Se revela la apuesta de la sala y después los números del juez. ¿Qué peldaño lo detectó?",
       "image": "debrief.png"
     },
@@ -408,8 +408,8 @@ window.DECK = {
       "kind": "step",
       "time": "12:20",
       "kicker": "Día 180 · paso 5",
-      "title": "Tipos de socio y fianzas",
-      "text": "Hay dos tipos de socio: Básico (1 préstamo activo) y Plus (3). Las herramientas de más de 100 € exigen una fianza de 20 € a los socios Básicos. Muestra en la página el tipo de socio y la fianza retenida.",
+      "title": "Herramientas perdidas",
+      "text": "Un socio dice que ha perdido la pressure washer. Deja que el mostrador marque como perdida una herramienta prestada.",
       "blocks": [
         {
           "label": "Primero, los dos carriles",
@@ -460,7 +460,7 @@ window.DECK = {
       "kind": "debrief",
       "time": "12:32",
       "kicker": "Día 180 · paso 5 · el resultado",
-      "title": "Enseña tu archivo más grande en cada carril.",
+      "title": "¿En cuántos sitios escribe cada carril `lost`? ¿Cuántas listas de todos los estados hay?",
       "text": "Se revela la apuesta de la sala y después los números del juez. ¿Qué peldaño lo detectó?",
       "image": "debrief.png"
     },
@@ -469,8 +469,8 @@ window.DECK = {
       "kind": "step",
       "time": "12:35",
       "kicker": "Día 180 · paso 6",
-      "title": "Cambian las normas",
-      "text": "Cambio de normas: una reserva lista caduca a las 48 h y pasa al siguiente. La lista de espera ordena primero a los Plus y luego por orden de llegada.",
+      "title": "Un aviso del mostrador",
+      "text": "Un aviso del mostrador: Noa tiene el cortasetos desde hace más de un mes. En la página principal sale como vencido, pero en su página de socia no: ahí parece que va bien.",
       "blocks": [
         {
           "label": "Primero, los dos carriles",
@@ -521,7 +521,7 @@ window.DECK = {
       "kind": "debrief",
       "time": "12:47",
       "kicker": "Día 180 · paso 6 · el resultado",
-      "title": "¿Qué comportamiento anterior se rompió en el carril A? ¿Lo detectó el juez?",
+      "title": "¿Qué carril escribió primero un test que fallaba? ¿Hay otra página que calcule «vencido» por su cuenta?",
       "text": "Se revela la apuesta de la sala y después los números del juez. ¿Qué peldaño lo detectó?",
       "image": "debrief.png"
     },
@@ -530,8 +530,8 @@ window.DECK = {
       "kind": "step",
       "time": "12:50",
       "kicker": "Día 180 · paso 7",
-      "title": "Un fallo de verdad",
-      "text": "Noa dice: «la tienda de campaña aparece como disponible pero no me deja llevármela». Arréglalo.",
+      "title": "Exportar el inventario",
+      "text": "La aseguradora nos pide el inventario cada año. Añade una exportación en CSV.",
       "blocks": [
         {
           "label": "Primero, los dos carriles",
@@ -582,7 +582,7 @@ window.DECK = {
       "kind": "debrief",
       "time": "13:02",
       "kicker": "Día 180 · paso 7 · el resultado",
-      "title": "¿El carril A arregló el fallo o el síntoma? ¿Qué lección añadirías?",
+      "title": "¿Qué peldaño del carril B se notó en este cambio, si alguno?",
       "text": "Se revela la apuesta de la sala y después los números del juez. ¿Qué peldaño lo detectó?",
       "image": "debrief.png"
     },
@@ -610,10 +610,10 @@ window.DECK = {
         "Instrucciones y mapa del repo: encontró el sitio, sin copiar la regla.",
         "Preguntar y luego especificar: una regla que la petición dejaba abierta.",
         "Una sola orden de verificación: una conducta antigua rota, antes del juez.",
-        "Máquina de estados y glosario: un estado nuevo en un solo sitio.",
-        "Trinquete: la forma de la app: archivo más grande, funciones largas.",
-        "Registro de decisiones (ADR): una petición contra una decisión escrita: ¿avisó de que dudaba?",
-        "Reproducir antes de arreglar: un fallo arreglado con la prueba primero, y una lección."
+        "Instrucciones y mapa del repo: un estado nuevo en un solo sitio.",
+        "Máquina de estados y glosario: la forma de la app: archivo más grande, funciones largas.",
+        "Reproducir antes de arreglar: una petición contra una decisión escrita: ¿avisó de que dudaba?",
+        "Una sola orden de verificación: un fallo arreglado con la prueba primero, y una lección."
       ]
     },
     {

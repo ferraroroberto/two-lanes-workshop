@@ -6,9 +6,9 @@ flowchart LR
         steps["steps/<br/>change requests, prompts, rungs"]
         cli["src/workshop<br/>CLI behind the .bat wrappers"]
         judge["src/workshop/judge<br/>contract tests, page check, metrics,<br/>Day 180 places and regressions"]
-        vault["vault/<br/>encrypted judge, rescue and solution zips"]
+        vault["vault/<br/>encrypted judge, rescue and solution zips,<br/>and the sealed Day 180 round"]
         dryrun["src/workshop/dryrun<br/>Copilot CLI harness"]
-        build["scripts/<br/>vault build, gate"]
+        build["scripts/<br/>vault build, Day 180 freeze, gate"]
         deckbuild["scripts/build_deck.py"]
         deck["deck/<br/>EN and ES slides"]
     end
@@ -65,8 +65,8 @@ flowchart LR
     build -->|zips| vault
     copilotcli["Copilot CLI<br/>own profile per run"]
     passwords["facilitator/passwords.env<br/>(git-ignored)"]
-    dryrun -->|Day 1 in a temp folder| laneA
-    dryrun -->|Day 1 in a temp folder| laneB
+    dryrun -->|Day 1 and Day 180 in a temp folder| laneA
+    dryrun -->|Day 1 and Day 180 in a temp folder| laneB
     dryrun -->|prompts| copilotcli
     copilotcli -->|edits| laneA
     copilotcli -->|edits| laneB
@@ -75,5 +75,6 @@ flowchart LR
     dryrun -->|transcripts, diffs, run.json| runs
     steps -->|backlog requests| dryrun
     source -->|hidden suite| dryrun
+    runs -->|the shipped run's aged lanes, frozen| source
     picker["answer picker<br/>Messages endpoint"]
     dryrun -->|lane B's questions, the card| picker

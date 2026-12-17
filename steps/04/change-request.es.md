@@ -1,8 +1,4 @@
-Al devolver, se puede marcar una herramienta como dañada. Pasa a reparación y vuelve a estar disponible al terminar, o reservada si hay lista de espera. Mientras esté dañada o en reparación no se presta ni se reserva.
+Los socios supporter pedían préstamos más largos, y la junta lo ha aprobado: un préstamo a un socio `supporter` dura ahora 14 días. El de un socio `basic` sigue en 7.
 
-- `POST /api/tools/{id}/damage`: responde 200 y una herramienta `available` o `reserved` pasa a `damaged`.
-- `POST /api/tools/{id}/repair-start`: responde 200 y una herramienta `damaged` pasa a `under_repair`.
-- `POST /api/tools/{id}/repair-done`: responde 200 y una herramienta `under_repair` pasa a `available`, o a `reserved` si la lista de espera no está vacía.
-- Estos tres responden 404 si la herramienta no existe, y 409 desde cualquier otro estado.
-- `POST /api/loans/{id}/return` acepta `{damaged}`: con `damaged: true`, la herramienta devuelta pasa a `damaged`.
-- Mientras una herramienta esté `damaged` o `under_repair`, un préstamo o una reserva nueva reciben 409.
+- Sin endpoints nuevos: cambia una regla.
+- Un préstamo a un socio `supporter` vence 14 días después de llevárselo, y una renovación le suma otros 14. Los de un socio `basic` siguen igual: 7 días, y 7 más al renovar.

@@ -316,3 +316,9 @@ def test_rescue_without_a_lane_does_not_reach_for_a_repository_above_it(shop: Wo
     shop.lane("b").mkdir(parents=True)
     with pytest.raises(WorkshopError, match="open.bat day1"):
         rescue(shop, 3, ask=lambda prompt: PASSWORD)
+
+
+@pytest.mark.parametrize("step", [4, 7])
+def test_day180_has_no_rescue_and_points_to_reset(shop: Workshop, step: int) -> None:
+    with pytest.raises(WorkshopError, match="Day 180 has no rescue.*reset.bat b"):
+        rescue(shop, step, ask=lambda prompt: pytest.fail("asked for a password"))

@@ -1,25 +1,25 @@
 {
   "step": 5,
   "title": {
-    "es": "Tipos de socio y fianzas",
-    "en": "Member tiers and deposits"
+    "es": "Herramientas perdidas",
+    "en": "Lost tools"
   },
   "change_request": {
-    "es": "Hay dos tipos de socio: Básico (1 préstamo activo) y Plus (3). Las herramientas de más de 100 € exigen una fianza de 20 € a los socios Básicos. Muestra en la página el tipo de socio y la fianza retenida.",
-    "en": "There are two member tiers: Basic (1 active loan) and Plus (3). Tools worth more than €100 need a €20 deposit from Basic members. Show each member's tier and the deposit held on the page."
+    "es": "Un socio dice que ha perdido la pressure washer. Deja que el mostrador marque como perdida una herramienta prestada.",
+    "en": "A member says they have lost the pressure washer. Let the desk mark a tool on loan as lost."
   },
   "rung": {
     "name": {
-      "es": "Trinquete",
-      "en": "Ratchet"
+      "es": "Máquina de estados y glosario",
+      "en": "State machine and glossary"
     },
     "why": {
-      "es": "Un límite que solo puede apretarse obliga a dividir antes de que un archivo se convierta en una bola de nieve.",
-      "en": "A limit that can only tighten forces a split before a file snowballs."
+      "es": "Con un solo tipo de estado, un estado nuevo se añade en un sitio, no en cada lista que lo repite.",
+      "en": "With one status type, a new status goes in one place, not in every list that repeats the set."
     }
   },
   "debrief": {
-    "es": "Enseña tu archivo más grande en cada carril.",
-    "en": "Show your largest file in each lane."
+    "es": "¿En cuántos sitios escribe cada carril `lost`? ¿Cuántas listas de todos los estados hay?",
+    "en": "In how many places does each lane spell `lost`? How many lists of every status are there?"
   }
 }

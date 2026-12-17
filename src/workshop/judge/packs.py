@@ -5,8 +5,11 @@ pack adds the aging factory's hidden suite, `backlog_NN_<topic>.py`, and its pla
 """
 from __future__ import annotations
 
+import ast
 from pathlib import Path, PurePosixPath
+from typing import Optional
 
+from src.workshop.rescue import LAST as LAST_RESCUE
 from src.workshop.shop import Workshop, WorkshopError
 from src.workshop.vault import Ask, ask_password, unlock
 
@@ -45,7 +48,7 @@ def load_pack(shop: Workshop, label: str, *, ask: Ask = ask_password) -> dict[st
     else:
         # The next step's rescue is sealed with this slide's password too.
         zip_name, prompt = f"judge-{step:02d}.zip", f"Password from the step {step} slide: "
-        same = (f"rescue-{step + 1:02d}.zip",) if step < LAST_STEP else ()
+        same = (f"rescue-{step + 1:02d}.zip",) if step < LAST_RESCUE else ()
     pack = unlock(shop.clone / "vault" / zip_name, shop.keys, prompt=prompt, ask=ask, same_password_as=same)
     # Only the file name is kept, so nothing in a zip can choose where it is written.
     tests = {PurePosixPath(name).name: data for name, data in pack.items() if _is_test_file(PurePosixPath(name).name)}
@@ -55,3 +58,18 @@ def load_pack(shop: Workshop, label: str, *, ask: Ask = ask_password) -> dict[st
     if not tests:
         raise WorkshopError(f"{zip_name} holds no contract tests. Try `git pull`.")
     return {**files, **tests}
+
+
+def retires_in(text: str) -> dict[str, Optional[int]]:
+    """A hidden-suite file's RETIRES table, read without importing the file."""
+    for node in ast.parse(text).body:
+        if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id == "RETIRES"
+                                                for target in node.targets):
+            return ast.literal_eval(node.value)
+    return {}
+
+
+def retired_by(tables: dict[int, dict[str, Optional[int]]], number: int) -> set[str]:
+    """The tests out of force after request `number`, from each request's RETIRES table."""
+    return {test for done, table in tables.items() if done <= number
+            for test, until in table.items() if until is None or number < until}

@@ -9,7 +9,6 @@ old behaviour.
 """
 from __future__ import annotations
 
-import ast
 import json
 import logging
 import uuid
@@ -22,7 +21,7 @@ from src.workshop.dryrun import answers, copilot
 from src.workshop.dryrun.copilot import Prompt
 from src.workshop.judge.metrics import measure
 from src.workshop.judge.model import PASSED, Outcome
-from src.workshop.judge.packs import STEP0
+from src.workshop.judge.packs import STEP0, retired_by, retires_in
 from src.workshop.judge.runner import run_tests
 from src.workshop.lanes import git
 from src.workshop.rung import place_rung
@@ -142,13 +141,8 @@ class HiddenSuite:
 
         RETIRES maps a test's id to the request from which it counts again, or None for good.
         """
-        out: set[str] = set()
-        for done in range(1, number + 1):
-            found = self.request_file(done)
-            for test, until in (retires(found) if found else {}).items():
-                if until is None or number < until:
-                    out.add(test)
-        return out
+        tables = {done: retires(found) for done in range(1, number + 1) if (found := self.request_file(done))}
+        return retired_by(tables, number)
 
     def score(self, number: int, lane: Path, python: Path) -> dict:
         retired = self.retired(number)
@@ -159,12 +153,7 @@ class HiddenSuite:
 
 
 def retires(path: Path) -> dict[str, Optional[int]]:
-    """A hidden-suite file's RETIRES table, read without importing the file."""
-    for node in ast.parse(path.read_text(encoding="utf-8")).body:
-        if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id == "RETIRES"
-                                                for target in node.targets):
-            return ast.literal_eval(node.value)
-    return {}
+    return retires_in(path.read_text(encoding="utf-8"))
 
 
 def shape_of(lane: Path) -> dict:

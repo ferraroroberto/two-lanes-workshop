@@ -1,8 +1,8 @@
 # Tarjeta de respuestas, paso 5
 
-- `GET /api/members/{id}` responde 200, o 404 si el socio no existe. `active_loans` cuenta sus préstamos sin devolver.
-- Un socio `basic` puede tener 1 préstamo activo y uno `plus`, 3. Un préstamo por encima del límite: 409.
-- Las reservas no cuentan para el límite: un socio en el límite puede reservar. Pero si la herramienta reservada para él queda lista, prestársela da 409 y la reserva sigue.
-- Una herramienta de más de 100 € retiene 20 € a un socio `basic`; una de 100 € justos, no. A un `plus`, nunca: su fianza es siempre 0.
-- La fianza se libera al devolver, también si se devuelve dañada.
-- La página lista también a cada socio con su nombre, su tipo y la fianza retenida.
+- El préstamo deja de contar como activo y sale del informe de vencidos y de los que vencen pronto. Los recargos por retraso dejan de correr ese día.
+- Lo cobrado es el valor de la herramienta más los recargos hasta ese día, y se paga como cualquier otro cargo.
+- Su lista de espera se vacía, como al retirar una herramienta.
+- `lost` sale donde sale un estado: la propia herramienta, el filtro `?status=lost`, las cifras de la biblioteca y la página.
+- En el préstamo, `returned_on` pasa a ser ese día, y una fianza deja de figurar como retenida.
+- Una herramienta perdida no se edita (409), como una retirada.

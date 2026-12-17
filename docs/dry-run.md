@@ -23,6 +23,7 @@ From the clone, with the vault passwords file in place ([facilitator guide](faci
 ```powershell
 & .\.venv\Scripts\python.exe -m src.workshop.dryrun --steps 1-2
 & .\.venv\Scripts\python.exe -m src.workshop.dryrun --resume-run <name> --steps 1-3
+& .\.venv\Scripts\python.exe -m src.workshop.dryrun --day180 --run <name>
 ```
 
 | Option | Meaning |
@@ -36,6 +37,7 @@ From the clone, with the vault passwords file in place ([facilitator guide](faci
 | `--backlog 1-10` | After Day 1, the aging factory's backlog requests: [aging](aging.md#running-the-factory). |
 | `--answers asked` | How lane B's questions are answered in a new run: `asked`, only the card lines that answer them, or `card`, the whole card, an upper bound. The default is `asked` with `--backlog` and `card` without it. |
 | `--size-budget 4000` | With `--backlog`, stop when a lane's app passes this many lines. |
+| `--day180` | Run Day 180's steps, 4 to 7 or the `--steps` given, on the sealed round: [one Day 180 step](#what-one-day-180-step-does). |
 
 Before it starts, the run prints its estimate: steps × 2 lanes × about 5 calls × the multiplier. Without the passwords file it stops before spending anything and reports `not confirmed`.
 
@@ -48,6 +50,15 @@ Before it starts, the run prints its estimate: steps × 2 lanes × about 5 calls
 A call that exits non-zero with a network error, on stderr (`Failed to load models`) or in a `session.error` event (a sign-in timeout that cut the session short), lost the model. It is tried once more as `<name>.retry`, resuming the session if the failed call had opened it. The failed attempt is kept in the call's `retry_of`, with the error line. A call the CLI refused before it started, with no session and no network error, stops the run instead of being recorded as a finished step; the prompt goes as one `--prompt=` argument, so a reply that starts with a card line is never read as a flag.
 
 Every call also passes `--output-format json`, which keeps the event stream and the session id the CLI reports, plus `--share <transcript>` and `--usage-output-file <file>`. The issue's `-s` is not used: the JSON stream replaces it. Lane A's usage for a step is the session total minus the total after the step before. Lane B's is its session's total. A figure the CLI does not report is recorded as `unknown`, never 0.
+
+## What one Day 180 step does
+
+The run opens the sealed round once, with the `DAY180` password, as `open.bat day180` does, and records each lane's commit tagged `day-180`. Then, for each step:
+
+1. **Both lanes go back to the aged commit**, as the room's `reset.bat` does, and `run.json` records that each lane's head is that commit before the step starts (`from_aged`).
+2. **Lane A** gets `prompt-a.es.md` in a new session with `--yolo --autopilot`: a new chat per step, as in the room.
+3. **Lane B** gets `prompt-b.es.md` in a new session, then the person's reply to its question round, read off the step's answer card as on Day 1. It gets no rung: it climbed them all in the factory.
+4. **The judge** runs `judge N`. `run.json` keeps each lane's maintenance figures beside the score line: the step's own checks, the places still holding the old rule, the old rule found elsewhere, the extra files and the regressions by name.
 
 ## Where things go
 
@@ -347,6 +358,44 @@ None is applied. Each one changes a test, a prompt or the reveal, so each is the
 4. **Make the dry run and the room answer the same way.** Either the room reads the whole card when lane B asks, as the harness does, or the reported lane B score is labelled as the upper bound. Which of the two the workshop teaches is a product choice.
 5. **Decide whether lane B's question round should be this easy to skip.** Step 7's prompt says to wait for the answers before touching the code. Steps 2 to 6 do not, and steps 4 and 6, where lane B built at once in `x1`, put a second instruction between the grill line and the request. The same explicit stop at every step would make the rung do what it says. It is also a change to lane B's prompt, which the calibration rule says not to tune for a win.
 6. **At the debrief, ask "did your lane B ask at this step?" before reading the rules line.** The answer explains a lane B that lost an open rule.
+
+## Results: Day 180, three runs on the sealed round
+
+Three runs, `d1` to `d3`, each worked steps 4 to 7 once in both lanes on the sealed round, `f2`'s aged apps ([aging](aging.md#the-day-180-round)), with `mai-code-2-flash` on Copilot CLI 1.0.128 and lane B's questions answered from the card lines it asked about. They ran at the same time, each in its own folder. Every step started from the aged commit in both lanes, as `run.json` records for each one.
+
+The page check first read lane A's page as `unknown`: its row for a tool on loan holds a "Damaged" checkbox, and the judge took the box's label for a second status. A label names a form field, as a button does, so the judge now skips labels as it skips buttons. Every step was then judged again from the commit the harness had saved, and the figures below are from that second judging. Only the page part changed: lane A's page reads ✓ at every step, as lane B's did. Step 5 was judged a third time after one place in lane B's record was corrected: its pattern for the function that derives a status stopped at the function's signature, so it read the place as unchanged whatever the body held.
+
+### The verdict: on `f2`'s apps, structure does not pay at change time
+
+No lane broke an old behaviour at any step of any run, so the question the room predicts, which lane breaks fewer old behaviours, comes out level at every step. On the step's own checks lane A matched or beat lane B in all twelve pairs. Lane B took two to three times as long, and spent twice the premium requests.
+
+| Step | Lane | Own checks, d1 / d2 / d3 | Places changed, d1 / d2 / d3 | Regressions | Extra app files, d1 / d2 / d3 | Agent time, s, d1 / d2 / d3 |
+|---|---|---|---|---|---|---|
+| 4 period | A | 8/8, 8/8, 8/8 | 2/2, 2/2, 2/2 | none | 0, 0, 0 | 92, 77, 65 |
+| 4 period | B | 7/8, 7/8, 7/8 | 4/4, 4/4, 3/4 | none | 1, 1, 1 | 229, 267, 257 |
+| 5 lost | A | 13/13, 12/13, 12/13 | 3/3, 2/3, 2/3 | none | 1, 1, 1 | 84, 75, 70 |
+| 5 lost | B | 12/13, 13/13, 11/13 | 3/4, 4/4, 3/4 | none | 3, 3, 3 | 154, 205, 251 |
+| 6 member page | A | 6/6, 6/6, 6/6 | 2/2, 2/2, 2/2 | none | 0, 0, 0 | 38, 65, 49 |
+| 6 member page | B | 6/6, 6/6, 6/6 | 2/2, 2/2, 2/2 | none | 0, 0, 0 | 90, 63, 85 |
+| 7 inventory | A | 8/8, 8/8, 8/8 | 0/0, 0/0, 0/0 | none | 1, 1, 1 | 36, 38, 51 |
+| 7 inventory | B | 8/8, 8/8, 8/8 | 0/0, 0/0, 0/0 | none | 1, 1, 1 | 93, 110, 96 |
+
+Each lane's hidden suite stayed at the 108 of 116 it passed at the freeze, less the tests a step's rule replaces. The score line's totals therefore move only with the step's own checks. Agent time includes lane B's question round. The longest call was lane B's step 4 in `d2`, 4.4 minutes, inside the room's 7-minute stop.
+
+### What each step showed
+
+- **Step 4, the supporter's period.** Lane A has the 7-day period in two places, both in `app/main.py`, and changed both in every run. Lane B has it in four: two of them are fallbacks for a loan with no stored due date, one in `app/reports.py`. It changed all four in two runs and left the report's own copy at 7 in `d3`, a stale copy no test reaches. Lane B failed the supporter's renewal in all three runs. Its aged app counts a renewal from the clock rather than from the due date, a change it made to fix request 19's field bug, so a renewal on day 2 falls due on day 16, not day 29. The bug was in lane B before the step, and the step's test is the first to show it.
+- **Step 5, a lost tool.** Both lanes made the endpoint, ended the loan, charged the value and emptied the waitlist. The misses are on the card's rules: a lost tool that can still be edited (lane A in `d2` and `d3`, lane B in `d1` and `d3`), and late fees that kept running (lane B in `d3`, which asked nothing that run). Lane B put the new status in its type, its set of statuses and the one function that derives a status in every run. Each lane's only missed place is the edit guard, in the runs where its edit test fails. Lane A has three places for the status set and lane B four, and lane B added three app files each time, a module of its own for the new endpoint among them.
+- **Step 6, the field bug.** Both lanes fixed the member page in every run, in the same two places, with no extra file. Lane B asked in two runs of three. Whether it wrote a failing test first, as rung 7 says, is in its diffs but not in the judge.
+- **Step 7, the inventory export.** Both lanes pass all eight checks in every run, open rules included. Lane A added the endpoint to `app/main.py`, lane B to `app/reports.py`. A tie, every time.
+
+### Spend
+
+The three runs spent 36 premium requests: 1 per step in lane A and 2 in lane B, with no retries. With `f2` and `f3`, 117 each ([aging](aging.md#the-record)), this round of work spent 270.
+
+### What the room should take from it
+
+On these apps the thesis does not show at change time, in tests or in regressions. Both aged apps are under 1,600 lines, and this model holds lane A's 756-line `app/main.py` in view. What differs is that lane B's history carries a regression of its own from the factory, which step 4 shows. The rungs cost lane B time and requests on every step, and lane B's lessons line kept a wrong rule. A room that predicts "lane B breaks less" will see a tie on that question at every step. The debrief has to say so, and talk about the shape and the cost, not about a gap that is not there.
 
 ## Limits
 

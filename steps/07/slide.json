@@ -1,25 +1,25 @@
 {
   "step": 7,
   "title": {
-    "es": "Un fallo de verdad",
-    "en": "A bug from the field"
+    "es": "Exportar el inventario",
+    "en": "Export the inventory"
   },
   "change_request": {
-    "es": "Noa dice: «la tienda de campaña aparece como disponible pero no me deja llevármela». Arréglalo.",
-    "en": "Noa says: \"the family tent shows as available, but it won't let me take it\". Fix it."
+    "es": "La aseguradora nos pide el inventario cada año. Añade una exportación en CSV.",
+    "en": "The insurer asks for the inventory every year. Add a CSV export."
   },
   "rung": {
     "name": {
-      "es": "Reproducir antes de arreglar",
-      "en": "Reproduce first, then fix"
+      "es": "Una sola orden de verificación",
+      "en": "One gate command"
     },
     "why": {
-      "es": "Un test que falla demuestra que encontraste el fallo y no solo un síntoma; la lección evita que vuelva.",
-      "en": "A failing test proves you found the bug, not just a symptom, and the lesson keeps it from coming back."
+      "es": "El gate comprueba que lo de antes sigue en pie también cuando solo se añade algo.",
+      "en": "The gate checks that what was there still stands, even when the change only adds something."
     }
   },
   "debrief": {
-    "es": "¿El carril A arregló el fallo o el síntoma? ¿Qué lección añadirías?",
-    "en": "Did lane A fix the bug, or the symptom? What lesson would you add?"
+    "es": "¿Qué peldaño del carril B se notó en este cambio, si alguno?",
+    "en": "Which of lane B's rungs showed in this change, if any?"
   }
 }

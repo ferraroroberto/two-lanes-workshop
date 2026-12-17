@@ -18,7 +18,7 @@ The day has two rounds, each with a lane A and a lane B, so a participant works 
 
 A round exists on disk only once it is opened, and each round folder holds its two sandboxes and a short `GUIDE.md` only. Typed passwords and the downloaded packages live in a separate application folder that no sandbox walks up to. The gate's no-spoiler test proves that nothing sealed is reachable from a Day 1 sandbox ([workshop lanes](docs/lanes.md)).
 
-**Status:** the repo holds the starter app, its API contract, the seven steps' material in [`steps/`](steps/README.md), the gate, the commands `setup`, `open`, `reset`, `rung`, `rescue`, `bug`, `judge` and `selfcheck`, the [pre-work guide](docs/prework.md), the English and Spanish decks in [`deck/`](deck/README.md), and the sealed judge packs, rescues and solutions in [`vault/`](vault/README.md). The [open issues](https://github.com/ferraroroberto/two-lanes-workshop/issues) hold the build plan.
+**Status:** the repo holds the starter app, its API contract, the seven steps' material in [`steps/`](steps/README.md), the gate, the commands `setup`, `open`, `reset`, `rung`, `rescue`, `bug`, `judge` and `selfcheck`, the [pre-work guide](docs/prework.md), the English and Spanish decks in [`deck/`](deck/README.md), and the sealed judge packs, rescues, solutions and Day 180 round in [`vault/`](vault/README.md). The [open issues](https://github.com/ferraroroberto/two-lanes-workshop/issues) hold the build plan.
 
 ## Participant quick start
 
@@ -56,7 +56,7 @@ Then run the gate. Node (`npx`) is needed for its duplicate-code check, and the 
 | `reset.bat a` | Put Day 180's lane A (or `b`) back at its aged commit, keeping what was there on a branch |
 | `rung.bat N` | Copy step N's rung templates into lane B, keeping any file the person changed |
 | `judge.bat N` | Score both lanes for step N, in the step's round, and copy the score line to the clipboard |
-| `rescue.bat N` | Reset lane B to the start of step N |
+| `rescue.bat N` | Reset Day 1's lane B to the start of step N (2 or 3); Day 180 uses `reset.bat` |
 | `bug.bat` | Replay the step 7 scenario in both lanes |
 | `selfcheck.bat` | Check before the day that a laptop is ready: one line per check in `selfcheck-result.txt`, then `READY` or `NOT READY` |
 | `gate.bat` | Inside lane B from step 3: lane B's own gate |

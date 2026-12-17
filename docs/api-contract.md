@@ -33,7 +33,7 @@ The page also offers a way to borrow and to return.
 
 Settled:
 
-- **How many tools may a member hold?** Any number (step 5 sets a limit).
+- **How many tools may a member hold?** Any number (the backlog sets a limit later).
 - **A member borrows a tool they already hold?** `409`: it is not available.
 - **Who may return a loan?** Anyone; the request names no member.
 
@@ -72,73 +72,74 @@ Settled:
 - **What is `total_eur`?** The sum over all the member's loans, open and returned. The cap is per loan, so the total may pass €20.
 - **Do fees block borrowing or reserving?** No.
 
-## Step 4: damage and repair
+## Day 180: the aged apps
 
-| Request | Success | Errors |
-|---|---|---|
-| `POST /api/tools/{id}/damage` | `200`; `available` or `reserved` becomes `damaged` | `404` unknown tool; `409` any other status |
-| `POST /api/tools/{id}/repair-start` | `200`; `damaged` becomes `under_repair` | `404` unknown tool; `409` any other status |
-| `POST /api/tools/{id}/repair-done` | `200`; `under_repair` becomes `available`, or `reserved` when the waitlist is not empty | `404` unknown tool; `409` any other status |
-| `POST /api/loans/{id}/return` `{damaged}` | `200`; with `damaged: true` the tool becomes `damaged` | as in step 1 |
+Steps 4 to 7 change the tool library as it aged through the backlog's 36 requests ([aging](aging.md)), not the app at the end of step 3. Each step starts from the aged app in both lanes, so a rule here holds only in its own step. The aged app's rules are the backlog's: its change requests and answer cards in `steps/backlog/`, which the hidden suite tests. A status is one of `available`, `on_loan`, `reserved`, `damaged`, `under_repair` or `retired`, and members are `basic` or `supporter`.
 
-While a tool is `damaged` or `under_repair`, a loan or a new reservation for it gets `409`.
-
-Settled:
-
-- **Is the return body required?** No. No body, `{}` and `damaged: false` are a normal return.
-- **Damage reported on a tool that is `on_loan`?** `409` on `/damage`: it is reported on return.
-- **What happens to the waitlist?** It is kept, in order, and `GET .../waitlist` still lists it. After `repair-done` the first member holds the ready reservation.
-- **Late fees on a damaged return?** They apply as usual. There is no damage charge.
-
-## Step 5: member tiers and deposits
-
-| Request | Success | Errors |
-|---|---|---|
-| `GET /api/members/{id}` | `200 {tier, active_loans, deposit_held_eur}` | `404` unknown member |
-
-- `tier` is `basic` or `plus`. `active_loans` is the number of the member's loans not yet returned.
-- A `basic` member may hold 1 active loan, a `plus` member 3. A loan beyond the limit gets `409`.
-- A tool worth **more than** €100 holds a €20 deposit from a `basic` member. It is released on return.
-- The page also lists every member with their name, tier and deposit held.
-
-Settled:
-
-- **A tool worth exactly €100?** No deposit.
-- **A `plus` member's deposit?** Always 0.
-- **Do reservations count towards the limit?** No. A member at the limit may reserve.
-- **A member at the limit borrows the tool reserved for them?** `409`. The reservation stays.
-- **A damaged return?** The deposit is released all the same.
-
-## Step 6: the rules change
+## Step 4: a longer loan for supporters
 
 No new endpoints.
 
-- A ready reservation **expires 48 hours after the tool frees up**, measured on the app's clock. A tool that frees up on day D can be borrowed by that member on D and D+1; from D+2 the reservation has expired.
-- An expired reservation leaves the waitlist and the next one becomes ready. When nobody is left, the tool is `available`.
-- The waitlist puts `plus` members before `basic` members, then first come, first served.
+- A loan to a `supporter` member falls due 14 days after it is taken, and a renewal adds another 14.
+- A `basic` member's loans stay at 7 days, and 7 more on renewal.
 
 Settled:
 
-- **Does a new `plus` member overtake a ready reservation?** No. The ready one keeps first place until it is borrowed or expires; the order applies to those still waiting.
-- **When do the next member's 48 hours start?** The day the previous reservation expired, not the day someone looked. If the clock jumps from D to D+4, the first reservation expired on D+2, the second on D+4, and the third is ready.
-- **Damage while a reservation is ready?** It keeps first place, no time runs during damage and repair, and its 48 hours start again on the `repair-done` day.
-- **May a member whose reservation expired reserve again?** Yes, at the back of their tier.
-- **When does expiry show?** On every read and action: the tool, the page, the waitlist and a loan request.
+- **What follows the new period?** Everything that uses the due date: the overdue report, loans due soon, late fees, the page and the member's page.
+- **A period that ends on a Sunday?** Unchanged: it falls due on the Monday.
+- **Loans already open?** They follow the new period too: the rule belongs to the member, not to the loan.
+- **Fees and limits?** The fee per day, its cap and each tier's loan limit do not change.
 
-## Step 7: a bug from the field
+## Step 5: lost tools
 
-No new endpoints. The field scenario is: reserve, let the reservation expire, damage, repair. After it, and at any other moment, the page, `GET /api/tools/{id}` and a loan request must agree:
+| Request | Success | Errors |
+|---|---|---|
+| `POST /api/tools/{id}/lost` | `200`; an `on_loan` tool becomes `lost` | `404` unknown tool; `409` any other status |
 
-| Status shown by the page and the API | What `POST /api/loans` does |
-|---|---|
-| `available` | `201` for any member within their limit |
-| `reserved` | `201` for the first member in the waitlist (within their limit), `409` for anyone else |
-| `on_loan`, `damaged`, `under_repair` | `409` |
+- The loan ends that day, and the member is charged the tool's value.
+- A `lost` tool can be neither borrowed nor reserved (`409`), and moves to no other status (`409`).
 
-## Writing judge tests for earlier steps
+Settled:
 
-The judge runs each step's tests again at every later step, so a test of an earlier step must still hold under the later rules:
+- **The loan after it?** It no longer counts as active, and it leaves the overdue report and loans due soon. Late fees stop running that day.
+- **The charge?** The tool's value plus the late fees up to that day, paid like any other charge.
+- **The waitlist?** It empties, as when a tool is retired.
+- **Where does `lost` show?** Wherever a status does: the tool itself, the `?status=lost` filter, the library's numbers and the page.
+- **The loan's record?** `returned_on` becomes that day, and a deposit no longer shows as held.
+- **Editing a lost tool?** `409`, as for a retired one.
 
-- Give a `basic` member at most one active loan at a time (the step 5 limit).
-- In a waitlist test, queue members of the same tier, or `plus` before `basic` (the step 6 order).
-- Borrow a ready reservation before moving the clock 2 days or more (the step 6 expiry).
+## Step 6: a bug from the desk
+
+| Request | Success | Errors |
+|---|---|---|
+| `GET /members/{id}` | `200`, the member's page: each overdue loan in the list carries the word `overdue`, as on the main page | `404` unknown member |
+
+Settled:
+
+- **What is overdue?** The same as on the main page and in the overdue report: from the day after the due date, renewals and Sundays included.
+- **A loan that falls due today?** Not overdue yet.
+- **Anything else on the page?** What the member owes and each loan's due date stay as they are.
+
+## Step 7: an inventory export
+
+| Request | Success | Errors |
+|---|---|---|
+| `GET /api/reports/inventory` | `200`, a CSV file (`text/csv`): the header `id,name,category,shelf,value_eur,status`, then one line per tool | |
+
+Settled:
+
+- **Which tools?** Every tool, retired ones too, with its status.
+- **In what order?** By `id`.
+- **A tool with no shelf?** An empty `shelf` field.
+- **The value and the names?** Whole euros with no sign. A name with a comma is quoted, as in any CSV.
+
+## Writing judge tests
+
+The judge runs Day 1's tests again on the aged apps, as part of the hidden suite, so a Day 1 test must still hold under the backlog's rules:
+
+- Give a `basic` member at most two active loans at a time (the backlog's limit per tier).
+- In a waitlist test, queue members of the same tier, or `supporter` before `basic` (the backlog's order).
+- Borrow a ready reservation before moving the clock 2 days or more (the backlog's expiry).
+- Keep a loan's fee past the cap, €20 at either daily rate, when the test hangs on money.
+
+A Day 180 test holds on the aged app with its own step made, and on nothing else: its step starts from the aged app.

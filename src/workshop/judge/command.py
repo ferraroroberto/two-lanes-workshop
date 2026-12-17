@@ -94,10 +94,16 @@ def judge_lane(shop: Workshop, name: str, pack: dict[str, bytes], step: int, *,
             page = check_page(app, step)
     except DidNotStart as exc:
         started, error = False, str(exc)
-    tests = run_tests(pack, folder, python, dead_reason=error)
+    tests = maintenance.in_force(run_tests(pack, folder, python, dead_reason=error), record)
     kept = maintenance.check(name, folder, tests, record, step) if day180 else None
     return LaneScore(name=name, started=started, start_error=error, tests=tests, page=page,
                      shape=shape, spellings=spellings, maintenance=kept)
+
+
+def take_record(pack: dict[str, bytes], label: str) -> tuple[Optional[dict], bool]:
+    """The pack's places record, taken out of it, and whether the step gets the Day 180 maintenance checks."""
+    record = maintenance.read_record(pack.pop(PLACES_FILE, None))
+    return record, label != FINAL and step_number(label) >= DAY180_FIRST_STEP
 
 
 def load_results(path: Path) -> list[dict]:
@@ -151,8 +157,7 @@ def judge(shop: Workshop, step_text: str, *, explain: bool = False, ask: Ask = a
     for name in LANES:
         require_lane(shop, name)
     pack = load_pack(shop, label, ask=ask)
-    record = maintenance.read_record(pack.pop(PLACES_FILE, None))
-    day180 = label != FINAL and step_number(label) >= DAY180_FIRST_STEP
+    record, day180 = take_record(pack, label)
     log.info("ℹ️ judging step %s in both lanes: each test gets a fresh copy of the app", label)
     lanes = [judge_lane(shop, name, pack, step_number(label), record=record, day180=day180) for name in LANES]
     line, text = score_line(label, lanes), summary(lanes)

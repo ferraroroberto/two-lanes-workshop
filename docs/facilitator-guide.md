@@ -28,12 +28,11 @@ Read it the night before and keep it open on the day. English throughout; the li
 | 13:20–13:45 | 45 | Your repo | Each person opens one of their own repos and applies rungs 1 and 3 (an instruction file and one gate command), adapted from the templates. Pairs share one learning. | Send the cheat sheet as the take-home. It is not in this repo. |
 | 13:45–14:00 | 46 | Feedback and buffer | A private feedback form on facilitation-suite (5 minutes), then a 10-minute buffer for overruns. | Close on time. |
 
-**Timings.** Every step is 15 minutes in both rounds: 3 × 15 on Day 1 and 4 × 15 on Day 180, so the blocks add up to the clock above and the last block keeps its 10-minute buffer. The three Day 180 dry runs are not made yet, so the Day 180 block is budgeted, not confirmed against them. The only Day 180 timing on record is a probe on the aged apps, where the longest change took under 4 minutes of agent time, lane B's question round included ([the probe](aging.md#day-180-probe)).
+**Timings.** Every step is 15 minutes in both rounds: 3 × 15 on Day 1 and 4 × 15 on Day 180, so the blocks add up to the clock above and the last block keeps its 10-minute buffer. In the three Day 180 dry runs the longest step took 4.4 minutes of agent time, lane B's question round included, and lane A's longest took 1.5 ([Day 180 dry runs](dry-run.md#results-day-180-three-runs-on-the-sealed-round)), so every step fits the 7-minute stop.
 
 **Not confirmed yet.**
 
-- The Day 180 round is not sealed, so slide 23 shows `••••` and `open.bat day180` has nothing to open.
-- The Day 180 step slides take their text from `steps/04` to `steps/07`, which still hold the earlier texts. They are replaced by the Day 180 steps, and the decks are rebuilt from them.
+- The Day 180 timings come from the Copilot CLI dry runs. A rehearsal in VS Code has not been made.
 
 ## What to say
 
@@ -185,7 +184,7 @@ Identical for steps 4 to 7, on the aged apps. Each step has four slides: the cha
 | `open.bat` says the app's packages are not downloaded | That laptop skipped pre-work. `setup.bat` needs the network once; after it, both rounds open with none. |
 | A sandbox that will not start | Run `open.bat day1` or `open.bat day180` again. It installs only what is missing, reopens the two windows and never replaces a sandbox. If the app still does not start, the judge scores that lane 0 ("app did not start"), which is data. Pair the person with a neighbour for the step. |
 | A lane ran out of time | The hard rule stands: judge at minute 10. On Day 1, lane B is rescued after steps 1 and 2. On Day 180 there is nothing to rescue: the next step opens with `reset.bat a` and `reset.bat b`. |
-| Someone ran `rescue.bat 4` to `7` on Day 180 | It does not refuse: it saves lane B's state in a `broken-before-step-N` commit, then puts a Day 1 solution over the aged app. Run `reset.bat b` to get the aged app back. Never hand out a rescue on Day 180. |
+| Someone ran `rescue.bat 4` to `7` on Day 180 | It refuses and touches nothing: Day 180 has no rescue, because each step starts from the aged app. `reset.bat b` puts lane B back there. |
 | Day 180 did not open at the break | Run `open.bat day180` in the break: the sandboxes are built in a hidden folder and moved into place only when whole, so a failed run leaves nothing to clean. |
 
 ## A week before
@@ -269,16 +268,18 @@ Each slot is a square PNG, 800 × 800, with a transparent background, in `deck/a
 
 | Zip | Holds | Opens with |
 |---|---|---|
-| `judge-01.zip` … `judge-07.zip` | the contract tests for steps 1 to N | the step N slide password |
-| `judge-final.zip` | the tests for every step | the final slide password |
-| `rescue-02.zip` … `rescue-07.zip` | lane B at the start of step N: the step N−1 solution and rungs 1 to N−1 | the step N−1 slide password |
-| `solutions.zip` | all of `facilitator/source/`: the contract tests and a solution per step | the facilitator password |
+| `judge-01.zip` … `judge-03.zip` | the contract tests for steps 1 to N | the step N slide password |
+| `judge-04.zip` … `judge-07.zip` | step N's own tests, the hidden suite in force at the freeze (Day 1's packs and the backlog's files) and step N's places record | the step N slide password |
+| `judge-final.zip` | the same as `judge-07.zip`: the final run adds up the day's cost | the final slide password |
+| `rescue-02.zip`, `rescue-03.zip` | lane B at the start of step N: the step N−1 solution and rungs 1 to N−1. Day 180 has none | the step N−1 slide password |
+| `day180.zip` | the Day 180 round: the shipped run's two aged sandboxes, `A/` and `B/`, with their git history and the commit tagged `day-180` | the Day 180 slide password |
+| `solutions.zip` | all of `facilitator/source/`: the contract tests, a solution per step, the hidden suite, and the Day 180 round with its places records and the control record | the facilitator password |
 
 File names inside a zip can be listed without its password; their content cannot be read.
 
 ### Where the passwords live
 
-In `facilitator/passwords.env`, which git ignores: `STEP_1` to `STEP_7`, `FINAL` and `FACILITATOR`. They are never committed, written in an issue or a PR, or passed on a command line. The file is the only copy, so keep another one somewhere safe: without it the committed zips cannot be opened or checked.
+In `facilitator/passwords.env`, which git ignores: `STEP_1` to `STEP_7`, `FINAL`, `DAY180` and `FACILITATOR`. They are never committed, written in an issue or a PR, or passed on a command line. The file is the only copy, so keep another one somewhere safe: without it the committed zips cannot be opened or checked.
 
 The commands look for the file named by the `TWO_LANES_PASSWORDS` variable, and otherwise for `facilitator/passwords.env` in this checkout or, from a git worktree, in the primary checkout.
 
@@ -292,7 +293,7 @@ For a new set, delete the file and run the first command below, then rebuild and
 
 ### Rebuilding after editing a step
 
-The source of truth is `facilitator/source/`, git-ignored: `judge/step_NN_*.py` ([judge.md](judge.md), "Writing a judge pack") and `solution-01/` … `solution-07/`. On a fresh machine, get it back by extracting `solutions.zip` there with the facilitator password (7-Zip opens it).
+The source of truth is `facilitator/source/`, git-ignored: `judge/step_NN_*.py` ([judge.md](judge.md), "Writing a judge pack"), `solution-01/` … `solution-07/`, the hidden suite in `backlog/`, and `day180/`. Solutions 4 to 7 are the backlog's reference app with that one step made. `day180/` holds the frozen aged lanes `A/` and `B/` with `freeze.json`, written by `python -m scripts.freeze_day180 --run <run>` from the run that ships ([aging](aging.md#the-selection-rule)), each step's `places-NN.json`, and `control.md`, the sealed record of the control step. On a fresh machine, get it back by extracting `solutions.zip` there with the facilitator password (7-Zip opens it).
 
 The zip travels with git and the folder does not. If someone else has rebuilt the vault since you last edited, your folder is older and the check says it differs: extract `solutions.zip` into an empty folder in its place **before** editing or building, or the build puts the old solutions back.
 
@@ -308,8 +309,9 @@ The gate runs `--check` as its `vault` stage; the build runs the same checks bef
 
 - The vault holds exactly these zips, each opens with its password and is sealed with AES-256.
 - Every zip matches what `solutions.zip` and today's rung templates give, so an edited rung without a rebuild fails. A local `facilitator/source/` must match too.
-- Each solution scores 100% on its step's tests through the real judge, with the page check ✓ and one status spelling, and from step 3 its own `gate.bat` ends `GATE PASS`.
-- The real rescue, run on a broken lane B, restores a lane that scores 100% on the previous step.
+- Each solution scores 100% on its step's tests through the real judge, with the page check ✓ and one status spelling, and step 3's own `gate.bat` ends `GATE PASS`. From step 4 the score counts the tests in force: the step's own and the hidden suite, less what the backlog retired and what the step's rule replaces.
+- The real rescue, run on a broken lane B, restores a lane that scores 100% on the previous step. Only Day 1 has rescues.
+- `day180.zip` holds both aged sandboxes with their git history, byte for byte as frozen.
 - No password appears in a tracked file or in the branch's history.
 
 Without the passwords file the stage prints `vault: not confirmed (no passwords)` and fails the gate. It is never reported as a pass.

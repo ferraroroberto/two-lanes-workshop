@@ -1,8 +1,6 @@
 # Answer card, step 4
 
-- `/damage` turns an `available` or `reserved` tool `damaged`; `/repair-start`, `damaged` to `under_repair`; `/repair-done`, `under_repair` to `available`, or to `reserved` when there is a waitlist. They answer 200.
-- All three answer 404 if the tool does not exist and 409 from any other status. An `on_loan` tool is not damaged through `/damage`: it is marked on return.
-- On return, `{"damaged": true}` leaves it `damaged`. The body is optional: no body, `{}` or `damaged: false` is a normal return.
-- While it is `damaged` or `under_repair`, a loan or a new reservation gets 409.
-- The waitlist is kept, in order. After `repair-done`, the first member holds the ready reservation.
-- Late fees apply as usual. There is no damage charge.
+- Everything that uses the due date follows it: the overdue report, loans due soon, late fees, the page and the member's page.
+- The Sunday rule does not change: a period that ends on a Sunday falls due on the Monday.
+- Loans already open follow the new period too: the rule belongs to the member, not to the loan.
+- The fee per day, its cap and each tier's loan limit do not change.

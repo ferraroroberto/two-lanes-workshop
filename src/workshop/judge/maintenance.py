@@ -26,6 +26,9 @@ from src.workshop.judge.packs import PLACES_FILE
 from src.workshop.rounds import AGED_TAG
 from src.workshop.shop import WorkshopError, run
 
+#: The record's lists of hidden-suite tests not in force: retired by the backlog, replaced by the step.
+OUT_OF_FORCE = ("retired", "replaced")
+
 
 def _is_place(place: Any) -> bool:
     if not isinstance(place, dict) or not all(isinstance(place.get(key), str) for key in ("what", "file", "old")):
@@ -52,9 +55,21 @@ def read_record(data: Optional[bytes]) -> Optional[dict]:
         raise WorkshopError(f"{PLACES_FILE} in the judge pack is not JSON ({exc}). Try `git pull`.") from exc
     lanes = record.get("lanes") if isinstance(record, dict) else None
     if not isinstance(lanes, dict) or not all(_is_lane(lane) for lane in lanes.values()) \
-            or not isinstance(record.get("replaced", []), list):
+            or not all(isinstance(record.get(key, []), list) for key in OUT_OF_FORCE):
         raise WorkshopError(f"{PLACES_FILE} in the judge pack is not a places record. Try `git pull`.")
     return record
+
+
+def in_force(tests: list[Outcome], record: Optional[dict]) -> list[Outcome]:
+    """The tests that count, without those the places record puts out of force.
+
+    A test the backlog retired, or one the step's own rule replaces, asserts a rule no longer in
+    force: a lane that made the change correctly would lose it.
+    """
+    if record is None:
+        return tests
+    left_out = {name for key in OUT_OF_FORCE for name in record.get(key, [])}
+    return [test for test in tests if test.name not in left_out]
 
 
 def touched_files(lane: Path) -> Optional[list[str]]:

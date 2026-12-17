@@ -86,8 +86,10 @@ def test_a_half_done_lane_that_broke_one_old_behaviour(shop: Workshop, caplog: p
 
     out = _judged(shop, caplog)
 
-    # 3 step 0 tests, 2 + 1 hidden-suite tests and 4 of the step's own: 10 in all.
-    assert "STEP 4  A 6/10 · page ✓ · " in out and "        B 9/10 · page ✓ · " in out
+    # 3 step 0 tests, 2 hidden-suite tests and 4 of the step's own: 9 in all. The hidden-suite test the
+    # step's rule replaces is out of force, so a lane that made the change is not scored down for it.
+    assert "STEP 4  A 6/9 · page ✓ · " in out and "        B 9/9 · page ✓ · " in out
+    assert "test_loan_is_seven_days" not in out
     assert ("The step's own checks: 2/4. Places: 2 of 4 changed, 2 still hold the old rule "
             "(the overdue report, the reminder). The old rule also shows outside the recorded places, "
             "in app/periods.py (1) (a heuristic). 1 more app file was touched beyond them. "
