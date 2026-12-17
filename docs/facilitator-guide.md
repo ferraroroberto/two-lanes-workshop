@@ -28,11 +28,11 @@ Read it the night before and keep it open on the day. English throughout; the li
 | 13:20–13:45 | 45 | Your repo | Each person opens one of their own repos and applies rungs 1 and 3 (an instruction file and one gate command), adapted from the templates. Pairs share one learning. | Send the cheat sheet as the take-home. It is not in this repo. |
 | 13:45–14:00 | 46 | Feedback and buffer | A private feedback form on facilitation-suite (5 minutes), then a 10-minute buffer for overruns. | Close on time. |
 
-**Timings.** Every step is 15 minutes in both rounds: 3 × 15 on Day 1 and 4 × 15 on Day 180, so the blocks add up to the clock above and the last block keeps its 10-minute buffer. In the three Day 180 dry runs the longest step took 4.4 minutes of agent time, lane B's question round included, and lane A's longest took 1.5 ([Day 180 dry runs](dry-run.md#results-day-180-three-runs-on-the-sealed-round)), so every step fits the 7-minute stop.
+**Timings.** Every step is 15 minutes in both rounds: 3 × 15 on Day 1 and 4 × 15 on Day 180, so the blocks add up to the clock above and the last block keeps its 10-minute buffer. In the three Day 180 dry runs on the sealed round the longest step took 4.4 minutes of agent time, lane B's question round included (lane B's step 4), and lane A's longest took 1.5 ([Day 180 dry runs](dry-run.md#results-day-180-three-runs-on-the-sealed-round)), so every step fits the 7-minute stop with the minute-10 judge and the debrief after it. Lane B takes two to three times as long as lane A on every step, so expect it to finish later and say so in the debrief.
 
 **Not confirmed yet.**
 
-- The Day 180 timings come from the Copilot CLI dry runs. A rehearsal in VS Code has not been made.
+- The Day 180 timings come from the Copilot CLI dry runs. A rehearsal in VS Code has not been made: it confirms the minutes per block, and that a new chat in both lanes is enough to keep one Day 180 step from carrying into the next.
 
 ## What to say
 
@@ -86,7 +86,7 @@ Leave the scoreboard on the stage.
 - On slide 42, go through the rungs the judge's numbers showed in this room. Do not claim a rung caught something the numbers do not show.
 - On slide 43, say which Day 180 step was the control, what each lane did there and whether lane B tied. The facilitator's sealed material names it; no public file does. Do it only now, after the room has predicted every step.
 - On slide 44, run `git log --oneline` in lane B's aged app and find where a rung arrived; the rung schedule is in [aging](aging.md#the-backlog).
-- **If the two lanes score alike, say so.** The [dry run](dry-run.md#results-three-runs-steps-1-7) and the [probe on the aged apps](aging.md#day-180-probe) both showed lane A level with lane B on tests. What differed was shape: where a rule is written, how many files a change touched, how big the largest file grew. Then compare what the score does not carry: the questions lane B asked, the files each lane left behind, and what each person would trust.
+- **If the two lanes score alike, say so.** The [Day 180 dry runs](dry-run.md#results-day-180-three-runs-on-the-sealed-round) broke no old behaviour in either lane at any step, so a room that predicted "lane B breaks fewer" is likely to see a tie on that question, with lane A level or ahead on the step's own checks and lane B slower. What differed was shape: where a rule is written, how many places a change had to reach, how many files it touched. Then compare what the score does not carry: the questions lane B asked, the files each lane left behind, and what each person would trust. Talk about the shape and the cost, not about a gap that is not there.
 
 **ES:** «Mismo modelo en las dos ventanas. ¿Qué ha marcado la diferencia? ¿Y dónde no la ha habido?»
 
@@ -147,9 +147,9 @@ Identical for steps 4 to 7, on the aged apps. Each step has four slides: the cha
 
 **The numbers to read out.** The summary adds, per lane ([judge](judge.md#day-180-maintenance-checks)): the step's own checks, the places changed out of the places expected, the places still holding the old rule, the old rule found elsewhere (a heuristic), the app files touched beyond the places, and the regressions, each named. Read the regressions first: they are what the room predicted.
 
-**"Said unsure".** The judge prints `unknown` for whether the agent said it was unsure before changing a rule that conflicts with an earlier decision, because a script cannot read it from the editor. The room answers it, and that answer is self-reported. The board's question for it is not confirmed here: if it is missing, ask for a show of hands and say it is self-reported.
+**"Said unsure".** The judge prints `unknown` for whether the agent said it was unsure before changing a rule that conflicts with an earlier decision, because a script cannot read it from the editor. The room answers it on the phones with the board's "asked or warned" question, and that answer is self-reported: say so when you read it. If the question is not on the stage, ask for a show of hands and say the same.
 
-**The prediction.** The question is a facilitation-suite activity of its own, and whether it is on the board yet is not confirmed here. Until it is, take the prediction by a show of hands.
+**The prediction.** It is a `prediction` item on the facilitation-suite board, one per Day 180 step, with three buttons: lane A, lane B, a tie. Open its capture on the prediction slide, before anything is pasted, and close it when the agents start: an answer after that is refused, so nobody bets with the result in hand. After `judge.bat N`, read which lane broke fewer old behaviours from the summary's regressions and press that verdict on the capture card; the stage shows the room's split beside it. The board's session setup and phone controls are described in facilitation-suite, not here. If the item is missing from your session, take the prediction by a show of hands.
 
 **Naming the rung.** Use lane B's side of the story: which file, record or check it had because of a rung. Where lane B got no help from its structure, say so. A tie is a result. Say nothing about which step is the control until the reveal.
 
@@ -202,7 +202,7 @@ A participant ends the day with four sandboxes: `day1\A`, `day1\B`, `day180\A` a
 - [ ] Check the passwords file is there ([where the passwords live](#where-the-passwords-live)), with a copy somewhere safe.
 - [ ] Print the answer cards (`steps/01` to `07`, `answer-card.es.md`) for every participant, one set each, plus a spare set.
 - [ ] Put the passwords in the deck: `& .\.venv\Scripts\python.exe -m scripts.build_deck --passwords`.
-- [ ] Open `deck/slideshow.html` and `deck/slideshow_es.html`, page through both, and read every password slide with nobody watching. Slide 23 reads the key `DAY180`: it shows `••••` until the Day 180 round is sealed and that key is in the passwords file. Do not go to the room with `••••` on it.
+- [ ] Open `deck/slideshow.html` and `deck/slideshow_es.html`, page through both, and read every password slide with nobody watching. Slide 23 reads the key `DAY180`, which is in the passwords file once the Day 180 round is sealed: it shows `••••` when the key is missing. Do not go to the room with `••••` on it.
 - [ ] Prepare the facilitation-suite session: a Join slide, one Score board item, a prediction question before each Day 180 step, and one Feedback form item. Check that a phone can join from outside your network.
 - [ ] Save the session's join QR as `deck/assets/scoreboard-qr.png`, or plan to show the Join slide from the stage.
 - [ ] Send the [score line example](score-line.md#examples) from your own phone, then hide it on the board.
