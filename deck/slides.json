@@ -6,23 +6,40 @@
     "illustration": {"es": "Ilustración", "en": "Illustration"}
   },
   "steps": {
-    "kicker": {"es": "Paso {step} de 7", "en": "Step {step} of 7"},
-    "rung": {"es": "Peldaño del carril B: {name}", "en": "Lane B's rung: {name}"},
-    "lane_a": {"es": "Carril A", "en": "Lane A"},
-    "lane_b": {"es": "Carril B", "en": "Lane B"},
-    "paste_a_first": {"es": "Chat nuevo, solo esta vez. Pega `steps/{folder}/prompt-a.es.md` y deja que trabaje.", "en": "A new chat, this once. Paste `steps/{folder}/prompt-a.es.md` and let it run."},
-    "paste_a": {"es": "El mismo chat de siempre. Pega `steps/{folder}/prompt-a.es.md`.", "en": "The same old chat. Paste `steps/{folder}/prompt-a.es.md`."},
-    "paste_b": {"es": "`rung.bat {step}`, léelo un minuto. Chat nuevo: pega `steps/{folder}/prompt-b.es.md`.", "en": "`rung.bat {step}`, read it for a minute. New chat: paste `steps/{folder}/prompt-b.es.md`."},
-    "bug_label": {"es": "Antes de empezar, los dos carriles", "en": "Before you start, both lanes"},
-    "bug_first": {"es": "`bug.bat` reproduce el fallo. ¿Lo veis?", "en": "`bug.bat` replays the bug. Do you see it?"},
-    "password_kicker": {"es": "Paso {step} · minuto 10", "en": "Step {step} · minute 10"},
-    "password_title": {"es": "Parad: toca juzgar", "en": "Stop: time to judge"},
-    "judge_label": {"es": "Esté como esté el agente", "en": "Whatever state the agents are in"},
-    "judge": {"es": "`judge.bat {step}` y pega tu línea de resultado en el móvil.", "en": "`judge.bat {step}`, then paste your score line on your phone."},
-    "rescue_label": {"es": "¿Carril B roto?", "en": "Lane B broken?"},
-    "rescue": {"es": "`rescue.bat {next}` ahora, con esta misma contraseña.", "en": "`rescue.bat {next}` now, with this same password."},
-    "debrief_kicker": {"es": "Paso {step} · puesta en común", "en": "Step {step} · debrief"},
-    "debrief": {"es": "Dos voluntarios: carril A junto a carril B.", "en": "Two volunteers: lane A next to lane B."}
+    "shared": {
+      "lane_a": {"es": "Carril A", "en": "Lane A"},
+      "lane_b": {"es": "Carril B", "en": "Lane B"},
+      "password_title": {"es": "Parad: toca juzgar", "en": "Stop: time to judge"},
+      "judge_label": {"es": "Esté como esté el agente", "en": "Whatever state the agents are in"},
+      "judge": {"es": "`judge.bat {step}` y pega tu línea de resultado en el móvil.", "en": "`judge.bat {step}`, then paste your score line on your phone."}
+    },
+    "day1": {
+      "kicker": {"es": "Día 1 · paso {step}", "en": "Day 1 · step {step}"},
+      "rung": {"es": "Peldaño del carril B: {name}", "en": "Lane B's rung: {name}"},
+      "paste_a_first": {"es": "Chat nuevo, solo esta vez. Pega `steps/{folder}/prompt-a.es.md` y deja que trabaje.", "en": "A new chat, this once. Paste `steps/{folder}/prompt-a.es.md` and let it run."},
+      "paste_a": {"es": "El mismo chat de siempre. Pega `steps/{folder}/prompt-a.es.md`.", "en": "The same old chat. Paste `steps/{folder}/prompt-a.es.md`."},
+      "paste_b": {"es": "`rung.bat {step}`, léelo un minuto. Chat nuevo: pega `steps/{folder}/prompt-b.es.md`.", "en": "`rung.bat {step}`, read it for a minute. New chat: paste `steps/{folder}/prompt-b.es.md`."},
+      "password_kicker": {"es": "Día 1 · paso {step} · minuto 10", "en": "Day 1 · step {step} · minute 10"},
+      "rescue_label": {"es": "¿Carril B roto?", "en": "Lane B broken?"},
+      "rescue": {"es": "`rescue.bat {next}` ahora, con esta misma contraseña.", "en": "`rescue.bat {next}` now, with this same password."},
+      "debrief_kicker": {"es": "Día 1 · paso {step} · puesta en común", "en": "Day 1 · step {step} · debrief"},
+      "debrief": {"es": "Dos voluntarios: carril A junto a carril B.", "en": "Two volunteers: lane A next to lane B."}
+    },
+    "day180": {
+      "kicker": {"es": "Día 180 · paso {step}", "en": "Day 180 · step {step}"},
+      "reset_label": {"es": "Primero, los dos carriles", "en": "First, both lanes"},
+      "reset": {"es": "`reset.bat a` y `reset.bat b`: cada paso parte de la app envejecida.", "en": "`reset.bat a` and `reset.bat b`: every step starts from the aged app."},
+      "paste_a": {"es": "Chat nuevo. Pega `steps/{folder}/prompt-a.es.md` y deja que trabaje.", "en": "A new chat. Paste `steps/{folder}/prompt-a.es.md` and let it run."},
+      "paste_b": {"es": "Chat nuevo. Pega `steps/{folder}/prompt-b.es.md` y contesta su ronda de preguntas con la tarjeta del paso.", "en": "A new chat. Paste `steps/{folder}/prompt-b.es.md` and answer its question round from the step's card."},
+      "predict_kicker": {"es": "Día 180 · paso {step} · apuesta", "en": "Day 180 · step {step} · prediction"},
+      "predict_title": {"es": "Antes de empezar: ¿qué carril romperá menos cosas?", "en": "Before you start: which lane will break fewer old behaviours?"},
+      "predict": {"es": "Contesta en el móvil, antes de pegar nada.", "en": "Answer on your phone before you paste anything."},
+      "predict_label": {"es": "Qué cuenta", "en": "What counts"},
+      "predict_counts": {"es": "Comportamientos antiguos que dejan de funcionar con el cambio. Los nombra el juez.", "en": "Old behaviours that stop working with the change. The judge names them."},
+      "password_kicker": {"es": "Día 180 · paso {step} · minuto 10", "en": "Day 180 · step {step} · minute 10"},
+      "debrief_kicker": {"es": "Día 180 · paso {step} · el resultado", "en": "Day 180 · step {step} · the result"},
+      "debrief": {"es": "Se revela la apuesta de la sala y después los números del juez. ¿Qué peldaño lo detectó?", "en": "Reveal the room's prediction, then the judge's numbers. Which rung caught it?"}
+    }
   },
   "slides": [
     {
@@ -47,77 +64,150 @@
       }
     },
     {
+      "id": "rounds", "kind": "list", "time": "10:00", "image": "rounds.png",
+      "title": {"es": "Dos rondas: Día 1 y Día 180", "en": "Two rounds: Day 1 and Day 180"},
+      "bullets": {
+        "es": ["Día 1: construyes la app desde el principio, en los dos carriles. Tres pasos.", "Después saltamos seis meses.", "Día 180: mantienes una app que ha envejecido en cada carril. Cuatro pasos.", "Antes de cada paso del Día 180 apuestas, en el móvil, qué carril romperá menos cosas."],
+        "en": ["Day 1: you build the app from the start, in both lanes. Three steps.", "Then we jump six months ahead.", "Day 180: you maintain an app that has aged in each lane. Four steps.", "Before every Day 180 step you predict on your phone which lane will break fewer things."]
+      }
+    },
+    {
       "id": "ladder", "kind": "ladder", "time": "10:00", "image": "ladder.png",
-      "title": {"es": "La escalera: un peldaño por paso", "en": "The ladder: one rung per step"}
+      "title": {"es": "La escalera: siete peldaños", "en": "The ladder: seven rungs"},
+      "text": {"es": "Hoy el carril B sube los tres primeros. Los demás llegan más tarde.", "en": "Today lane B climbs the first three. The others come later."}
     },
     {
       "id": "lane-a", "kind": "list", "time": "10:00", "image": "lane-a.png",
       "title": {"es": "Carril A: a ojo", "en": "Lane A: vibes"},
       "bullets": {
-        "es": ["Piloto automático.", "Un solo chat largo todo el día.", "La petición, pegada tal cual.", "Puedes añadir «por favor, escribe código limpio».", "Es vibe coding honesto: así empezamos todos."],
-        "en": ["Autopilot.", "One long chat all day.", "The request, pasted as it is.", "You may add \"please write clean code\".", "Honest vibe coding: it is where we all start."]
+        "es": ["Piloto automático.", "Un solo chat largo en el Día 1.", "La petición, pegada tal cual.", "Puedes añadir «por favor, escribe código limpio».", "Es vibe coding honesto: así empezamos todos."],
+        "en": ["Autopilot.", "One long chat on Day 1.", "The request, pasted as it is.", "You may add \"please write clean code\".", "Honest vibe coding: it is where we all start."]
       }
     },
     {
       "id": "lane-b", "kind": "list", "time": "10:00", "image": "lane-b.png",
       "title": {"es": "Carril B: con estructura", "en": "Lane B: structure"},
       "bullets": {
-        "es": ["Un chat nuevo en cada paso.", "Una pieza de estructura más cada vez.", "El agente puede hacer una ronda de preguntas, y tú contestas.", "Lo que hay que recordar vive en archivos, no en el chat."],
-        "en": ["A new chat for every step.", "One more piece of structure each time.", "The agent may ask one round of questions, and you answer.", "What must be remembered lives in files, not in the chat."]
+        "es": ["Un chat nuevo en cada paso.", "En el Día 1, un peldaño más en cada paso.", "El agente puede hacer una ronda de preguntas, y tú contestas.", "Lo que hay que recordar vive en archivos, no en el chat."],
+        "en": ["A new chat for every step.", "On Day 1, one more rung at every step.", "The agent may ask one round of questions, and you answer.", "What must be remembered lives in files, not in the chat."]
       }
     },
     {
       "id": "rules", "kind": "list", "time": "10:00", "image": "rules.png",
       "title": {"es": "Las reglas", "en": "The rules"},
       "bullets": {
-        "es": ["El mismo modelo en las dos ventanas: Microsoft AI Code Flash 2.", "En el minuto 10 se juzga, esté como esté.", "Lo que puntúe, puntúa.", "El carril B se puede rescatar. El carril A, nunca."],
-        "en": ["The same model in both windows: Microsoft AI Code Flash 2.", "At minute 10 everyone judges, whatever state it is in.", "Whatever it scores, it scores.", "Lane B can be rescued. Lane A never."]
+        "es": ["El mismo modelo en las dos ventanas: Microsoft AI Code Flash 2.", "En el minuto 10 se juzga, esté como esté.", "Lo que puntúe, puntúa.", "El carril B se puede rescatar en el Día 1. El carril A, nunca.", "Cada paso del Día 180 vuelve a empezar desde la app envejecida."],
+        "en": ["The same model in both windows: Microsoft AI Code Flash 2.", "At minute 10 everyone judges, whatever state it is in.", "Whatever it scores, it scores.", "On Day 1, lane B can be rescued. Lane A never.", "Every Day 180 step starts again from the aged app."]
       }
     },
     {
       "id": "scoreboard", "kind": "list", "time": "10:00", "image": "scoreboard-qr.png",
       "title": {"es": "El marcador", "en": "The scoreboard"},
       "bullets": {
-        "es": ["Escanea el código QR con el móvil.", "Entra con un apodo.", "Después de cada paso, pega tu línea de resultado."],
-        "en": ["Scan the QR code with your phone.", "Join with a nickname.", "After every step, paste your score line."]
+        "es": ["Escanea el código QR con el móvil.", "Entra con un apodo.", "Después de cada paso, pega tu línea de resultado.", "Antes de cada paso del Día 180, haz tu apuesta."],
+        "en": ["Scan the QR code with your phone.", "Join with a nickname.", "After every step, paste your score line.", "Before every Day 180 step, make your prediction."]
       }
     },
     {
       "id": "setup", "kind": "list", "time": "10:20", "image": "setup.png", "numbered": true,
       "title": {"es": "Preparación", "en": "Setup"},
       "bullets": {
-        "es": ["`git clone https://github.com/ferraroroberto/two-lanes-workshop`", "En la carpeta clonada: `setup.bat`", "Se abren dos ventanas de VS Code. Confía en las carpetas.", "Elige Microsoft AI Code Flash 2 en las dos.", "`judge.bat 0`: los dos carriles dan 3/3."],
-        "en": ["`git clone https://github.com/ferraroroberto/two-lanes-workshop`", "In the cloned folder: `setup.bat`", "Two VS Code windows open. Trust the folders.", "Pick Microsoft AI Code Flash 2 in both.", "`judge.bat 0`: both lanes show 3/3."]
+        "es": ["`git clone https://github.com/ferraroroberto/two-lanes-workshop`", "En la carpeta clonada: `setup.bat`. Se hace una sola vez; después nada necesita la red.", "`open.bat day1`: se abren dos ventanas de VS Code. Confía en las carpetas.", "Elige Microsoft AI Code Flash 2 en las dos.", "`judge.bat 0`: los dos carriles dan 3/3."],
+        "en": ["`git clone https://github.com/ferraroroberto/two-lanes-workshop`", "In the cloned folder: `setup.bat`. Once only; after that nothing needs the network.", "`open.bat day1`: two VS Code windows open. Trust the folders.", "Pick Microsoft AI Code Flash 2 in both.", "`judge.bat 0`: both lanes show 3/3."]
       }
     },
-    {"kind": "steps", "first": 1, "last": 4, "time": "10:35"},
+    {"kind": "steps", "round": "day1", "first": 1, "last": 3, "time": "10:35"},
     {
-      "id": "break", "kind": "title", "time": "11:35", "image": "break.png",
-      "title": {"es": "Pausa", "en": "Break"},
-      "text": {"es": "Volvemos a las 12:05. ¿Carril B roto? `rescue.bat 5`.", "en": "Back at 12:05. Lane B broken? `rescue.bat 5`."}
+      "id": "day1-debrief", "kind": "list", "time": "11:20", "image": "debrief.png",
+      "title": {"es": "El carril B hizo papeleo", "en": "Lane B did paperwork"},
+      "bullets": {
+        "es": ["Las mismas tres peticiones, el mismo modelo.", "Carril B: un mapa del repositorio, una ronda de preguntas, una spec y una orden de verificación.", "Carril A: el código, y poco más.", "¿Cuánto más tardó el carril B? ¿Qué le dio a cambio, hoy?"],
+        "en": ["The same three requests, the same model.", "Lane B: a map of the repo, a question round, a spec and a gate command.", "Lane A: the code, and little else.", "How much longer did lane B take? What did it get in return, today?"]
+      }
     },
-    {"kind": "steps", "first": 5, "last": 7, "time": "12:05"},
     {
-      "id": "final-password", "kind": "password", "time": "12:50", "password": "FINAL",
-      "kicker": {"es": "La revelación", "en": "The reveal"},
-      "title": {"es": "El juicio final", "en": "The final judge"},
+      "id": "fast-forward", "kind": "list", "time": "11:25", "image": "fast-forward.png",
+      "title": {"es": "Han pasado seis meses", "en": "Six months later"},
+      "bullets": {
+        "es": ["Cada carril tiene ahora una app que ha vivido medio año de peticiones de cambio.", "Ya no la construyes: la mantienes.", "Y antes de cada cambio, apuestas qué carril lo aguantará mejor."],
+        "en": ["Each lane now has an app that has lived through half a year of change requests.", "You no longer build it: you maintain it.", "And before every change, you predict which lane will take it better."]
+      }
+    },
+    {
+      "id": "origin", "kind": "list", "time": "11:26", "image": "fast-forward.png",
+      "title": {"es": "De dónde salen las apps envejecidas", "en": "Where the aged apps come from"},
+      "bullets": {
+        "es": ["De una fábrica: un agente real, con el mismo modelo y las mismas peticiones en los dos carriles.", "Carril A, con prompts simples. Carril B, subiendo cada peldaño cuando le tocaba.", "Nadie programó mal el carril A a propósito.", "Cada petición es un commit: `git log --oneline` cuenta cómo llegó cada app hasta aquí."],
+        "en": ["From a factory: a real agent, with the same model and the same requests in both lanes.", "Lane A, with plain prompts. Lane B, climbing each rung when its turn came.", "Nobody wrote lane A badly on purpose.", "Every request is a commit: `git log --oneline` tells how each app got here."]
+      }
+    },
+    {
+      "id": "day180-password", "kind": "password", "time": "11:28", "password": "DAY180",
+      "kicker": {"es": "Día 180 · la ronda", "en": "Day 180 · the round"},
+      "title": {"es": "Abre el Día 180", "en": "Open Day 180"},
       "blocks": [
         {
-          "label": {"es": "Los dos carriles, todas las pruebas", "en": "Both lanes, every test"},
-          "text": {"es": "`judge.bat final`", "en": "`judge.bat final`"}
+          "label": {"es": "En la carpeta clonada", "en": "In the cloned folder"},
+          "text": {"es": "`open.bat day180`, con esta contraseña. Termina durante la pausa. Confía en las dos carpetas.", "en": "`open.bat day180`, with this password. It finishes during the break. Trust both folders."}
         }
       ]
     },
     {
-      "id": "reveal", "kind": "list", "time": "12:50", "image": "reveal.png",
+      "id": "break", "kind": "title", "time": "11:35", "image": "break.png",
+      "title": {"es": "Pausa", "en": "Break"},
+      "text": {"es": "Volvemos a las 12:05. ¿El Día 180 no se abre? Dilo ahora.", "en": "Back at 12:05. Day 180 will not open? Say so now."}
+    },
+    {"kind": "steps", "round": "day180", "first": 4, "last": 7, "time": "12:05"},
+    {
+      "id": "reveal", "kind": "list", "time": "13:05", "image": "reveal.png",
       "title": {"es": "Mismo modelo: ¿qué marcó la diferencia?", "en": "Same model: what made the difference?"},
       "bullets": {
-        "es": ["Las pruebas que pasa cada carril.", "El coste: cuántos prompts hizo falta.", "El resumen en lenguaje claro.", "Tres voluntarios leen en voz alta el resumen de su carril A."],
-        "en": ["The tests each lane passes.", "The cost: how many prompts it took.", "The plain-language summary.", "Three volunteers read their lane A summary aloud."]
+        "es": ["Día 1: ¿qué costó la estructura?", "Día 180: ¿dónde se notó?", "¿Y dónde no?", "Tres voluntarios leen en voz alta el resumen de su carril A."],
+        "en": ["Day 1: what did the structure cost?", "Day 180: where did it show?", "And where did it not?", "Three volunteers read their lane A summary aloud."]
       }
     },
     {
-      "id": "your-repo", "kind": "list", "time": "13:10", "image": "your-repo.png", "numbered": true,
+      "id": "reveal-rungs", "kind": "ladder", "time": "13:08", "image": "ladder.png",
+      "title": {"es": "¿Qué peldaño detectó qué?", "en": "Which rung caught what?"},
+      "notes": {
+        "es": [
+          "encontró el sitio, sin copiar la regla.",
+          "una regla que la petición dejaba abierta.",
+          "una conducta antigua rota, antes del juez.",
+          "un estado nuevo en un solo sitio.",
+          "la forma de la app: archivo más grande, funciones largas.",
+          "una petición contra una decisión escrita: ¿avisó de que dudaba?",
+          "un fallo arreglado con la prueba primero, y una lección."
+        ],
+        "en": [
+          "found the right place, no second copy of a rule.",
+          "a request that left a rule open.",
+          "an old behaviour broken, caught before the judge.",
+          "a new status in one place.",
+          "the app's shape: largest file, long functions.",
+          "a request against a recorded decision: did the agent say it was unsure?",
+          "a bug fixed with a failing test first, and a lesson."
+        ]
+      }
+    },
+    {
+      "id": "reveal-control", "kind": "list", "time": "13:12", "image": "reveal.png",
+      "title": {"es": "Un paso era de control", "en": "One step was a control"},
+      "bullets": {
+        "es": ["En uno de los cuatro pasos, ningún peldaño debía ayudar.", "¿Lo acertaste? Pregunta cuál era, y mira qué hizo cada carril.", "Un empate es un resultado: la estructura no gana en todos los cambios."],
+        "en": ["In one of the four steps, no rung was expected to help.", "Did you guess it? Ask which one it was, and look at what each lane did.", "A tie is a result: structure does not win every change."]
+      }
+    },
+    {
+      "id": "reveal-history", "kind": "list", "time": "13:15", "image": "reveal.png",
+      "title": {"es": "El historial de git cuenta cómo llegaron", "en": "The git history tells how they got here"},
+      "bullets": {
+        "es": ["En `day180\\A` y en `day180\\B`: `git log --oneline`.", "Un commit por petición, con el título de la petición.", "En el carril B, mira dónde entró cada peldaño.", "La etiqueta `day-30` marca cómo era la app a los 30 días."],
+        "en": ["In `day180\\A` and in `day180\\B`: `git log --oneline`.", "One commit per request, titled with the request.", "In lane B, look for where each rung came in.", "The `day-30` tag marks the app as it was after 30 days."]
+      }
+    },
+    {
+      "id": "your-repo", "kind": "list", "time": "13:20", "image": "your-repo.png", "numbered": true,
       "title": {"es": "Tu repositorio", "en": "Your repo"},
       "bullets": {
         "es": ["Abre uno de tus propios repositorios.", "Peldaño 1: un archivo de instrucciones. Plantilla: `steps/01/rung`.", "Peldaño 3: una sola orden de verificación. Plantilla: `steps/03/rung`.", "En parejas: compartid un aprendizaje."],
@@ -125,7 +215,7 @@
       }
     },
     {
-      "id": "close", "kind": "list", "time": "13:40", "image": "qa.png",
+      "id": "close", "kind": "list", "time": "13:45", "image": "qa.png",
       "title": {"es": "Preguntas y encuesta", "en": "Q&A and survey"},
       "bullets": {
         "es": ["Preguntas.", "Escanea el código del formulario: tus respuestas son privadas.", "Gracias."],

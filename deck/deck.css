@@ -62,6 +62,10 @@ code {
 .step h1 { margin-bottom: 0.35em; }
 .step dt { margin-top: 0.55em; }
 
+/* Seven rungs with a note each. */
+.ladder { font-size: 0.88em; }
+.ladder li { margin-bottom: 0.3em; }
+
 .password .body { text-align: center; }
 .password .kicker { justify-content: center; }
 

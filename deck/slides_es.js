@@ -41,11 +41,25 @@ window.DECK = {
       ]
     },
     {
+      "id": "rounds",
+      "kind": "list",
+      "time": "10:00",
+      "image": "rounds.png",
+      "title": "Dos rondas: Día 1 y Día 180",
+      "bullets": [
+        "Día 1: construyes la app desde el principio, en los dos carriles. Tres pasos.",
+        "Después saltamos seis meses.",
+        "Día 180: mantienes una app que ha envejecido en cada carril. Cuatro pasos.",
+        "Antes de cada paso del Día 180 apuestas, en el móvil, qué carril romperá menos cosas."
+      ]
+    },
+    {
       "id": "ladder",
       "kind": "ladder",
       "time": "10:00",
       "image": "ladder.png",
-      "title": "La escalera: un peldaño por paso",
+      "title": "La escalera: siete peldaños",
+      "text": "Hoy el carril B sube los tres primeros. Los demás llegan más tarde.",
       "numbered": true,
       "bullets": [
         "Instrucciones y mapa del repo",
@@ -65,7 +79,7 @@ window.DECK = {
       "title": "Carril A: a ojo",
       "bullets": [
         "Piloto automático.",
-        "Un solo chat largo todo el día.",
+        "Un solo chat largo en el Día 1.",
         "La petición, pegada tal cual.",
         "Puedes añadir «por favor, escribe código limpio».",
         "Es vibe coding honesto: así empezamos todos."
@@ -79,7 +93,7 @@ window.DECK = {
       "title": "Carril B: con estructura",
       "bullets": [
         "Un chat nuevo en cada paso.",
-        "Una pieza de estructura más cada vez.",
+        "En el Día 1, un peldaño más en cada paso.",
         "El agente puede hacer una ronda de preguntas, y tú contestas.",
         "Lo que hay que recordar vive en archivos, no en el chat."
       ]
@@ -94,7 +108,8 @@ window.DECK = {
         "El mismo modelo en las dos ventanas: Microsoft AI Code Flash 2.",
         "En el minuto 10 se juzga, esté como esté.",
         "Lo que puntúe, puntúa.",
-        "El carril B se puede rescatar. El carril A, nunca."
+        "El carril B se puede rescatar en el Día 1. El carril A, nunca.",
+        "Cada paso del Día 180 vuelve a empezar desde la app envejecida."
       ]
     },
     {
@@ -106,7 +121,8 @@ window.DECK = {
       "bullets": [
         "Escanea el código QR con el móvil.",
         "Entra con un apodo.",
-        "Después de cada paso, pega tu línea de resultado."
+        "Después de cada paso, pega tu línea de resultado.",
+        "Antes de cada paso del Día 180, haz tu apuesta."
       ]
     },
     {
@@ -118,8 +134,8 @@ window.DECK = {
       "title": "Preparación",
       "bullets": [
         "`git clone https://github.com/ferraroroberto/two-lanes-workshop`",
-        "En la carpeta clonada: `setup.bat`",
-        "Se abren dos ventanas de VS Code. Confía en las carpetas.",
+        "En la carpeta clonada: `setup.bat`. Se hace una sola vez; después nada necesita la red.",
+        "`open.bat day1`: se abren dos ventanas de VS Code. Confía en las carpetas.",
         "Elige Microsoft AI Code Flash 2 en las dos.",
         "`judge.bat 0`: los dos carriles dan 3/3."
       ]
@@ -128,7 +144,7 @@ window.DECK = {
       "id": "step-01",
       "kind": "step",
       "time": "10:35",
-      "kicker": "Paso 1 de 7",
+      "kicker": "Día 1 · paso 1",
       "title": "Prestar y devolver",
       "text": "Los socios deben poder tomar prestada una herramienta y devolverla. Añade `POST /api/loans` y `POST /api/loans/{id}/return` según este contrato. La página debe mostrar el estado de cada herramienta y un botón para prestar y devolver.",
       "blocks": [
@@ -151,7 +167,7 @@ window.DECK = {
       "id": "password-01",
       "kind": "password",
       "time": "10:45",
-      "kicker": "Paso 1 · minuto 10",
+      "kicker": "Día 1 · paso 1 · minuto 10",
       "title": "Parad: toca juzgar",
       "password": "STEP_1",
       "blocks": [
@@ -169,7 +185,7 @@ window.DECK = {
       "id": "debrief-01",
       "kind": "debrief",
       "time": "10:47",
-      "kicker": "Paso 1 · puesta en común",
+      "kicker": "Día 1 · paso 1 · puesta en común",
       "title": "¿Qué leyó y escribió el carril B antes de su primera línea de código, y cuánto más tardó que el carril A?",
       "text": "Dos voluntarios: carril A junto a carril B.",
       "image": "debrief.png"
@@ -178,7 +194,7 @@ window.DECK = {
       "id": "step-02",
       "kind": "step",
       "time": "10:50",
-      "kicker": "Paso 2 de 7",
+      "kicker": "Día 1 · paso 2",
       "title": "Reservas y lista de espera",
       "text": "Si una herramienta está prestada, un socio puede reservarla y entra en lista de espera. Al devolverla, pasa a reservada para el primero de la lista, y solo esa persona puede llevársela.",
       "blocks": [
@@ -201,7 +217,7 @@ window.DECK = {
       "id": "password-02",
       "kind": "password",
       "time": "11:00",
-      "kicker": "Paso 2 · minuto 10",
+      "kicker": "Día 1 · paso 2 · minuto 10",
       "title": "Parad: toca juzgar",
       "password": "STEP_2",
       "blocks": [
@@ -219,7 +235,7 @@ window.DECK = {
       "id": "debrief-02",
       "kind": "debrief",
       "time": "11:02",
-      "kicker": "Paso 2 · puesta en común",
+      "kicker": "Día 1 · paso 2 · puesta en común",
       "title": "¿Qué pregunta respondió el carril A por ti, en silencio? ¿Valió la ronda sus minutos?",
       "text": "Dos voluntarios: carril A junto a carril B.",
       "image": "debrief.png"
@@ -228,7 +244,7 @@ window.DECK = {
       "id": "step-03",
       "kind": "step",
       "time": "11:05",
-      "kicker": "Paso 3 de 7",
+      "kicker": "Día 1 · paso 3",
       "title": "Vencimientos, retrasos y multas",
       "text": "Los préstamos vencen a los 7 días. Añade un reloj de pruebas (`PUT /api/clock`), marca los préstamos vencidos en la página y calcula multas de 1 € por día, máximo 20 € por préstamo.",
       "blocks": [
@@ -251,17 +267,13 @@ window.DECK = {
       "id": "password-03",
       "kind": "password",
       "time": "11:15",
-      "kicker": "Paso 3 · minuto 10",
+      "kicker": "Día 1 · paso 3 · minuto 10",
       "title": "Parad: toca juzgar",
       "password": "STEP_3",
       "blocks": [
         {
           "label": "Esté como esté el agente",
           "text": "`judge.bat 3` y pega tu línea de resultado en el móvil."
-        },
-        {
-          "label": "¿Carril B roto?",
-          "text": "`rescue.bat 4` ahora, con esta misma contraseña."
         }
       ]
     },
@@ -269,60 +281,62 @@ window.DECK = {
       "id": "debrief-03",
       "kind": "debrief",
       "time": "11:17",
-      "kicker": "Paso 3 · puesta en común",
+      "kicker": "Día 1 · paso 3 · puesta en común",
       "title": "¿Cómo sabes que las multas del carril A están bien? ¿Y qué le costó al carril B saberlo?",
       "text": "Dos voluntarios: carril A junto a carril B.",
       "image": "debrief.png"
     },
     {
-      "id": "step-04",
-      "kind": "step",
+      "id": "day1-debrief",
+      "kind": "list",
       "time": "11:20",
-      "kicker": "Paso 4 de 7",
-      "title": "Daños y reparación",
-      "text": "Al devolver, se puede marcar una herramienta como dañada. Pasa a reparación y vuelve a estar disponible al terminar, o reservada si hay lista de espera. Mientras esté dañada o en reparación no se presta ni se reserva.",
-      "blocks": [
-        {
-          "label": "Peldaño del carril B: Máquina de estados y glosario",
-          "text": "Un solo tipo de estado y un solo vocabulario no dejan sitio para una quinta forma de escribir «prestada»."
-        },
-        {
-          "label": "Carril A",
-          "text": "El mismo chat de siempre. Pega `steps/04/prompt-a.es.md`."
-        },
-        {
-          "label": "Carril B",
-          "text": "`rung.bat 4`, léelo un minuto. Chat nuevo: pega `steps/04/prompt-b.es.md`."
-        }
-      ],
-      "image": "step-04.png"
-    },
-    {
-      "id": "password-04",
-      "kind": "password",
-      "time": "11:30",
-      "kicker": "Paso 4 · minuto 10",
-      "title": "Parad: toca juzgar",
-      "password": "STEP_4",
-      "blocks": [
-        {
-          "label": "Esté como esté el agente",
-          "text": "`judge.bat 4` y pega tu línea de resultado en el móvil."
-        },
-        {
-          "label": "¿Carril B roto?",
-          "text": "`rescue.bat 5` ahora, con esta misma contraseña."
-        }
+      "image": "debrief.png",
+      "title": "El carril B hizo papeleo",
+      "bullets": [
+        "Las mismas tres peticiones, el mismo modelo.",
+        "Carril B: un mapa del repositorio, una ronda de preguntas, una spec y una orden de verificación.",
+        "Carril A: el código, y poco más.",
+        "¿Cuánto más tardó el carril B? ¿Qué le dio a cambio, hoy?"
       ]
     },
     {
-      "id": "debrief-04",
-      "kind": "debrief",
-      "time": "11:32",
-      "kicker": "Paso 4 · puesta en común",
-      "title": "Cuenta cuántas formas de escribir los estados tiene el carril A.",
-      "text": "Dos voluntarios: carril A junto a carril B.",
-      "image": "debrief.png"
+      "id": "fast-forward",
+      "kind": "list",
+      "time": "11:25",
+      "image": "fast-forward.png",
+      "title": "Han pasado seis meses",
+      "bullets": [
+        "Cada carril tiene ahora una app que ha vivido medio año de peticiones de cambio.",
+        "Ya no la construyes: la mantienes.",
+        "Y antes de cada cambio, apuestas qué carril lo aguantará mejor."
+      ]
+    },
+    {
+      "id": "origin",
+      "kind": "list",
+      "time": "11:26",
+      "image": "fast-forward.png",
+      "title": "De dónde salen las apps envejecidas",
+      "bullets": [
+        "De una fábrica: un agente real, con el mismo modelo y las mismas peticiones en los dos carriles.",
+        "Carril A, con prompts simples. Carril B, subiendo cada peldaño cuando le tocaba.",
+        "Nadie programó mal el carril A a propósito.",
+        "Cada petición es un commit: `git log --oneline` cuenta cómo llegó cada app hasta aquí."
+      ]
+    },
+    {
+      "id": "day180-password",
+      "kind": "password",
+      "time": "11:28",
+      "password": "DAY180",
+      "kicker": "Día 180 · la ronda",
+      "title": "Abre el Día 180",
+      "blocks": [
+        {
+          "label": "En la carpeta clonada",
+          "text": "`open.bat day180`, con esta contraseña. Termina durante la pausa. Confía en las dos carpetas."
+        }
+      ]
     },
     {
       "id": "break",
@@ -330,140 +344,230 @@ window.DECK = {
       "time": "11:35",
       "image": "break.png",
       "title": "Pausa",
-      "text": "Volvemos a las 12:05. ¿Carril B roto? `rescue.bat 5`."
+      "text": "Volvemos a las 12:05. ¿El Día 180 no se abre? Dilo ahora."
+    },
+    {
+      "id": "step-04",
+      "kind": "step",
+      "time": "12:05",
+      "kicker": "Día 180 · paso 4",
+      "title": "Daños y reparación",
+      "text": "Al devolver, se puede marcar una herramienta como dañada. Pasa a reparación y vuelve a estar disponible al terminar, o reservada si hay lista de espera. Mientras esté dañada o en reparación no se presta ni se reserva.",
+      "blocks": [
+        {
+          "label": "Carril A",
+          "text": "Chat nuevo. Pega `steps/04/prompt-a.es.md` y deja que trabaje."
+        },
+        {
+          "label": "Carril B",
+          "text": "Chat nuevo. Pega `steps/04/prompt-b.es.md` y contesta su ronda de preguntas con la tarjeta del paso."
+        }
+      ],
+      "image": "step-04.png"
+    },
+    {
+      "id": "predict-04",
+      "kind": "predict",
+      "time": "12:06",
+      "kicker": "Día 180 · paso 4 · apuesta",
+      "title": "Antes de empezar: ¿qué carril romperá menos cosas?",
+      "text": "Contesta en el móvil, antes de pegar nada.",
+      "blocks": [
+        {
+          "label": "Qué cuenta",
+          "text": "Comportamientos antiguos que dejan de funcionar con el cambio. Los nombra el juez."
+        }
+      ],
+      "image": "predict.png"
+    },
+    {
+      "id": "password-04",
+      "kind": "password",
+      "time": "12:15",
+      "kicker": "Día 180 · paso 4 · minuto 10",
+      "title": "Parad: toca juzgar",
+      "password": "STEP_4",
+      "blocks": [
+        {
+          "label": "Esté como esté el agente",
+          "text": "`judge.bat 4` y pega tu línea de resultado en el móvil."
+        }
+      ]
+    },
+    {
+      "id": "debrief-04",
+      "kind": "debrief",
+      "time": "12:17",
+      "kicker": "Día 180 · paso 4 · el resultado",
+      "title": "Cuenta cuántas formas de escribir los estados tiene el carril A.",
+      "text": "Se revela la apuesta de la sala y después los números del juez. ¿Qué peldaño lo detectó?",
+      "image": "debrief.png"
     },
     {
       "id": "step-05",
       "kind": "step",
-      "time": "12:05",
-      "kicker": "Paso 5 de 7",
+      "time": "12:20",
+      "kicker": "Día 180 · paso 5",
       "title": "Tipos de socio y fianzas",
       "text": "Hay dos tipos de socio: Básico (1 préstamo activo) y Plus (3). Las herramientas de más de 100 € exigen una fianza de 20 € a los socios Básicos. Muestra en la página el tipo de socio y la fianza retenida.",
       "blocks": [
         {
-          "label": "Peldaño del carril B: Trinquete",
-          "text": "Un límite que solo puede apretarse obliga a dividir antes de que un archivo se convierta en una bola de nieve."
+          "label": "Primero, los dos carriles",
+          "text": "`reset.bat a` y `reset.bat b`: cada paso parte de la app envejecida."
         },
         {
           "label": "Carril A",
-          "text": "El mismo chat de siempre. Pega `steps/05/prompt-a.es.md`."
+          "text": "Chat nuevo. Pega `steps/05/prompt-a.es.md` y deja que trabaje."
         },
         {
           "label": "Carril B",
-          "text": "`rung.bat 5`, léelo un minuto. Chat nuevo: pega `steps/05/prompt-b.es.md`."
+          "text": "Chat nuevo. Pega `steps/05/prompt-b.es.md` y contesta su ronda de preguntas con la tarjeta del paso."
         }
       ],
       "image": "step-05.png"
     },
     {
+      "id": "predict-05",
+      "kind": "predict",
+      "time": "12:21",
+      "kicker": "Día 180 · paso 5 · apuesta",
+      "title": "Antes de empezar: ¿qué carril romperá menos cosas?",
+      "text": "Contesta en el móvil, antes de pegar nada.",
+      "blocks": [
+        {
+          "label": "Qué cuenta",
+          "text": "Comportamientos antiguos que dejan de funcionar con el cambio. Los nombra el juez."
+        }
+      ],
+      "image": "predict.png"
+    },
+    {
       "id": "password-05",
       "kind": "password",
-      "time": "12:15",
-      "kicker": "Paso 5 · minuto 10",
+      "time": "12:30",
+      "kicker": "Día 180 · paso 5 · minuto 10",
       "title": "Parad: toca juzgar",
       "password": "STEP_5",
       "blocks": [
         {
           "label": "Esté como esté el agente",
           "text": "`judge.bat 5` y pega tu línea de resultado en el móvil."
-        },
-        {
-          "label": "¿Carril B roto?",
-          "text": "`rescue.bat 6` ahora, con esta misma contraseña."
         }
       ]
     },
     {
       "id": "debrief-05",
       "kind": "debrief",
-      "time": "12:17",
-      "kicker": "Paso 5 · puesta en común",
+      "time": "12:32",
+      "kicker": "Día 180 · paso 5 · el resultado",
       "title": "Enseña tu archivo más grande en cada carril.",
-      "text": "Dos voluntarios: carril A junto a carril B.",
+      "text": "Se revela la apuesta de la sala y después los números del juez. ¿Qué peldaño lo detectó?",
       "image": "debrief.png"
     },
     {
       "id": "step-06",
       "kind": "step",
-      "time": "12:20",
-      "kicker": "Paso 6 de 7",
+      "time": "12:35",
+      "kicker": "Día 180 · paso 6",
       "title": "Cambian las normas",
       "text": "Cambio de normas: una reserva lista caduca a las 48 h y pasa al siguiente. La lista de espera ordena primero a los Plus y luego por orden de llegada.",
       "blocks": [
         {
-          "label": "Peldaño del carril B: Registro de decisiones (ADR)",
-          "text": "Una decisión escrita antes de tocar el código deja que un chat nuevo cambie una norma sin romper las de alrededor."
+          "label": "Primero, los dos carriles",
+          "text": "`reset.bat a` y `reset.bat b`: cada paso parte de la app envejecida."
         },
         {
           "label": "Carril A",
-          "text": "El mismo chat de siempre. Pega `steps/06/prompt-a.es.md`."
+          "text": "Chat nuevo. Pega `steps/06/prompt-a.es.md` y deja que trabaje."
         },
         {
           "label": "Carril B",
-          "text": "`rung.bat 6`, léelo un minuto. Chat nuevo: pega `steps/06/prompt-b.es.md`."
+          "text": "Chat nuevo. Pega `steps/06/prompt-b.es.md` y contesta su ronda de preguntas con la tarjeta del paso."
         }
       ],
       "image": "step-06.png"
     },
     {
+      "id": "predict-06",
+      "kind": "predict",
+      "time": "12:36",
+      "kicker": "Día 180 · paso 6 · apuesta",
+      "title": "Antes de empezar: ¿qué carril romperá menos cosas?",
+      "text": "Contesta en el móvil, antes de pegar nada.",
+      "blocks": [
+        {
+          "label": "Qué cuenta",
+          "text": "Comportamientos antiguos que dejan de funcionar con el cambio. Los nombra el juez."
+        }
+      ],
+      "image": "predict.png"
+    },
+    {
       "id": "password-06",
       "kind": "password",
-      "time": "12:30",
-      "kicker": "Paso 6 · minuto 10",
+      "time": "12:45",
+      "kicker": "Día 180 · paso 6 · minuto 10",
       "title": "Parad: toca juzgar",
       "password": "STEP_6",
       "blocks": [
         {
           "label": "Esté como esté el agente",
           "text": "`judge.bat 6` y pega tu línea de resultado en el móvil."
-        },
-        {
-          "label": "¿Carril B roto?",
-          "text": "`rescue.bat 7` ahora, con esta misma contraseña."
         }
       ]
     },
     {
       "id": "debrief-06",
       "kind": "debrief",
-      "time": "12:32",
-      "kicker": "Paso 6 · puesta en común",
+      "time": "12:47",
+      "kicker": "Día 180 · paso 6 · el resultado",
       "title": "¿Qué comportamiento anterior se rompió en el carril A? ¿Lo detectó el juez?",
-      "text": "Dos voluntarios: carril A junto a carril B.",
+      "text": "Se revela la apuesta de la sala y después los números del juez. ¿Qué peldaño lo detectó?",
       "image": "debrief.png"
     },
     {
       "id": "step-07",
       "kind": "step",
-      "time": "12:35",
-      "kicker": "Paso 7 de 7",
+      "time": "12:50",
+      "kicker": "Día 180 · paso 7",
       "title": "Un fallo de verdad",
       "text": "Noa dice: «la tienda de campaña aparece como disponible pero no me deja llevármela». Arréglalo.",
       "blocks": [
         {
-          "label": "Peldaño del carril B: Reproducir antes de arreglar",
-          "text": "Un test que falla demuestra que encontraste el fallo y no solo un síntoma; la lección evita que vuelva."
-        },
-        {
-          "label": "Antes de empezar, los dos carriles",
-          "text": "`bug.bat` reproduce el fallo. ¿Lo veis?"
+          "label": "Primero, los dos carriles",
+          "text": "`reset.bat a` y `reset.bat b`: cada paso parte de la app envejecida."
         },
         {
           "label": "Carril A",
-          "text": "El mismo chat de siempre. Pega `steps/07/prompt-a.es.md`."
+          "text": "Chat nuevo. Pega `steps/07/prompt-a.es.md` y deja que trabaje."
         },
         {
           "label": "Carril B",
-          "text": "`rung.bat 7`, léelo un minuto. Chat nuevo: pega `steps/07/prompt-b.es.md`."
+          "text": "Chat nuevo. Pega `steps/07/prompt-b.es.md` y contesta su ronda de preguntas con la tarjeta del paso."
         }
       ],
       "image": "step-07.png"
     },
     {
+      "id": "predict-07",
+      "kind": "predict",
+      "time": "12:51",
+      "kicker": "Día 180 · paso 7 · apuesta",
+      "title": "Antes de empezar: ¿qué carril romperá menos cosas?",
+      "text": "Contesta en el móvil, antes de pegar nada.",
+      "blocks": [
+        {
+          "label": "Qué cuenta",
+          "text": "Comportamientos antiguos que dejan de funcionar con el cambio. Los nombra el juez."
+        }
+      ],
+      "image": "predict.png"
+    },
+    {
       "id": "password-07",
       "kind": "password",
-      "time": "12:45",
-      "kicker": "Paso 7 · minuto 10",
+      "time": "13:00",
+      "kicker": "Día 180 · paso 7 · minuto 10",
       "title": "Parad: toca juzgar",
       "password": "STEP_7",
       "blocks": [
@@ -476,43 +580,71 @@ window.DECK = {
     {
       "id": "debrief-07",
       "kind": "debrief",
-      "time": "12:47",
-      "kicker": "Paso 7 · puesta en común",
+      "time": "13:02",
+      "kicker": "Día 180 · paso 7 · el resultado",
       "title": "¿El carril A arregló el fallo o el síntoma? ¿Qué lección añadirías?",
-      "text": "Dos voluntarios: carril A junto a carril B.",
+      "text": "Se revela la apuesta de la sala y después los números del juez. ¿Qué peldaño lo detectó?",
       "image": "debrief.png"
-    },
-    {
-      "id": "final-password",
-      "kind": "password",
-      "time": "12:50",
-      "password": "FINAL",
-      "kicker": "La revelación",
-      "title": "El juicio final",
-      "blocks": [
-        {
-          "label": "Los dos carriles, todas las pruebas",
-          "text": "`judge.bat final`"
-        }
-      ]
     },
     {
       "id": "reveal",
       "kind": "list",
-      "time": "12:50",
+      "time": "13:05",
       "image": "reveal.png",
       "title": "Mismo modelo: ¿qué marcó la diferencia?",
       "bullets": [
-        "Las pruebas que pasa cada carril.",
-        "El coste: cuántos prompts hizo falta.",
-        "El resumen en lenguaje claro.",
+        "Día 1: ¿qué costó la estructura?",
+        "Día 180: ¿dónde se notó?",
+        "¿Y dónde no?",
         "Tres voluntarios leen en voz alta el resumen de su carril A."
+      ]
+    },
+    {
+      "id": "reveal-rungs",
+      "kind": "ladder",
+      "time": "13:08",
+      "image": "ladder.png",
+      "title": "¿Qué peldaño detectó qué?",
+      "numbered": true,
+      "bullets": [
+        "Instrucciones y mapa del repo: encontró el sitio, sin copiar la regla.",
+        "Preguntar y luego especificar: una regla que la petición dejaba abierta.",
+        "Una sola orden de verificación: una conducta antigua rota, antes del juez.",
+        "Máquina de estados y glosario: un estado nuevo en un solo sitio.",
+        "Trinquete: la forma de la app: archivo más grande, funciones largas.",
+        "Registro de decisiones (ADR): una petición contra una decisión escrita: ¿avisó de que dudaba?",
+        "Reproducir antes de arreglar: un fallo arreglado con la prueba primero, y una lección."
+      ]
+    },
+    {
+      "id": "reveal-control",
+      "kind": "list",
+      "time": "13:12",
+      "image": "reveal.png",
+      "title": "Un paso era de control",
+      "bullets": [
+        "En uno de los cuatro pasos, ningún peldaño debía ayudar.",
+        "¿Lo acertaste? Pregunta cuál era, y mira qué hizo cada carril.",
+        "Un empate es un resultado: la estructura no gana en todos los cambios."
+      ]
+    },
+    {
+      "id": "reveal-history",
+      "kind": "list",
+      "time": "13:15",
+      "image": "reveal.png",
+      "title": "El historial de git cuenta cómo llegaron",
+      "bullets": [
+        "En `day180\\A` y en `day180\\B`: `git log --oneline`.",
+        "Un commit por petición, con el título de la petición.",
+        "En el carril B, mira dónde entró cada peldaño.",
+        "La etiqueta `day-30` marca cómo era la app a los 30 días."
       ]
     },
     {
       "id": "your-repo",
       "kind": "list",
-      "time": "13:10",
+      "time": "13:20",
       "image": "your-repo.png",
       "numbered": true,
       "title": "Tu repositorio",
@@ -526,7 +658,7 @@ window.DECK = {
     {
       "id": "close",
       "kind": "list",
-      "time": "13:40",
+      "time": "13:45",
       "image": "qa.png",
       "title": "Preguntas y encuesta",
       "bullets": [

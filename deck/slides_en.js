@@ -41,11 +41,25 @@ window.DECK = {
       ]
     },
     {
+      "id": "rounds",
+      "kind": "list",
+      "time": "10:00",
+      "image": "rounds.png",
+      "title": "Two rounds: Day 1 and Day 180",
+      "bullets": [
+        "Day 1: you build the app from the start, in both lanes. Three steps.",
+        "Then we jump six months ahead.",
+        "Day 180: you maintain an app that has aged in each lane. Four steps.",
+        "Before every Day 180 step you predict on your phone which lane will break fewer things."
+      ]
+    },
+    {
       "id": "ladder",
       "kind": "ladder",
       "time": "10:00",
       "image": "ladder.png",
-      "title": "The ladder: one rung per step",
+      "title": "The ladder: seven rungs",
+      "text": "Today lane B climbs the first three. The others come later.",
       "numbered": true,
       "bullets": [
         "Instructions and a layout map",
@@ -65,7 +79,7 @@ window.DECK = {
       "title": "Lane A: vibes",
       "bullets": [
         "Autopilot.",
-        "One long chat all day.",
+        "One long chat on Day 1.",
         "The request, pasted as it is.",
         "You may add \"please write clean code\".",
         "Honest vibe coding: it is where we all start."
@@ -79,7 +93,7 @@ window.DECK = {
       "title": "Lane B: structure",
       "bullets": [
         "A new chat for every step.",
-        "One more piece of structure each time.",
+        "On Day 1, one more rung at every step.",
         "The agent may ask one round of questions, and you answer.",
         "What must be remembered lives in files, not in the chat."
       ]
@@ -94,7 +108,8 @@ window.DECK = {
         "The same model in both windows: Microsoft AI Code Flash 2.",
         "At minute 10 everyone judges, whatever state it is in.",
         "Whatever it scores, it scores.",
-        "Lane B can be rescued. Lane A never."
+        "On Day 1, lane B can be rescued. Lane A never.",
+        "Every Day 180 step starts again from the aged app."
       ]
     },
     {
@@ -106,7 +121,8 @@ window.DECK = {
       "bullets": [
         "Scan the QR code with your phone.",
         "Join with a nickname.",
-        "After every step, paste your score line."
+        "After every step, paste your score line.",
+        "Before every Day 180 step, make your prediction."
       ]
     },
     {
@@ -118,8 +134,8 @@ window.DECK = {
       "title": "Setup",
       "bullets": [
         "`git clone https://github.com/ferraroroberto/two-lanes-workshop`",
-        "In the cloned folder: `setup.bat`",
-        "Two VS Code windows open. Trust the folders.",
+        "In the cloned folder: `setup.bat`. Once only; after that nothing needs the network.",
+        "`open.bat day1`: two VS Code windows open. Trust the folders.",
         "Pick Microsoft AI Code Flash 2 in both.",
         "`judge.bat 0`: both lanes show 3/3."
       ]
@@ -128,7 +144,7 @@ window.DECK = {
       "id": "step-01",
       "kind": "step",
       "time": "10:35",
-      "kicker": "Step 1 of 7",
+      "kicker": "Day 1 · step 1",
       "title": "Borrow and return",
       "text": "Members must be able to borrow a tool and return it. Add `POST /api/loans` and `POST /api/loans/{id}/return` as this contract says. The page must show each tool's status and a button to borrow and to return.",
       "blocks": [
@@ -151,7 +167,7 @@ window.DECK = {
       "id": "password-01",
       "kind": "password",
       "time": "10:45",
-      "kicker": "Step 1 · minute 10",
+      "kicker": "Day 1 · step 1 · minute 10",
       "title": "Stop: time to judge",
       "password": "STEP_1",
       "blocks": [
@@ -169,7 +185,7 @@ window.DECK = {
       "id": "debrief-01",
       "kind": "debrief",
       "time": "10:47",
-      "kicker": "Step 1 · debrief",
+      "kicker": "Day 1 · step 1 · debrief",
       "title": "What did lane B read and write before its first line of code, and how much longer did it take than lane A?",
       "text": "Two volunteers: lane A next to lane B.",
       "image": "debrief.png"
@@ -178,7 +194,7 @@ window.DECK = {
       "id": "step-02",
       "kind": "step",
       "time": "10:50",
-      "kicker": "Step 2 of 7",
+      "kicker": "Day 1 · step 2",
       "title": "Reservations and waitlist",
       "text": "If a tool is on loan, a member can reserve it and joins its waitlist. When it is returned, it becomes reserved for the first member in the waitlist, and only that person can take it.",
       "blocks": [
@@ -201,7 +217,7 @@ window.DECK = {
       "id": "password-02",
       "kind": "password",
       "time": "11:00",
-      "kicker": "Step 2 · minute 10",
+      "kicker": "Day 1 · step 2 · minute 10",
       "title": "Stop: time to judge",
       "password": "STEP_2",
       "blocks": [
@@ -219,7 +235,7 @@ window.DECK = {
       "id": "debrief-02",
       "kind": "debrief",
       "time": "11:02",
-      "kicker": "Step 2 · debrief",
+      "kicker": "Day 1 · step 2 · debrief",
       "title": "Which question did lane A silently answer for you? Was the round worth its minutes?",
       "text": "Two volunteers: lane A next to lane B.",
       "image": "debrief.png"
@@ -228,7 +244,7 @@ window.DECK = {
       "id": "step-03",
       "kind": "step",
       "time": "11:05",
-      "kicker": "Step 3 of 7",
+      "kicker": "Day 1 · step 3",
       "title": "Due dates, overdue and fees",
       "text": "Loans fall due after 7 days. Add a test clock (`PUT /api/clock`), mark overdue loans on the page, and charge fees of €1 a day, at most €20 per loan.",
       "blocks": [
@@ -251,17 +267,13 @@ window.DECK = {
       "id": "password-03",
       "kind": "password",
       "time": "11:15",
-      "kicker": "Step 3 · minute 10",
+      "kicker": "Day 1 · step 3 · minute 10",
       "title": "Stop: time to judge",
       "password": "STEP_3",
       "blocks": [
         {
           "label": "Whatever state the agents are in",
           "text": "`judge.bat 3`, then paste your score line on your phone."
-        },
-        {
-          "label": "Lane B broken?",
-          "text": "`rescue.bat 4` now, with this same password."
         }
       ]
     },
@@ -269,60 +281,62 @@ window.DECK = {
       "id": "debrief-03",
       "kind": "debrief",
       "time": "11:17",
-      "kicker": "Step 3 · debrief",
+      "kicker": "Day 1 · step 3 · debrief",
       "title": "How do you know lane A's fees are right? And what did it cost lane B to know?",
       "text": "Two volunteers: lane A next to lane B.",
       "image": "debrief.png"
     },
     {
-      "id": "step-04",
-      "kind": "step",
+      "id": "day1-debrief",
+      "kind": "list",
       "time": "11:20",
-      "kicker": "Step 4 of 7",
-      "title": "Damage and repair",
-      "text": "On return, a tool can be marked as damaged. It goes to repair and is available again when the repair is done, or reserved if there is a waitlist. While it is damaged or under repair, it can be neither borrowed nor reserved.",
-      "blocks": [
-        {
-          "label": "Lane B's rung: State machine and glossary",
-          "text": "One status type and one set of words leave no room for a fifth way to spell \"on loan\"."
-        },
-        {
-          "label": "Lane A",
-          "text": "The same old chat. Paste `steps/04/prompt-a.es.md`."
-        },
-        {
-          "label": "Lane B",
-          "text": "`rung.bat 4`, read it for a minute. New chat: paste `steps/04/prompt-b.es.md`."
-        }
-      ],
-      "image": "step-04.png"
-    },
-    {
-      "id": "password-04",
-      "kind": "password",
-      "time": "11:30",
-      "kicker": "Step 4 · minute 10",
-      "title": "Stop: time to judge",
-      "password": "STEP_4",
-      "blocks": [
-        {
-          "label": "Whatever state the agents are in",
-          "text": "`judge.bat 4`, then paste your score line on your phone."
-        },
-        {
-          "label": "Lane B broken?",
-          "text": "`rescue.bat 5` now, with this same password."
-        }
+      "image": "debrief.png",
+      "title": "Lane B did paperwork",
+      "bullets": [
+        "The same three requests, the same model.",
+        "Lane B: a map of the repo, a question round, a spec and a gate command.",
+        "Lane A: the code, and little else.",
+        "How much longer did lane B take? What did it get in return, today?"
       ]
     },
     {
-      "id": "debrief-04",
-      "kind": "debrief",
-      "time": "11:32",
-      "kicker": "Step 4 · debrief",
-      "title": "Count the status spellings in lane A.",
-      "text": "Two volunteers: lane A next to lane B.",
-      "image": "debrief.png"
+      "id": "fast-forward",
+      "kind": "list",
+      "time": "11:25",
+      "image": "fast-forward.png",
+      "title": "Six months later",
+      "bullets": [
+        "Each lane now has an app that has lived through half a year of change requests.",
+        "You no longer build it: you maintain it.",
+        "And before every change, you predict which lane will take it better."
+      ]
+    },
+    {
+      "id": "origin",
+      "kind": "list",
+      "time": "11:26",
+      "image": "fast-forward.png",
+      "title": "Where the aged apps come from",
+      "bullets": [
+        "From a factory: a real agent, with the same model and the same requests in both lanes.",
+        "Lane A, with plain prompts. Lane B, climbing each rung when its turn came.",
+        "Nobody wrote lane A badly on purpose.",
+        "Every request is a commit: `git log --oneline` tells how each app got here."
+      ]
+    },
+    {
+      "id": "day180-password",
+      "kind": "password",
+      "time": "11:28",
+      "password": "DAY180",
+      "kicker": "Day 180 · the round",
+      "title": "Open Day 180",
+      "blocks": [
+        {
+          "label": "In the cloned folder",
+          "text": "`open.bat day180`, with this password. It finishes during the break. Trust both folders."
+        }
+      ]
     },
     {
       "id": "break",
@@ -330,140 +344,230 @@ window.DECK = {
       "time": "11:35",
       "image": "break.png",
       "title": "Break",
-      "text": "Back at 12:05. Lane B broken? `rescue.bat 5`."
+      "text": "Back at 12:05. Day 180 will not open? Say so now."
+    },
+    {
+      "id": "step-04",
+      "kind": "step",
+      "time": "12:05",
+      "kicker": "Day 180 · step 4",
+      "title": "Damage and repair",
+      "text": "On return, a tool can be marked as damaged. It goes to repair and is available again when the repair is done, or reserved if there is a waitlist. While it is damaged or under repair, it can be neither borrowed nor reserved.",
+      "blocks": [
+        {
+          "label": "Lane A",
+          "text": "A new chat. Paste `steps/04/prompt-a.es.md` and let it run."
+        },
+        {
+          "label": "Lane B",
+          "text": "A new chat. Paste `steps/04/prompt-b.es.md` and answer its question round from the step's card."
+        }
+      ],
+      "image": "step-04.png"
+    },
+    {
+      "id": "predict-04",
+      "kind": "predict",
+      "time": "12:06",
+      "kicker": "Day 180 · step 4 · prediction",
+      "title": "Before you start: which lane will break fewer old behaviours?",
+      "text": "Answer on your phone before you paste anything.",
+      "blocks": [
+        {
+          "label": "What counts",
+          "text": "Old behaviours that stop working with the change. The judge names them."
+        }
+      ],
+      "image": "predict.png"
+    },
+    {
+      "id": "password-04",
+      "kind": "password",
+      "time": "12:15",
+      "kicker": "Day 180 · step 4 · minute 10",
+      "title": "Stop: time to judge",
+      "password": "STEP_4",
+      "blocks": [
+        {
+          "label": "Whatever state the agents are in",
+          "text": "`judge.bat 4`, then paste your score line on your phone."
+        }
+      ]
+    },
+    {
+      "id": "debrief-04",
+      "kind": "debrief",
+      "time": "12:17",
+      "kicker": "Day 180 · step 4 · the result",
+      "title": "Count the status spellings in lane A.",
+      "text": "Reveal the room's prediction, then the judge's numbers. Which rung caught it?",
+      "image": "debrief.png"
     },
     {
       "id": "step-05",
       "kind": "step",
-      "time": "12:05",
-      "kicker": "Step 5 of 7",
+      "time": "12:20",
+      "kicker": "Day 180 · step 5",
       "title": "Member tiers and deposits",
       "text": "There are two member tiers: Basic (1 active loan) and Plus (3). Tools worth more than €100 need a €20 deposit from Basic members. Show each member's tier and the deposit held on the page.",
       "blocks": [
         {
-          "label": "Lane B's rung: Ratchet",
-          "text": "A limit that can only tighten forces a split before a file snowballs."
+          "label": "First, both lanes",
+          "text": "`reset.bat a` and `reset.bat b`: every step starts from the aged app."
         },
         {
           "label": "Lane A",
-          "text": "The same old chat. Paste `steps/05/prompt-a.es.md`."
+          "text": "A new chat. Paste `steps/05/prompt-a.es.md` and let it run."
         },
         {
           "label": "Lane B",
-          "text": "`rung.bat 5`, read it for a minute. New chat: paste `steps/05/prompt-b.es.md`."
+          "text": "A new chat. Paste `steps/05/prompt-b.es.md` and answer its question round from the step's card."
         }
       ],
       "image": "step-05.png"
     },
     {
+      "id": "predict-05",
+      "kind": "predict",
+      "time": "12:21",
+      "kicker": "Day 180 · step 5 · prediction",
+      "title": "Before you start: which lane will break fewer old behaviours?",
+      "text": "Answer on your phone before you paste anything.",
+      "blocks": [
+        {
+          "label": "What counts",
+          "text": "Old behaviours that stop working with the change. The judge names them."
+        }
+      ],
+      "image": "predict.png"
+    },
+    {
       "id": "password-05",
       "kind": "password",
-      "time": "12:15",
-      "kicker": "Step 5 · minute 10",
+      "time": "12:30",
+      "kicker": "Day 180 · step 5 · minute 10",
       "title": "Stop: time to judge",
       "password": "STEP_5",
       "blocks": [
         {
           "label": "Whatever state the agents are in",
           "text": "`judge.bat 5`, then paste your score line on your phone."
-        },
-        {
-          "label": "Lane B broken?",
-          "text": "`rescue.bat 6` now, with this same password."
         }
       ]
     },
     {
       "id": "debrief-05",
       "kind": "debrief",
-      "time": "12:17",
-      "kicker": "Step 5 · debrief",
+      "time": "12:32",
+      "kicker": "Day 180 · step 5 · the result",
       "title": "Show your largest file in each lane.",
-      "text": "Two volunteers: lane A next to lane B.",
+      "text": "Reveal the room's prediction, then the judge's numbers. Which rung caught it?",
       "image": "debrief.png"
     },
     {
       "id": "step-06",
       "kind": "step",
-      "time": "12:20",
-      "kicker": "Step 6 of 7",
+      "time": "12:35",
+      "kicker": "Day 180 · step 6",
       "title": "The rules change",
       "text": "A rule change: a ready reservation expires after 48 h and passes to the next member. The waitlist puts Plus members first, then first come, first served.",
       "blocks": [
         {
-          "label": "Lane B's rung: Decision record (ADR)",
-          "text": "A decision written down before the code lets a fresh chat change one rule without breaking the ones around it."
+          "label": "First, both lanes",
+          "text": "`reset.bat a` and `reset.bat b`: every step starts from the aged app."
         },
         {
           "label": "Lane A",
-          "text": "The same old chat. Paste `steps/06/prompt-a.es.md`."
+          "text": "A new chat. Paste `steps/06/prompt-a.es.md` and let it run."
         },
         {
           "label": "Lane B",
-          "text": "`rung.bat 6`, read it for a minute. New chat: paste `steps/06/prompt-b.es.md`."
+          "text": "A new chat. Paste `steps/06/prompt-b.es.md` and answer its question round from the step's card."
         }
       ],
       "image": "step-06.png"
     },
     {
+      "id": "predict-06",
+      "kind": "predict",
+      "time": "12:36",
+      "kicker": "Day 180 · step 6 · prediction",
+      "title": "Before you start: which lane will break fewer old behaviours?",
+      "text": "Answer on your phone before you paste anything.",
+      "blocks": [
+        {
+          "label": "What counts",
+          "text": "Old behaviours that stop working with the change. The judge names them."
+        }
+      ],
+      "image": "predict.png"
+    },
+    {
       "id": "password-06",
       "kind": "password",
-      "time": "12:30",
-      "kicker": "Step 6 · minute 10",
+      "time": "12:45",
+      "kicker": "Day 180 · step 6 · minute 10",
       "title": "Stop: time to judge",
       "password": "STEP_6",
       "blocks": [
         {
           "label": "Whatever state the agents are in",
           "text": "`judge.bat 6`, then paste your score line on your phone."
-        },
-        {
-          "label": "Lane B broken?",
-          "text": "`rescue.bat 7` now, with this same password."
         }
       ]
     },
     {
       "id": "debrief-06",
       "kind": "debrief",
-      "time": "12:32",
-      "kicker": "Step 6 · debrief",
+      "time": "12:47",
+      "kicker": "Day 180 · step 6 · the result",
       "title": "Which old behaviour broke in lane A? Did the judge catch it?",
-      "text": "Two volunteers: lane A next to lane B.",
+      "text": "Reveal the room's prediction, then the judge's numbers. Which rung caught it?",
       "image": "debrief.png"
     },
     {
       "id": "step-07",
       "kind": "step",
-      "time": "12:35",
-      "kicker": "Step 7 of 7",
+      "time": "12:50",
+      "kicker": "Day 180 · step 7",
       "title": "A bug from the field",
       "text": "Noa says: \"the family tent shows as available, but it won't let me take it\". Fix it.",
       "blocks": [
         {
-          "label": "Lane B's rung: Reproduce first, then fix",
-          "text": "A failing test proves you found the bug, not just a symptom, and the lesson keeps it from coming back."
-        },
-        {
-          "label": "Before you start, both lanes",
-          "text": "`bug.bat` replays the bug. Do you see it?"
+          "label": "First, both lanes",
+          "text": "`reset.bat a` and `reset.bat b`: every step starts from the aged app."
         },
         {
           "label": "Lane A",
-          "text": "The same old chat. Paste `steps/07/prompt-a.es.md`."
+          "text": "A new chat. Paste `steps/07/prompt-a.es.md` and let it run."
         },
         {
           "label": "Lane B",
-          "text": "`rung.bat 7`, read it for a minute. New chat: paste `steps/07/prompt-b.es.md`."
+          "text": "A new chat. Paste `steps/07/prompt-b.es.md` and answer its question round from the step's card."
         }
       ],
       "image": "step-07.png"
     },
     {
+      "id": "predict-07",
+      "kind": "predict",
+      "time": "12:51",
+      "kicker": "Day 180 · step 7 · prediction",
+      "title": "Before you start: which lane will break fewer old behaviours?",
+      "text": "Answer on your phone before you paste anything.",
+      "blocks": [
+        {
+          "label": "What counts",
+          "text": "Old behaviours that stop working with the change. The judge names them."
+        }
+      ],
+      "image": "predict.png"
+    },
+    {
       "id": "password-07",
       "kind": "password",
-      "time": "12:45",
-      "kicker": "Step 7 · minute 10",
+      "time": "13:00",
+      "kicker": "Day 180 · step 7 · minute 10",
       "title": "Stop: time to judge",
       "password": "STEP_7",
       "blocks": [
@@ -476,43 +580,71 @@ window.DECK = {
     {
       "id": "debrief-07",
       "kind": "debrief",
-      "time": "12:47",
-      "kicker": "Step 7 · debrief",
+      "time": "13:02",
+      "kicker": "Day 180 · step 7 · the result",
       "title": "Did lane A fix the bug, or the symptom? What lesson would you add?",
-      "text": "Two volunteers: lane A next to lane B.",
+      "text": "Reveal the room's prediction, then the judge's numbers. Which rung caught it?",
       "image": "debrief.png"
-    },
-    {
-      "id": "final-password",
-      "kind": "password",
-      "time": "12:50",
-      "password": "FINAL",
-      "kicker": "The reveal",
-      "title": "The final judge",
-      "blocks": [
-        {
-          "label": "Both lanes, every test",
-          "text": "`judge.bat final`"
-        }
-      ]
     },
     {
       "id": "reveal",
       "kind": "list",
-      "time": "12:50",
+      "time": "13:05",
       "image": "reveal.png",
       "title": "Same model: what made the difference?",
       "bullets": [
-        "The tests each lane passes.",
-        "The cost: how many prompts it took.",
-        "The plain-language summary.",
+        "Day 1: what did the structure cost?",
+        "Day 180: where did it show?",
+        "And where did it not?",
         "Three volunteers read their lane A summary aloud."
+      ]
+    },
+    {
+      "id": "reveal-rungs",
+      "kind": "ladder",
+      "time": "13:08",
+      "image": "ladder.png",
+      "title": "Which rung caught what?",
+      "numbered": true,
+      "bullets": [
+        "Instructions and a layout map: found the right place, no second copy of a rule.",
+        "Grill, then spec: a request that left a rule open.",
+        "One gate command: an old behaviour broken, caught before the judge.",
+        "State machine and glossary: a new status in one place.",
+        "Ratchet: the app's shape: largest file, long functions.",
+        "Decision record (ADR): a request against a recorded decision: did the agent say it was unsure?",
+        "Reproduce first, then fix: a bug fixed with a failing test first, and a lesson."
+      ]
+    },
+    {
+      "id": "reveal-control",
+      "kind": "list",
+      "time": "13:12",
+      "image": "reveal.png",
+      "title": "One step was a control",
+      "bullets": [
+        "In one of the four steps, no rung was expected to help.",
+        "Did you guess it? Ask which one it was, and look at what each lane did.",
+        "A tie is a result: structure does not win every change."
+      ]
+    },
+    {
+      "id": "reveal-history",
+      "kind": "list",
+      "time": "13:15",
+      "image": "reveal.png",
+      "title": "The git history tells how they got here",
+      "bullets": [
+        "In `day180\\A` and in `day180\\B`: `git log --oneline`.",
+        "One commit per request, titled with the request.",
+        "In lane B, look for where each rung came in.",
+        "The `day-30` tag marks the app as it was after 30 days."
       ]
     },
     {
       "id": "your-repo",
       "kind": "list",
-      "time": "13:10",
+      "time": "13:20",
       "image": "your-repo.png",
       "numbered": true,
       "title": "Your repo",
@@ -526,7 +658,7 @@ window.DECK = {
     {
       "id": "close",
       "kind": "list",
-      "time": "13:40",
+      "time": "13:45",
       "image": "qa.png",
       "title": "Q&A and survey",
       "bullets": [
