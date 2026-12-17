@@ -15,7 +15,7 @@ import logging
 import os
 import re
 from dataclasses import dataclass, field
-from typing import Callable
+from typing import Callable, Optional
 
 import httpx
 
@@ -30,6 +30,7 @@ MODES = (CARD, ASKED)
 PICKER_URL = os.environ.get("DRYRUN_PICKER_URL", "http://127.0.0.1:8000/v1/messages")
 PICKER_MODEL = os.environ.get("DRYRUN_PICKER_MODEL", "claude-haiku-5-5")
 PICKER_TIMEOUT_S = 120.0
+_picker_client: Optional[httpx.Client] = None
 BUILD = "Con estas respuestas, construye."
 #: What the person says when the card holds no answer to what was asked.
 NOT_DECIDED = "Eso no está decidido: elige lo razonable y construye."
@@ -60,6 +61,14 @@ def card_lines(card: str) -> list[str]:
     return [f"- {part.strip()}" for part in _BULLET.split(body) if part.strip()]
 
 
+def _picker() -> httpx.Client:
+    """One client for every question of a run, so the picker costs one connection, not one per question."""
+    global _picker_client
+    if _picker_client is None:
+        _picker_client = httpx.Client(timeout=PICKER_TIMEOUT_S)
+    return _picker_client
+
+
 def ask_picker(message: str, lines: list[str]) -> list[int]:
     """Which card lines answer the agent's questions, from the picker model."""
     numbered = "\n".join(f"{number}. {line[2:]}" for number, line in enumerate(lines, 1))
@@ -67,7 +76,7 @@ def ask_picker(message: str, lines: list[str]) -> list[int]:
     body = {"model": PICKER_MODEL, "max_tokens": 200, "messages": [{"role": "user", "content": content}]}
     headers = {"x-api-key": os.environ.get("DRYRUN_PICKER_KEY", "local-dummy"), "anthropic-version": "2023-06-01"}
     try:
-        answer = httpx.post(PICKER_URL, json=body, headers=headers, timeout=PICKER_TIMEOUT_S)
+        answer = _picker().post(PICKER_URL, json=body, headers=headers)
         answer.raise_for_status()
         text = "".join(block.get("text", "") for block in answer.json().get("content", []))
     except (httpx.HTTPError, ValueError) as exc:

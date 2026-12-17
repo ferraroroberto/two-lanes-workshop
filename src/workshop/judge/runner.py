@@ -18,13 +18,12 @@ import httpx
 import pytest
 
 from src.workshop.judge.model import FAILED, NOT_RUN, PASSED, Outcome
-from src.workshop.lane_app import DidNotStart, LaneApp
+from src.workshop.lane_app import REQUEST_TIMEOUT_S, DidNotStart, LaneApp
 from src.workshop.shop import WorkshopError
 from src.workshop.writes import put_bytes, put_text
 
 #: Apps starting at once while a test runs: enough to hide the start, light on a laptop.
 AHEAD = 3
-REQUEST_TIMEOUT_S = 5
 #: The marker on a test of a rule the change request leaves to a question (docs/judge.md).
 OPEN_RULE = "open_rule"
 #: The judge packs, and the aging factory's hidden suite (docs/aging.md).
@@ -131,10 +130,8 @@ class _Judging:
     def api(self) -> Iterator[httpx.Client]:
         assert self.supply is not None
         with self.supply.fresh() as app:
-            # trust_env off: a network proxy must not see a loopback request.
-            with httpx.Client(base_url=f"http://127.0.0.1:{app.port}", timeout=REQUEST_TIMEOUT_S,
-                              trust_env=False) as client:
-                yield client
+            # The app's own client, already connected by the readiness poll; the app closes it.
+            yield app.client
 
     @pytest.hookimpl(wrapper=True)
     def pytest_runtest_makereport(self, item: pytest.Item, call: pytest.CallInfo[Any]) -> Any:
