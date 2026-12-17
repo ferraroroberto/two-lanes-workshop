@@ -150,7 +150,7 @@ Identical for steps 4 to 7, on the aged apps. Each step has four slides: the cha
 
 **"Said unsure".** The judge prints `unknown` for whether the agent said it was unsure before changing a rule that conflicts with an earlier decision, because a script cannot read it from the editor. The room answers it, and that answer is self-reported. The board's question for it is not confirmed here: if it is missing, ask for a show of hands and say it is self-reported.
 
-**The prediction.** The question is filed as facilitation-suite#726, and whether it is on the board yet is not confirmed here. Until it is, take the prediction by a show of hands.
+**The prediction.** The question is a facilitation-suite activity of its own, and whether it is on the board yet is not confirmed here. Until it is, take the prediction by a show of hands.
 
 **Naming the rung.** Use lane B's side of the story: which file, record or check it had because of a rung. Where lane B got no help from its structure, say so. A tie is a result. Say nothing about which step is the control until the reveal.
 
