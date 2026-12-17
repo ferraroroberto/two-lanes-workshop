@@ -23,14 +23,14 @@ function fill(node, text) {
 }
 
 // A slot whose drawing is not in assets/ yet says which file it is waiting for.
-function illustration(name) {
-    const figure = element("figure", "art");
+function illustration(name, wide) {
+    const figure = element("figure", wide ? "art wide" : "art");
     const image = document.createElement("img");
     image.alt = "";
     image.addEventListener("error", () => {
         const empty = element("div", "placeholder");
         empty.append(element("span", "", window.DECK.ui.illustration), element("code", "", `assets/${name}`),
-            element("span", "", "800 × 800"));
+            element("span", "", wide ? "3840 × 2160" : "800 × 800"));
         image.replaceWith(empty);
     });
     image.src = `assets/${name}`;
@@ -66,7 +66,7 @@ function render(slide) {
     if (slide.bullets) body.appendChild(listing(slide));
     if (slide.blocks) body.appendChild(labelled(slide.blocks));
     section.appendChild(body);
-    if (slide.image) section.appendChild(illustration(slide.image));
+    if (slide.image) section.appendChild(illustration(slide.image, slide.wide));
     return section;
 }
 

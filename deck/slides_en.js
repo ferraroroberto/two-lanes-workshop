@@ -161,7 +161,8 @@ window.DECK = {
           "text": "`rung.bat 1`, read it for a minute. New chat: paste `steps/01/prompt-b.es.md`."
         }
       ],
-      "image": "step-01.png"
+      "image": "step-01.png",
+      "wide": true
     },
     {
       "id": "password-01",
@@ -211,7 +212,8 @@ window.DECK = {
           "text": "`rung.bat 2`, read it for a minute. New chat: paste `steps/02/prompt-b.es.md`."
         }
       ],
-      "image": "step-02.png"
+      "image": "step-02.png",
+      "wide": true
     },
     {
       "id": "password-02",
@@ -261,7 +263,8 @@ window.DECK = {
           "text": "`rung.bat 3`, read it for a minute. New chat: paste `steps/03/prompt-b.es.md`."
         }
       ],
-      "image": "step-03.png"
+      "image": "step-03.png",
+      "wide": true
     },
     {
       "id": "password-03",
@@ -304,6 +307,7 @@ window.DECK = {
       "kind": "list",
       "time": "11:25",
       "image": "fast-forward.png",
+      "wide": true,
       "title": "Six months later",
       "bullets": [
         "Each lane now has an app that has lived through half a year of change requests.",
@@ -316,6 +320,7 @@ window.DECK = {
       "kind": "list",
       "time": "11:26",
       "image": "fast-forward.png",
+      "wide": true,
       "title": "Where the aged apps come from",
       "bullets": [
         "From a factory: a real agent, with the same model and the same requests in both lanes.",
@@ -363,7 +368,8 @@ window.DECK = {
           "text": "A new chat. Paste `steps/04/prompt-b.es.md` and answer its question round from the step's card."
         }
       ],
-      "image": "step-04.png"
+      "image": "step-04.png",
+      "wide": true
     },
     {
       "id": "predict-04",
@@ -424,7 +430,8 @@ window.DECK = {
           "text": "A new chat. Paste `steps/05/prompt-b.es.md` and answer its question round from the step's card."
         }
       ],
-      "image": "step-05.png"
+      "image": "step-05.png",
+      "wide": true
     },
     {
       "id": "predict-05",
@@ -485,7 +492,8 @@ window.DECK = {
           "text": "A new chat. Paste `steps/06/prompt-b.es.md` and answer its question round from the step's card."
         }
       ],
-      "image": "step-06.png"
+      "image": "step-06.png",
+      "wide": true
     },
     {
       "id": "predict-06",
@@ -546,7 +554,8 @@ window.DECK = {
           "text": "A new chat. Paste `steps/07/prompt-b.es.md` and answer its question round from the step's card."
         }
       ],
-      "image": "step-07.png"
+      "image": "step-07.png",
+      "wide": true
     },
     {
       "id": "predict-07",

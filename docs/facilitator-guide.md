@@ -233,7 +233,7 @@ A presenter clicker sends Page Up and Page Down. The slide number stays in the a
 
 ### Illustrations
 
-Each slot is a square PNG, 800 × 800, with a transparent background, in `deck/assets/`. A missing file shows a placeholder with its name, so a drawing is added by saving the file; no HTML changes. They are original drawings, each checked for rights before it is committed, because the repo is public.
+Each slot is a PNG in `deck/assets/`. A missing file shows a placeholder with its name, so a drawing is added by saving the file; no HTML changes. They are original drawings, each checked for rights before it is committed, because the repo is public. Most slots are square, 800 × 800, with a transparent background. The eight scene images (`step-01.png` to `step-07.png` and `fast-forward.png`) are 16:9, 3840 × 2160, on the deck's warm-pink background, and show the two lanes' crews side by side; the prompt behind each is in `deck/prompts/`.
 
 | File in `deck/assets/` | Slide |
 |---|---|

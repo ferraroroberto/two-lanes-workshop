@@ -1,7 +1,7 @@
 # Step 4: Longer loans for supporters
 
-**Scene.** A rule has changed: a loan to one kind of member now lasts twice as long. The same rule is used in more than one place of the workshop, and every place has to agree.
+**Scene.** One small blue flag marks a rule that has to stay the same everywhere in the workshop.
 
-**Lane A.** The crew chases the rule: small identical tags hang on the desk, the shelves, a drawer and a lamp, and crew members hurry from one to the next with a pencil, one of them still holding up a tag nobody updated.
+**Lane A.** The crew chases the rule: small identical blue flags are stuck on the desk, the shelves, a drawer and a lamp, and crew members hurry from one to the next with a pencil, one of them still holding a flag nobody swapped.
 
-**Lane B.** The crew looks it up: a single map of the workshop shows where the rule lives, one crew member points at that one spot, and the change is made there once.
+**Lane B.** The crew looks it up: one tidy pegboard map of the workshop holds a single blue flag, one crew member points at that one flag, and the change is made there once.

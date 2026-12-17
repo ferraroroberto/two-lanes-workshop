@@ -1,7 +1,7 @@
 # Step 2: Reservations and waitlist
 
-**Scene.** A popular tool is out on loan and several members want it. They line up, and when it comes back it is held for the first in line, and only that person can take it.
+**Scene.** One cordless drill has just been brought back to the desk and several crew members want it.
 
-**Lane A.** The crew guesses: members crowd round the desk with no clear order, one crew member points at someone at random, and the returned tool is already half-way into the wrong hands while another crew member tapes a note to it.
+**Lane A.** The crew guesses: they crowd round the desk in a jumble with no order, two of them pull on the same returned drill, and tape and a ladder are piling up beside them.
 
-**Lane B.** The crew asked first and wrote it down: members stand in a tidy line, a drawn-up plan of the queue is pinned beside the desk, and the returned tool sits on a shelf with a ribbon tied to it, waiting for the first in line.
+**Lane B.** The crew asked first and planned it: they stand in a tidy single-file line behind a small rope barrier, and the returned drill sits on a shelf with a ribbon tied round it, waiting for the first in line.

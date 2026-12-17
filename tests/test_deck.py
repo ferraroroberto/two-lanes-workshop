@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import struct
 from pathlib import Path
 from typing import Any, Iterator
 
@@ -193,6 +194,21 @@ def test_every_illustration_slot_is_documented() -> None:
     listed = set(re.findall(r"^\| `([\w-]+\.png)` \|", GUIDE.read_text(encoding="utf-8"), re.MULTILINE))
 
     assert named == listed
+
+
+def _png_size(path: Path) -> tuple[int, int]:
+    header = path.read_bytes()[:24]
+    assert header[:8] == bytes([137, 80, 78, 71, 13, 10, 26, 10]), f"{path.name} is not a PNG"
+    return struct.unpack(">II", header[16:24])
+
+
+def test_every_scene_image_is_a_16_9_png_and_its_slide_is_wide_in_both_decks() -> None:
+    scenes = {f"step-0{number}.png" for number in range(1, 8)} | {"fast-forward.png"}
+    for language in build_deck.LANGUAGES:
+        slides = build_deck.deck_slides(CLONE_ROOT, language)
+        assert {slide["image"] for slide in slides if slide.get("wide")} == scenes
+        assert [slide["id"] for slide in slides if slide.get("image") in scenes and not slide.get("wide")] == []
+    assert {name: _png_size(DECK / "assets" / name) for name in scenes} == {name: (3840, 2160) for name in scenes}
 
 
 def test_every_slide_falls_in_its_block_of_the_run_of_show() -> None:

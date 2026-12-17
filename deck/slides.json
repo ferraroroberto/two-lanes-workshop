@@ -126,7 +126,7 @@
       }
     },
     {
-      "id": "fast-forward", "kind": "list", "time": "11:25", "image": "fast-forward.png",
+      "id": "fast-forward", "kind": "list", "time": "11:25", "image": "fast-forward.png", "wide": true,
       "title": {"es": "Han pasado seis meses", "en": "Six months later"},
       "bullets": {
         "es": ["Cada carril tiene ahora una app que ha vivido medio año de peticiones de cambio.", "Ya no la construyes: la mantienes.", "Y antes de cada cambio, apuestas qué carril lo aguantará mejor."],
@@ -134,7 +134,7 @@
       }
     },
     {
-      "id": "origin", "kind": "list", "time": "11:26", "image": "fast-forward.png",
+      "id": "origin", "kind": "list", "time": "11:26", "image": "fast-forward.png", "wide": true,
       "title": {"es": "De dónde salen las apps envejecidas", "en": "Where the aged apps come from"},
       "bullets": {
         "es": ["De una fábrica: un agente real, con el mismo modelo y las mismas peticiones en los dos carriles.", "Carril A, con prompts simples. Carril B, subiendo cada peldaño cuando le tocaba.", "Nadie programó mal el carril A a propósito.", "Cada petición es un commit: `git log --oneline` cuenta cómo llegó cada app hasta aquí."],
