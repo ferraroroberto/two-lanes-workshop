@@ -65,10 +65,10 @@ window.DECK = {
         "Instructions and a layout map",
         "Grill, then spec",
         "One gate command",
+        "Instructions and a layout map",
         "State machine and glossary",
-        "Ratchet",
-        "Decision record (ADR)",
-        "Reproduce first, then fix"
+        "Reproduce first, then fix",
+        "One gate command"
       ]
     },
     {
@@ -351,8 +351,8 @@ window.DECK = {
       "kind": "step",
       "time": "12:05",
       "kicker": "Day 180 · step 4",
-      "title": "Damage and repair",
-      "text": "On return, a tool can be marked as damaged. It goes to repair and is available again when the repair is done, or reserved if there is a waitlist. While it is damaged or under repair, it can be neither borrowed nor reserved.",
+      "title": "Longer loans for supporters",
+      "text": "Supporter members asked for longer loans, and the board has agreed: a loan to a `supporter` member now runs 14 days. A `basic` member's stays at 7.",
       "blocks": [
         {
           "label": "Lane A",
@@ -399,7 +399,7 @@ window.DECK = {
       "kind": "debrief",
       "time": "12:17",
       "kicker": "Day 180 · step 4 · the result",
-      "title": "Count the status spellings in lane A.",
+      "title": "How many places did each lane have to touch? Is any still at 7 days?",
       "text": "Reveal the room's prediction, then the judge's numbers. Which rung caught it?",
       "image": "debrief.png"
     },
@@ -408,8 +408,8 @@ window.DECK = {
       "kind": "step",
       "time": "12:20",
       "kicker": "Day 180 · step 5",
-      "title": "Member tiers and deposits",
-      "text": "There are two member tiers: Basic (1 active loan) and Plus (3). Tools worth more than €100 need a €20 deposit from Basic members. Show each member's tier and the deposit held on the page.",
+      "title": "Lost tools",
+      "text": "A member says they have lost the pressure washer. Let the desk mark a tool on loan as lost.",
       "blocks": [
         {
           "label": "First, both lanes",
@@ -460,7 +460,7 @@ window.DECK = {
       "kind": "debrief",
       "time": "12:32",
       "kicker": "Day 180 · step 5 · the result",
-      "title": "Show your largest file in each lane.",
+      "title": "In how many places does each lane spell `lost`? How many lists of every status are there?",
       "text": "Reveal the room's prediction, then the judge's numbers. Which rung caught it?",
       "image": "debrief.png"
     },
@@ -469,8 +469,8 @@ window.DECK = {
       "kind": "step",
       "time": "12:35",
       "kicker": "Day 180 · step 6",
-      "title": "The rules change",
-      "text": "A rule change: a ready reservation expires after 48 h and passes to the next member. The waitlist puts Plus members first, then first come, first served.",
+      "title": "A report from the desk",
+      "text": "A report from the desk: Noa has had the hedge trimmer for over a month. The main page shows it as overdue, but her member page does not: there it looks fine.",
       "blocks": [
         {
           "label": "First, both lanes",
@@ -521,7 +521,7 @@ window.DECK = {
       "kind": "debrief",
       "time": "12:47",
       "kicker": "Day 180 · step 6 · the result",
-      "title": "Which old behaviour broke in lane A? Did the judge catch it?",
+      "title": "Which lane wrote a failing test first? Is there another page that works out \"overdue\" on its own?",
       "text": "Reveal the room's prediction, then the judge's numbers. Which rung caught it?",
       "image": "debrief.png"
     },
@@ -530,8 +530,8 @@ window.DECK = {
       "kind": "step",
       "time": "12:50",
       "kicker": "Day 180 · step 7",
-      "title": "A bug from the field",
-      "text": "Noa says: \"the family tent shows as available, but it won't let me take it\". Fix it.",
+      "title": "Export the inventory",
+      "text": "The insurer asks for the inventory every year. Add a CSV export.",
       "blocks": [
         {
           "label": "First, both lanes",
@@ -582,7 +582,7 @@ window.DECK = {
       "kind": "debrief",
       "time": "13:02",
       "kicker": "Day 180 · step 7 · the result",
-      "title": "Did lane A fix the bug, or the symptom? What lesson would you add?",
+      "title": "Which of lane B's rungs showed in this change, if any?",
       "text": "Reveal the room's prediction, then the judge's numbers. Which rung caught it?",
       "image": "debrief.png"
     },
@@ -610,10 +610,10 @@ window.DECK = {
         "Instructions and a layout map: found the right place, no second copy of a rule.",
         "Grill, then spec: a request that left a rule open.",
         "One gate command: an old behaviour broken, caught before the judge.",
-        "State machine and glossary: a new status in one place.",
-        "Ratchet: the app's shape: largest file, long functions.",
-        "Decision record (ADR): a request against a recorded decision: did the agent say it was unsure?",
-        "Reproduce first, then fix: a bug fixed with a failing test first, and a lesson."
+        "Instructions and a layout map: a new status in one place.",
+        "State machine and glossary: the app's shape: largest file, long functions.",
+        "Reproduce first, then fix: a request against a recorded decision: did the agent say it was unsure?",
+        "One gate command: a bug fixed with a failing test first, and a lesson."
       ]
     },
     {

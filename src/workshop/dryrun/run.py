@@ -300,7 +300,7 @@ def new_record(options: Options) -> tuple[dict, Path]:
     return record, folder
 
 
-def _load_or_start(options: Options) -> tuple[dict, Path]:
+def load_or_start(options: Options) -> tuple[dict, Path]:
     if not options.resume:
         return new_record(options)
     if not options.name:
@@ -320,7 +320,7 @@ def _todo(record: dict, key: str, wanted: list[int], what: str) -> list[int]:
 
 def dry_run(options: Options, *, agent: Agent = copilot.call, suite: Optional[HiddenSuite] = None,
             picker: Picker = answers.ask_picker) -> int:
-    record, folder = _load_or_start(options)
+    record, folder = load_or_start(options)
     todo = _todo(record, "steps", options.steps, "step")
     requests = _todo(record, "requests", options.backlog, "request")
     day1 = {int(n) for n, step in record["steps"].items() if step.get("done")} | set(todo)

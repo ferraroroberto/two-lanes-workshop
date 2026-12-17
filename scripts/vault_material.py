@@ -2,9 +2,12 @@
 
 Everything is built from one tree, `facilitator/source/` (or its copy inside `solutions.zip`)
 plus the rung templates in `steps/`, so a check can tell a stale zip from a current one.
+A Day 180 judge pack is the step's own tests, the aging factory's hidden suite and the step's
+places record; the Day 180 round is the shipped run's two aged sandboxes, git history included.
 """
 from __future__ import annotations
 
+import json
 import os
 import secrets
 from pathlib import Path
@@ -12,16 +15,21 @@ from typing import Optional
 
 import pyzipper
 
-from src.workshop.judge.packs import LAST_STEP
+from src.workshop.judge.packs import LAST_STEP, PLACES_FILE, retired_by, retires_in
 from src.workshop.rescue import FIRST as FIRST_RESCUE
-from src.workshop.shop import WorkshopError, run
+from src.workshop.rescue import LAST as LAST_RESCUE
+from src.workshop.shop import DAY180_FIRST_STEP, WorkshopError, run
 
 #: Names a passwords file anywhere on the facilitator's machine.
 PASSWORDS_VAR = "TWO_LANES_PASSWORDS"
-FINAL_ZIP, SOLUTIONS_ZIP = "judge-final.zip", "solutions.zip"
+FINAL_ZIP, SOLUTIONS_ZIP, DAY180_ZIP = "judge-final.zip", "solutions.zip", "day180.zip"
 STEPS = range(1, LAST_STEP + 1)
-RESCUES = range(FIRST_RESCUE, LAST_STEP + 1)
-PASSWORD_KEYS = (*(f"STEP_{step}" for step in STEPS), "FINAL", "FACILITATOR")
+RESCUES = range(FIRST_RESCUE, LAST_RESCUE + 1)
+PASSWORD_KEYS = (*(f"STEP_{step}" for step in STEPS), "FINAL", "DAY180", "FACILITATOR")
+#: The source folder of the Day 180 round: the aged sandboxes `A/` and `B/`, and each step's places record.
+DAY180 = "day180"
+#: Day 1's judge packs, which stay in the Day 180 packs as part of the hidden suite.
+DAY1_PREFIXES = tuple(f"step_{step:02d}_" for step in range(1, DAY180_FIRST_STEP))
 _LEFT_OUT = ("__pycache__", ".pytest_cache", ".ruff_cache", ".venv")
 #: Short Spanish words with no accents or ñ, so any keyboard in the room types them.
 _WORDS = (
@@ -94,7 +102,7 @@ def new_passwords(path: Path) -> None:
 
 def zip_names() -> list[str]:
     judges = [f"judge-{step:02d}.zip" for step in STEPS]
-    return [*judges, FINAL_ZIP, *(f"rescue-{step:02d}.zip" for step in RESCUES), SOLUTIONS_ZIP]
+    return [*judges, FINAL_ZIP, *(f"rescue-{step:02d}.zip" for step in RESCUES), DAY180_ZIP, SOLUTIONS_ZIP]
 
 
 def password_key(zip_name: str) -> str:
@@ -103,6 +111,8 @@ def password_key(zip_name: str) -> str:
         return "FINAL"
     if zip_name == SOLUTIONS_ZIP:
         return "FACILITATOR"
+    if zip_name == DAY180_ZIP:
+        return "DAY180"
     kind, number = zip_name.removesuffix(".zip").split("-")
     return f"STEP_{int(number) - (kind == 'rescue')}"
 
@@ -120,8 +130,13 @@ def read_tree(folder: Path) -> dict[str, bytes]:
         parts = path.relative_to(folder).parts
         if path.is_file() and not set(parts) & set(_LEFT_OUT) and path.suffix != ".pyc":
             name = "/".join(parts)
-            files[name] = line_endings(name, path.read_bytes())
+            files[name] = exact(name, path.read_bytes())
     return files
+
+
+def exact(name: str, data: bytes) -> bytes:
+    """A file as sealed: an aged sandbox byte for byte, so its git objects and its commits still match."""
+    return data if name.startswith(f"{DAY180}/") else line_endings(name, data)
 
 
 def subtree(files: dict[str, bytes], folder: str) -> dict[str, bytes]:
@@ -137,7 +152,9 @@ def solution(source: dict[str, bytes], step: int) -> dict[str, bytes]:
 
 
 def _pack(source: dict[str, bytes], step: int) -> dict[str, bytes]:
-    """The contract tests for steps 1 to `step`, by file name."""
+    """The contract tests for steps 1 to `step`, by file name; a Day 180 step's are its own."""
+    if step >= DAY180_FIRST_STEP:
+        return _day180_pack(source, step)
     tests = subtree(source, "judge")
     pack: dict[str, bytes] = {}
     for number in range(1, step + 1):
@@ -146,6 +163,46 @@ def _pack(source: dict[str, bytes], step: int) -> dict[str, bytes]:
             raise WorkshopError(f"the source has no judge tests for step {number}.")
         pack.update(mine)
     return pack
+
+
+def _day180_pack(source: dict[str, bytes], step: int) -> dict[str, bytes]:
+    """The step's own tests, the hidden suite in force at the freeze, and the step's places record.
+
+    The record gains, per lane, `passing` from the freeze, and `retired`: the hidden-suite tests a
+    later request took out of force, read from the RETIRES tables, so the judge counts only the
+    tests the aged apps were held to.
+    """
+    tests = subtree(source, "judge")
+    pack = {name: data for name, data in tests.items() if name.startswith((*DAY1_PREFIXES, f"step_{step:02d}_"))}
+    if not any(name.startswith(f"step_{step:02d}_") for name in pack):
+        raise WorkshopError(f"the source has no judge tests for step {step}.")
+    suite = {name: data for name, data in subtree(source, "backlog").items()
+             if "/" not in name and name.startswith("backlog_") and name.endswith(".py")}
+    if not suite:
+        raise WorkshopError("the source has no hidden suite in backlog/.")
+    pack.update(suite)
+    places = source.get(f"{DAY180}/places-{step:02d}.json")
+    if places is None:
+        raise WorkshopError(f"the source has no {DAY180}/places-{step:02d}.json.")
+    frozen = source.get(f"{DAY180}/freeze.json")
+    if frozen is None:
+        raise WorkshopError(f"the source has no {DAY180}/freeze.json: freeze the shipped run first.")
+    passing = json.loads(frozen.decode("utf-8"))["passing"]
+    record = json.loads(places.decode("utf-8"))
+    for name, lane in record["lanes"].items():
+        lane["passing"] = passing[name]
+    tables = {int(name[len("backlog_"):][:2]): retires_in(data.decode("utf-8")) for name, data in suite.items()}
+    record["retired"] = sorted(retired_by(tables, max(tables)))
+    pack[PLACES_FILE] = (json.dumps(record, indent=1, ensure_ascii=False) + "\n").encode("utf-8")
+    return pack
+
+
+def _round(source: dict[str, bytes]) -> dict[str, bytes]:
+    """The Day 180 round: the two aged sandboxes under `A/` and `B/`, as `open.bat day180` unpacks them."""
+    files = {f"{lane}/{name}": data for lane in ("A", "B") for name, data in subtree(source, f"{DAY180}/{lane}").items()}
+    if not all(f"{lane}/.git/HEAD" in files for lane in ("A", "B")):
+        raise WorkshopError(f"the source has no aged sandboxes with their git history in {DAY180}/A and {DAY180}/B.")
+    return files
 
 
 def _rescue(source: dict[str, bytes], clone: Path, step: int) -> dict[str, bytes]:
@@ -161,6 +218,7 @@ def contents(source: dict[str, bytes], clone: Path) -> dict[str, dict[str, bytes
     zips = {f"judge-{step:02d}.zip": _pack(source, step) for step in STEPS}
     zips[FINAL_ZIP] = _pack(source, LAST_STEP)
     zips.update({f"rescue-{step:02d}.zip": _rescue(source, clone, step) for step in RESCUES})
+    zips[DAY180_ZIP] = _round(source)
     zips[SOLUTIONS_ZIP] = source
     return zips
 

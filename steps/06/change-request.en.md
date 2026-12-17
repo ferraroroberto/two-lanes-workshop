@@ -1,6 +1,4 @@
-A rule change: a ready reservation expires after 48 h and passes to the next member. The waitlist puts Plus members first, then first come, first served.
+A report from the desk: Noa has had the hedge trimmer for over a month. The main page shows it as overdue, but her member page does not: there it looks fine.
 
-- No new endpoints; the rules change.
-- A ready reservation expires 48 hours after the tool frees up, measured on the app's clock. If it frees up on day D, that member can take it on day D or D+1; from D+2 their reservation has expired.
-- An expired reservation leaves the waitlist and the next one becomes ready. When nobody is left, the tool becomes `available`.
-- The waitlist puts `plus` members before `basic` members, and within each tier, first come, first served.
+- No new endpoints: it is a bug.
+- `GET /members/{id}`: each overdue loan in the list carries the word `overdue`, as on the main page.

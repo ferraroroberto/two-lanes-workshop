@@ -51,17 +51,19 @@ From step 4 the judge works in the Day 180 round, on the aged apps, and adds mai
 
 Without a places record in the pack, places and regressions are `not confirmed`, and the summary says so.
 
+**Tests out of force.** A hidden-suite test that the backlog retired, or that the step's own rule replaces, asserts a rule no longer in force. The judge leaves both out of the score, the score line included, so a lane that made the change correctly is not scored down for it. The places record lists them: `retired` and `replaced`.
+
 
 The judge packs are written in the git-ignored `facilitator/source/judge/` and [sealed into the vault](facilitator-guide.md#vault). Each pack is flat:
 
-- **Files:** `step_NN_<topic>.py`, ordinary pytest, one file per step, with every earlier step's files included. Any folder inside the zip is ignored; only the file name is kept.
+- **Files:** `step_NN_<topic>.py`, ordinary pytest, one file per step. A Day 1 pack includes every earlier step's files. Any folder inside the zip is ignored; only the file name is kept.
 - **The fixture:** `api`, an `httpx.Client` bound to a fresh copy of the lane's app, freshly seeded. Tests take no other fixture, and no `conftest.py` is read.
 - **A file is self-contained.** It imports nothing from the pack. A helper is a function in the same file.
 - **The docstring names the behaviour** ("The waitlist after a return"). Each `assert` carries a message saying what the app did instead ("the tool goes back to {status} instead of reserved").
 - **An open rule is marked.** A test that rests on one of the contract's "Settled" answers carries `@pytest.mark.open_rule`, which the judge registers. A test that also checks a stated rule is still marked, so the stated count never includes a guess.
-- **Later rules hold.** A test of an earlier step must still pass under every later step's rules. `docs/api-contract.md` ends with the three rules this asks for.
+- **Later rules hold.** A Day 1 test must still pass on the aged apps, under the backlog's rules. `docs/api-contract.md` ends with the rules this asks for.
 
-**A Day 180 pack** also holds the hidden suite in force at the freeze (`backlog_NN_<topic>.py`, as in [the aging factory](aging.md#the-hidden-suite)) and `places.json`, written when the aged sandboxes are frozen:
+**A Day 180 pack** holds the step's own file, not the Day 180 steps before it, since each starts from the aged app. It also holds the hidden suite (Day 1's files and `backlog_NN_<topic>.py`, as in [the aging factory](aging.md#the-hidden-suite)) and `places.json`. The vault build writes that record from the source's `day180/places-NN.json`, adding each lane's `passing` from the freeze (`day180/freeze.json`, written by `python -m scripts.freeze_day180 --run <run>`) and `retired` from the backlog's `RETIRES` tables:
 
 ```json
 {
@@ -78,7 +80,8 @@ The judge packs are written in the git-ignored `facilitator/source/judge/` and [
 
 - `places`: each place's name as the summary says it, its file in the lane, and a pattern that matches the old rule in that place only. Two places with one pattern in one file are counted together, so the judge can say how many still hold the old rule but not which.
 - `passing`: the hidden-suite tests, as `file::test`, that passed in the lane at the freeze.
-- `replaced`: the tests the step's own rule replaces, which are never counted as regressions.
+- `replaced`: the tests the step's own rule replaces, out of the score and never counted as regressions.
+- `retired`: the tests the backlog took out of force before the freeze, out of the score.
 
 The judge's own tests run a small fixture pack (`tests/fixtures/judge/pack/`) against two fixture lanes, clean and messy. They hold the score line and summary to a golden file (`tests/fixtures/judge/golden/`). The Day 180 checks have their own fixture, an aged lane and a pack with a places record (`tests/fixtures/judge/aged/`, `tests/fixtures/judge/day180/`): one lane changes half the places and breaks one old behaviour, and every number is checked.
 

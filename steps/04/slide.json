@@ -1,25 +1,25 @@
 {
   "step": 4,
   "title": {
-    "es": "Daños y reparación",
-    "en": "Damage and repair"
+    "es": "Préstamos más largos para supporters",
+    "en": "Longer loans for supporters"
   },
   "change_request": {
-    "es": "Al devolver, se puede marcar una herramienta como dañada. Pasa a reparación y vuelve a estar disponible al terminar, o reservada si hay lista de espera. Mientras esté dañada o en reparación no se presta ni se reserva.",
-    "en": "On return, a tool can be marked as damaged. It goes to repair and is available again when the repair is done, or reserved if there is a waitlist. While it is damaged or under repair, it can be neither borrowed nor reserved."
+    "es": "Los socios supporter pedían préstamos más largos, y la junta lo ha aprobado: un préstamo a un socio `supporter` dura ahora 14 días. El de un socio `basic` sigue en 7.",
+    "en": "Supporter members asked for longer loans, and the board has agreed: a loan to a `supporter` member now runs 14 days. A `basic` member's stays at 7."
   },
   "rung": {
     "name": {
-      "es": "Máquina de estados y glosario",
-      "en": "State machine and glossary"
+      "es": "Instrucciones y mapa del repo",
+      "en": "Instructions and a layout map"
     },
     "why": {
-      "es": "Un solo tipo de estado y un solo vocabulario no dejan sitio para una quinta forma de escribir «prestada».",
-      "en": "One status type and one set of words leave no room for a fifth way to spell \"on loan\"."
+      "es": "El mapa dice dónde vive cada regla: el cambio la busca allí, no en cada rincón del código.",
+      "en": "The layout map says where each rule lives: the change looks for it there, not in every corner of the code."
     }
   },
   "debrief": {
-    "es": "Cuenta cuántas formas de escribir los estados tiene el carril A.",
-    "en": "Count the status spellings in lane A."
+    "es": "¿Cuántos sitios tuvo que tocar cada carril? ¿Queda alguno con 7 días?",
+    "en": "How many places did each lane have to touch? Is any still at 7 days?"
   }
 }

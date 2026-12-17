@@ -8,17 +8,20 @@ import logging
 from pathlib import Path
 
 from src.workshop.lanes import commit_all, git, require_lane, write_settings
-from src.workshop.shop import Workshop, WorkshopError
+from src.workshop.shop import DAY180_FIRST_STEP, Workshop, WorkshopError
 from src.workshop.vault import Ask, ask_password, entry_parts, unlock
 from src.workshop.writes import put_bytes
 
 log = logging.getLogger("workshop")
 
-#: Step 1 starts from the starter and nothing comes after step 7.
-FIRST, LAST = 2, 7
+#: Step 1 starts from the starter, and each Day 180 step from the aged app, which `reset` restores.
+FIRST, LAST = 2, DAY180_FIRST_STEP - 1
 
 
 def rescue(shop: Workshop, step: int, *, ask: Ask = ask_password) -> int:
+    if step >= DAY180_FIRST_STEP:
+        raise WorkshopError("Day 180 has no rescue: each of its steps starts from the aged app. "
+                            "`reset.bat b` puts lane B back there. Lane B was not touched.")
     if not FIRST <= step <= LAST:
         raise WorkshopError(f"there is a rescue for steps {FIRST} to {LAST}; step 1 starts from the starter.")
     shop = shop.for_step(str(step))

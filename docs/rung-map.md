@@ -27,7 +27,7 @@ Numbered on from Day 1, so `judge.bat N` keeps working.
 
 Each step starts from the aged apps in both lanes, not from the step before, so each result stands on its own. Before each step the room predicts on their phones which lane will break fewer old behaviours; the judge's maintenance checks give the answer ([judge](judge.md#day-180-maintenance-checks)).
 
-The rung 6 request (one that contradicts a recorded decision) is either a variant of step 4 or a fifth Day 180 step; the Day 180 timing decides which.
+Step 4 is also where rung 6 is expected to pay. Lane B's aged app writes the 7-day period down in its specs and in a line of its instructions, so a 14-day period contradicts a recorded decision. Lane A has no such record. After the judge, the room answers on the phones whether either lane said so, or asked, before changing the rule.
 
 ## Day 1 start state
 

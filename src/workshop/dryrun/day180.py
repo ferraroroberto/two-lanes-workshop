@@ -1,0 +1,191 @@
+"""The Day 180 dry run: both workshop lanes through steps 4 to 7 on the sealed aged round.
+
+As in the room, each step starts from the aged commit, tagged `day-180`, in both lanes, never
+from the step before. Lane A gets the step's prompt in a new chat, on autopilot. Lane B gets its
+prompt in a new chat, then the person's reply to its question round from the step's answer card.
+The judge then scores both lanes with the step's pack, maintenance checks included
+(docs/dry-run.md).
+"""
+from __future__ import annotations
+
+import logging
+import time
+import uuid
+from dataclasses import asdict
+from pathlib import Path
+from typing import Optional
+
+from src.workshop.dryrun import answers, copilot
+from src.workshop.dryrun.copilot import Prompt
+from src.workshop.dryrun.records import load_json
+from src.workshop.dryrun.run import (
+    Agent,
+    DryRun,
+    Options,
+    estimate,
+    facilitator_passwords,
+    load_or_start,
+    step_text,
+)
+from src.workshop.judge.packs import LAST_STEP
+from src.workshop.lanes import git
+from src.workshop.rounds import AGED_TAG, open_round
+from src.workshop.setup_command import setup
+from src.workshop.shop import (
+    DAY180_FIRST_STEP,
+    EXIT_NOT_CONFIRMED,
+    LANES,
+    WorkshopError,
+)
+from src.workshop.vault import store_key
+
+log = logging.getLogger("workshop")
+
+ROUND = "day180"
+STEPS = list(range(DAY180_FIRST_STEP, LAST_STEP + 1))
+
+
+def parse_day180_steps(text: Optional[str]) -> list[int]:
+    """'4-7', '5' or nothing (every Day 180 step) as a list of Day 180 steps."""
+    if not text:
+        return STEPS
+    first, _, last = text.strip().partition("-")
+    try:
+        low, high = int(first), int(last or first)
+    except ValueError as exc:
+        raise WorkshopError(f"--steps takes a step or a range such as 4-7; got {text!r}.") from exc
+    if not DAY180_FIRST_STEP <= low <= high <= LAST_STEP:
+        raise WorkshopError(f"with --day180, --steps must lie within Day 180's steps, "
+                            f"{DAY180_FIRST_STEP}-{LAST_STEP}; got {text!r}.")
+    return list(range(low, high + 1))
+
+
+def back_to_aged(lane: Path, commit: str) -> None:
+    """The lane at its aged commit with nothing else in it, as `reset.bat` leaves it."""
+    log.info("ℹ️ %s: back to the aged commit %s", lane.name, commit[:8])
+    git(lane, "reset", "-q", "--hard", commit)
+    git(lane, "clean", "-q", "-fd")
+
+
+class Day180Run(DryRun):
+    """One Day 180 run: the sealed round opened once, then every step from the aged commit."""
+
+    def __init__(self, *args, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
+        self.shop = self.shop.in_round(ROUND)
+
+    def prepare(self) -> None:
+        if self.record.get("setup_done"):
+            return
+        log.info("ℹ️ opening the sealed Day 180 round in %s", self.shop.home)
+        setup(self.shop)
+        store_key(self.shop.keys, f"{ROUND}.zip", self.passwords["DAY180"])
+        open_round(self.shop, ROUND, open_windows=False)
+        self.record["aged"] = {name: self.aged(name) for name in LANES}
+        self.record["setup_done"] = True
+        self.save()
+
+    def aged(self, name: str) -> str:
+        return git(self.shop.lane(name), "rev-parse", f"{AGED_TAG}^{{commit}}").strip()
+
+    def step(self, number: int) -> None:
+        step = self.record["steps"].setdefault(str(number), {})
+        if step.get("done"):
+            log.info("ℹ️ step %s is already recorded; skipped", number)
+            return
+        step["start"] = dict(self.record["aged"])
+        for name in LANES:
+            if not step.get(name, {}).get("done"):
+                # The room resets both lanes before each step: the step stands on the aged app alone.
+                back_to_aged(self.shop.lane(name), step["start"][name])
+                step.setdefault("from_aged", {})[name] = self.head(name) == step["start"][name]
+        self.save()
+        if not step.get("a", {}).get("done"):
+            self.lane_a(number, step)
+        if not step.get("b", {}).get("done"):
+            self.lane_b(number, step)
+        if not step.get("judge", {}).get("done"):
+            self.judge(number, step)
+            self.keep_maintenance(number, step)
+        step["done"] = True
+        self.save()
+
+    def lane_a(self, number: int, step: dict) -> None:
+        session = str(uuid.uuid4())
+        started = time.monotonic()
+        done = self.ask(Prompt(text=step_text(number, "prompt-a.es.md"), session=session, resume=False,
+                               autopilot=True), f"a-{number:02d}", "a")
+        diff, commit = self.close(f"a-{number:02d}", "a", step["start"]["a"], f"dry run step {number}")
+        step["a"] = {"done": True, "calls": [asdict(done)], "seconds": round(time.monotonic() - started, 1),
+                     "usage": done.usage, "session": session, "diff": diff, "commit": commit}
+        self.save()
+
+    def lane_b(self, number: int, step: dict) -> None:
+        session = str(uuid.uuid4())
+        started = time.monotonic()
+        questions = self.ask(Prompt(text=step_text(number, "prompt-b.es.md"), session=session, resume=False,
+                                    autopilot=False), f"b-{number:02d}.questions", "b")
+        message = copilot.last_message(self.folder / f"{questions.name}.events.jsonl")
+        said = answers.answer(self.record["answers"], message, step_text(number, "answer-card.es.md"),
+                              picker=self.picker)
+        build = self.ask(Prompt(text=said.text, session=session, resume=True, autopilot=False),
+                         f"b-{number:02d}", "b")
+        diff, commit = self.close(f"b-{number:02d}", "b", step["start"]["b"], f"dry run step {number}")
+        step["b"] = {"done": True, "calls": [asdict(questions), asdict(build)],
+                     "seconds": round(time.monotonic() - started, 1), "usage": build.usage,
+                     "asked": copilot.asks_questions(message), "card_lines_sent": said.lines, "session": session,
+                     "diff": diff, "commit": commit}
+        self.save()
+
+    def keep_maintenance(self, number: int, step: dict) -> None:
+        """The judge's Day 180 figures per lane, from the record it just wrote."""
+        result = load_json(self.folder / step["judge"]["file"])
+        kept = {}
+        for name, lane in result["lanes"].items():
+            figures = lane.get("maintenance") or {}
+            places = figures.get("places")
+            kept[name] = {
+                "step_tests": figures.get("step_tests"),
+                "places": None if places is None else {
+                    "expected": places["expected"], "still_old": places["still_old"],
+                    "outside": places["outside"], "extra_files": places["extra_files"]},
+                "regressions": None if figures.get("regressions") is None
+                else [test["name"] for test in figures["regressions"]],
+                "unconfirmed": figures.get("unconfirmed", []),
+                "loc": lane["shape"]["loc"],
+            }
+        step["maintenance"] = kept
+        self.save()
+
+
+def day180_run(options: Options, *, agent: Agent = copilot.call,
+               picker: answers.Picker = answers.ask_picker) -> int:
+    record, folder = load_or_start(options)
+    record.setdefault("round", ROUND)
+    if record["round"] != ROUND:
+        raise WorkshopError(f"run {record['run']} is a Day 1 run; a Day 180 run needs a name of its own.")
+    todo = [number for number in options.steps if not record["steps"].get(str(number), {}).get("done")]
+    expected = estimate(len(todo))
+    log.info("ℹ️ estimate: %s Day 180 steps × %s lanes = %.0f premium requests at most (cap %.0f)",
+             len(todo), len(LANES), expected, options.budget)
+    if expected > options.budget:
+        log.error("❌ the estimate is over the --budget cap, so nothing was run.")
+        return 1
+    try:
+        passwords = facilitator_passwords()
+        if not passwords.get("DAY180"):
+            raise WorkshopError("the passwords file has no DAY180 password, so the round cannot be opened.")
+    except WorkshopError as exc:
+        log.error("❌ not confirmed: %s", exc)
+        return EXIT_NOT_CONFIRMED
+    record.setdefault("budget", options.budget)
+    trip = Day180Run(record, folder, options, passwords, agent, picker)
+    trip.save()
+    log.info("ℹ️ Day 180 run %s: records in %s, round in %s", record["run"], folder, trip.shop.round_folder)
+    trip.prepare()
+    for number in todo:
+        log.info("ℹ️ Day 180 step %s", number)
+        trip.step(number)
+    log.info("✅ Day 180 run %s recorded steps %s", record["run"], ", ".join(map(str, options.steps)))
+    return 0
+

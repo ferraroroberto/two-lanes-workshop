@@ -1,8 +1,8 @@
 # Answer card, step 5
 
-- `GET /api/members/{id}` answers 200, or 404 if the member does not exist. `active_loans` counts their loans not yet returned.
-- A `basic` member may hold 1 active loan and a `plus` member 3. A loan beyond the limit: 409.
-- Reservations do not count towards the limit: a member at the limit may reserve. But if the tool reserved for them becomes ready, lending it to them gets 409 and the reservation stays.
-- A tool worth more than €100 holds €20 from a `basic` member; one worth exactly €100 does not. A `plus` member never: their deposit is always 0.
-- The deposit is released on return, a damaged return too.
-- The page also lists every member with their name, tier and deposit held.
+- The loan no longer counts as active, and it leaves the overdue report and loans due soon. Late fees stop running that day.
+- The charge is the tool's value plus the late fees up to that day, paid like any other charge.
+- Its waitlist empties, as when a tool is retired.
+- `lost` shows wherever a status does: the tool itself, the `?status=lost` filter, the library's numbers and the page.
+- On the loan, `returned_on` becomes that day, and a deposit no longer shows as held.
+- A lost tool cannot be edited (409), as a retired one cannot.

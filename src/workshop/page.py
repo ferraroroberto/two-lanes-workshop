@@ -25,8 +25,8 @@ SYNONYMS = {
 }
 _TWO_WORDS = ("on loan", "under repair", "checked out", "in repair", "in use", "on hold", "needs repair",
               "in stock", "in maintenance", "en préstamo", "en reparación", "en reparacion")
-#: Their words are actions ("Borrow", "Report damaged"), not the tool's status.
-_CONTROLS = ("a", "button", "select", "script", "style")
+#: Their words are actions ("Borrow", "Report damaged") or name a form's field, not the tool's status.
+_CONTROLS = ("a", "button", "label", "select", "script", "style")
 
 
 class _Rows(HTMLParser):

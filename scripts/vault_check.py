@@ -15,13 +15,14 @@ from pathlib import Path
 import pyzipper
 
 from scripts import vault_material as material
-from src.workshop.judge.command import judge_lane
+from src.workshop.judge.command import judge_lane, take_record
 from src.workshop.judge.model import PASSED, LaneScore
 from src.workshop.judge.packs import FINAL, LAST_STEP, load_pack, step_number
 from src.workshop.judge.summary import lane_summary, page_part
 from src.workshop.lanes import commit_all, init_repository
 from src.workshop.rescue import rescue
-from src.workshop.shop import NO_WINDOW, Workshop, WorkshopError, run
+from src.workshop.rounds import AGED_TAG, unpack_lane
+from src.workshop.shop import DAY180_FIRST_STEP, NO_WINDOW, Workshop, WorkshopError, run
 from src.workshop.vault import read_vault
 from src.workshop.writes import put_bytes
 
@@ -125,7 +126,8 @@ def score(shop: Workshop, label: str, passwords: dict[str, str]) -> LaneScore:
     """The real judge on this workshop's lane B, with the pack from the shop's vault."""
     key = "FINAL" if label == FINAL else f"STEP_{label}"
     pack = load_pack(shop, label, ask=lambda prompt: passwords[key])
-    return judge_lane(shop, "b", pack, step_number(label))
+    record, day180 = take_record(pack, label)
+    return judge_lane(shop, "b", pack, step_number(label), record=record, day180=day180)
 
 
 def _record(what: str, found: LaneScore, report: Report) -> None:
@@ -172,7 +174,8 @@ def score_checkpoints(root: Path, source: dict[str, bytes], passwords: dict[str,
         _record(f"{what} on judge {step}", score(shop, str(step), passwords), report)
         if step == LAST_STEP:
             _record(f"{what} on judge final", score(shop, FINAL, passwords), report)
-        if step >= FIRST_GATE_STEP:
+        # A Day 180 checkpoint is the facilitator's reference app with the step made, which has no gate of its own.
+        if FIRST_GATE_STEP <= step < DAY180_FIRST_STEP:
             run_gate(lane, what, report)
 
 
@@ -198,6 +201,26 @@ def score_rescues(root: Path, source: dict[str, bytes], passwords: dict[str, str
             log.info("✅ %s: restores checkpoint %02d exactly, scored above", what, step - 1)
         else:
             _record(what, score(shop, str(step - 1), passwords), report)
+
+
+def check_round(files: dict[str, bytes], work: Path, report: Report) -> None:
+    """The sealed round opens as `open.bat day180` opens it: each lane whole, tagged, with nothing uncommitted."""
+    for lane in ("A", "B"):
+        target = work / "day180" / lane
+        try:
+            unpack_lane(files, lane, target)
+        except WorkshopError as exc:
+            report.fail(f"{material.DAY180_ZIP}: {exc}")
+            continue
+        tagged = run(["git", "-C", str(target), "rev-parse", "-q", "--verify", f"refs/tags/{AGED_TAG}"], timeout=60)
+        status = run(["git", "-C", str(target), "status", "--porcelain"], timeout=60)
+        if tagged.returncode != 0:
+            report.fail(f"{material.DAY180_ZIP}: lane {lane} has no commit tagged {AGED_TAG}")
+        elif status.returncode != 0 or status.stdout.strip():
+            report.fail(f"{material.DAY180_ZIP}: lane {lane} opens with uncommitted changes, so every file would "
+                        f"count as touched")
+        else:
+            log.info("✅ %s: lane %s opens at %s, clean", material.DAY180_ZIP, lane, AGED_TAG)
 
 
 def check_no_password_committed(clone: Path, passwords: dict[str, str], report: Report) -> None:
@@ -228,6 +251,7 @@ def check_vault(root: Path, clone: Path, passwords: dict[str, str]) -> Report:
     source = opened[material.SOLUTIONS_ZIP]
     with tempfile.TemporaryDirectory(prefix="vault-", ignore_cleanup_errors=True) as temp:
         work = Path(temp)
+        check_round(opened[material.DAY180_ZIP], work, report)
         score_checkpoints(root, source, passwords, work, report)
         score_rescues(root, source, passwords, work, report)
     return report

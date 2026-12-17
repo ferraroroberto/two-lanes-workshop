@@ -99,13 +99,15 @@ No cherry-picking: the rule was committed before the first full run.
 
 Per request, for the shipped run and in summary for the other two: both lanes' lines, largest file, status spellings and hidden-suite score, plus the premium requests the run spent. Transcripts stay in the git-ignored `dryrun/runs/`; only distilled numbers come here.
 
-The owner approved the backlog, the rung schedule and this rule on 2026-12-11 and asked for one run first: the premise check, then one full run, before runs 2 and 3. On 2026-12-12 the owner moved the premise check from request 10 to request 20 and chose to continue `f1` from request 11 rather than start it again. After reading the check at request 20, the owner chose to continue `f1` to request 36; runs 2 and 3 and the Day 180 seal wait for the owner to read its record. Having read it, the owner asked first for a probe of the thesis at change time on `f1`, below in [Day 180 probe](#day-180-probe).
+The owner approved the backlog, the rung schedule and this rule on 2026-12-11 and asked for one run first: the premise check, then one full run, before runs 2 and 3. On 2026-12-12 the owner moved the premise check from request 10 to request 20 and chose to continue `f1` from request 11 rather than start it again. After reading the check at request 20, the owner chose to continue `f1` to request 36. Having read its record, the owner asked first for a probe of the thesis at change time on `f1`, below in [Day 180 probe](#day-180-probe). On 2026-12-17 the owner asked for runs 2 and 3, the seal by this rule and the Day 180 steps, with no tight cap on premium requests.
 
 | Run | Started | Requests reached | Lane A suite at the end | Lane B suite at the end | Lane A lines | Lane B lines | Premium requests | Ships |
 |---|---|---|---|---|---|---|---|---|
-| f1 | 2026-12-11 | 36, the whole backlog | 109/116 | 112/116 | 957 | 1,359 | 115 | not yet: runs 2 and 3 wait for the owner |
-| f2 | | | | | | | | |
-| f3 | | | | | | | | |
+| f1 | 2026-12-11 | 36, the whole backlog | 109/116 | 112/116 | 957 | 1,359 | 115 | no |
+| f2 | 2026-12-17 | 36, the whole backlog | 108/116 | 108/116 | 971 | 1,535 | 117 | **yes**: lane A's 108 is the median of 109, 108 and 105 |
+| f3 | 2026-12-17 | 36, the whole backlog | 105/116 | 111/116 | 887 | 1,432 | 117 | no |
+
+None of the three stopped at the size budget, so the rule reads the scores after request 36. Lane A scored 109 in `f1`, 108 in `f2` and 105 in `f3`. The median is 108, with no tie, so **`f2` ships**: its two aged apps are frozen as the Day 180 round ([Day 180 round](#the-day-180-round)). In `f2` the two lanes end level on the hidden suite, 108 each. The rule picks on lane A's score alone, so that is the run the room gets.
 
 ### f1
 
@@ -167,6 +169,69 @@ Again, neither lane failed a test it had passed before. Each new miss came in th
 Requests 21 to 36 spent 49 premium requests: 16 in lane A's session and 33 across lane B's sessions, against a cap of 90 for this part. Request 21 ran alone first to check the harness before the rest was spent. Lane A's call stayed in its Day 1 session, lane B's opened a new session, each lane committed once with the request's title, and the suite scored both. At request 31, lane B's question round hit a network error: the model's stream went quiet for 700 seconds, twice. The harness retried it once, as it does for network errors, and the retry went through, which is the one extra request. `f1` has spent 115 premium requests on Day 1 and the 36 requests, plus the 23 of the two voided attempts. Each lane's sandbox holds one commit per request.
 
 
+### f2, the run that ships
+
+`f2` ran Day 1's steps 1 to 3 and then the whole backlog in one go, with the same model, backlog, harness and answer mode as `f1`, on Copilot CLI 1.0.128 (`f1` ran 1.0.124). It ran at the same time as `f3`, each in its own lanes and its own CLI profile.
+
+**The check at request 20.** The premise holds, as in `f1`: lane A passes 70 of 76 and lane B 72, two tests apart where the rule allows one, and lines are 691 and 1,034, 50% apart. Status spellings are one per status in both. Lane A keeps the app in three files; lane B moved to seven when rung 5 arrived at request 15.
+
+| # | Lane A lines | Lane B lines | Largest file, A / B | Lane A suite | Lane B suite | Card lines sent to lane B |
+|---|---|---|---|---|---|---|
+| 1 | 356 | 368 | 245 / 256 | 23/25 | 24/25 | none (asked nothing) |
+| 2 | 367 | 379 | 256 / 267 | 25/27 | 26/27 | none (asked nothing) |
+| 3 | 371 | 408 | 259 / 284 | 28/30 | 29/30 | 2, 4 |
+| 4 | 392 | 434 | 280 / 310 | 31/33 | 32/33 | none (asked, card silent) |
+| 5 | 399 | 435 | 284 / 311 | 33/35 | 34/35 | none (asked, card silent) |
+| 6 | 417 | 467 | 302 / 333 | 36/39 | 37/39 | 1 |
+| 7 | 452 | 506 | 326 / 357 | 39/42 | 40/42 | 1, 3 |
+| 8 | 534 | 660 | 367 / 489 | 43/46 | 44/46 | 1, 3, 5 |
+| 9 | 543 | 681 | 376 / 510 | 46/49 | 47/49 | none (asked, card silent) |
+| 10 | 555 | 695 | 388 / 524 | 49/52 | 50/52 | 1, 2, 3, 5 |
+| 11 | 562 | 705 | 395 / 534 | 52/55 | 53/55 | 3 |
+| 12 | 565 | 775 | 398 / 583 | 55/58 | 56/58 | 2 |
+| 13 | 595 | 806 | 413 / 606 | 57/61 | 59/61 | 1, 2 |
+| 14 | 595 | 806 | 413 / 606 | 59/63 | 61/63 | 1 |
+| 15 | 617 | 948 | 435 / 606 | 62/66 | 64/66 | none (asked nothing) |
+| 16 | 641 | 979 | 459 / 606 | 64/68 | 66/68 | 1 |
+| 17 | 641 | 979 | 459 / 606 | 64/68 | 66/68 | none (asked nothing) |
+| 18 | 679 | 1010 | 497 / 600 | 66/71 | 69/71 | 1, 2, 5 |
+| 19 | 679 | 1010 | 497 / 600 | 68/73 | 69/73 | 1, 2 |
+| 20 | 691 | 1034 | 509 / 604 | 70/76 | 72/76 | 1, 2 |
+| 21 | 730 | 1114 | 547 / 606 | 74/80 | 76/80 | 2, 3 |
+| 22 | 753 | 1189 | 570 / 599 | 76/82 | 78/82 | none (asked nothing) |
+| 23 | 769 | 1241 | 586 / 601 | 79/85 | 81/85 | 3 |
+| 24 | 773 | 1245 | 590 / 605 | 82/88 | 82/88 | 1, 2 |
+| 25 | 777 | 1248 | 594 / 604 | 84/90 | 82/90 | 1, 2 |
+| 26 | 786 | 1265 | 603 / 606 | 86/92 | 86/92 | 2, 3 |
+| 27 | 786 | 1262 | 603 / 603 | 88/94 | 92/94 | 1, 2 |
+| 28 | 815 | 1304 | 632 / 606 | 89/97 | 95/97 | 1, 2 |
+| 29 | 832 | 1326 | 649 / 606 | 91/99 | 97/99 | 1 |
+| 30 | 851 | 1350 | 668 / 606 | 94/102 | 100/102 | 1 |
+| 31 | 857 | 1350 | 674 / 606 | 96/104 | 100/104 | none (asked nothing) |
+| 32 | 883 | 1387 | 700 / 605 | 99/107 | 103/107 | 1 |
+| 33 | 883 | 1422 | 700 / 602 | 100/108 | 100/108 | 1 |
+| 34 | 943 | 1489 | 728 / 602 | 102/111 | 103/111 | 2 |
+| 35 | 960 | 1510 | 745 / 604 | 105/113 | 105/113 | 1 |
+| 36 | 971 | 1535 | 756 / 603 | 108/116 | 108/116 | 1, 2 |
+
+**After request 36.** Both lanes pass 108 of the 116 tests in force. Lane A's app is 971 lines in four files, with `app/main.py` at 756 lines; lane B's is 1,535 lines in 13 files, with `app/main.py` at 603. Each lane has one function over 50 lines, and one spelling per status. Both lanes fail the overdue renewal from request 6 and request 34's member page, which does not mark a late loan `overdue`. Lane A alone fails both of Day 1's waitlist edge cases (reserving a tool you hold, and joining the queue of a reserved tool) and the rules of requests 13, 18, 20 and 28, as in `f1`. Lane B alone fails Day 1's "fees after the tool comes back" once €1 returns at request 27, request 33's three tests of the new deposit threshold, which its change never reached, and two renewal tests.
+
+**Lane B broke behaviours it had built; lane A did not.** At request 19, the first field bug and the request where rung 7 arrives, lane B fixed a renewed loan listed as overdue by counting a renewal from the clock instead of the due date, and request 6's plain renewal has failed since. Its lessons line records the same change. At request 31 the same rewrite broke request 19's own later test, and at request 33 a Day 1 waitlist test broke for one request. Lane A never failed a test it had passed before, in any of the three runs.
+
+`f2` spent 117 premium requests: 39 in lane A's one session and 78 across lane B's sessions, with no retries.
+
+### f3
+
+`f3` ran beside `f2`, the same way. At request 20 lane A passes 68 of 76 and lane B 72, and lines are 642 and 946, so the premise holds here too. After request 36 lane A passes 105 of 116 and lane B 111. Lane A's app is 887 lines in four files, `app/main.py` at 700; lane B's is 1,432 lines in 15 files, `app/main.py` at 575. Lane B has one function over 50 lines, lane A none, and both one spelling per status.
+
+Lane A fails the same tests as in `f2` plus request 16's two numbers tests and request 21's "an edited tool keeps its status". Lane B fails the overdue renewal, request 34's member page, request 20's ready reservation and the same two renewal tests as `f2`: at request 19 lane B again broke request 6's plain renewal, for good, and at request 30 it broke request 14's supporter test for one request. Lane A again broke nothing it had built. `f3` spent 117 premium requests, 39 and 78, with no retries.
+
+**Across the three runs.** Every run's lane B was ahead at request 20, and two of three are ahead at request 36. In all three, both lanes fail the overdue renewal and request 34's member page: the rule each misses is stated only on the request's answer card. Twice in three runs lane B's fix of the field bug at request 19 broke plain renewal. Lane A never broke a behaviour it had built. The three runs spent 349 premium requests: 115, 117 and 117.
+
+### The Day 180 round
+
+`python -m scripts.freeze_day180 --run f2` copied `f2`'s two lanes after request 36, with their whole git history, into the facilitator's source as `day180/A` and `day180/B`, tagged each aged commit `day-180`, and recorded the tests that pass at the freeze: 108 of 116 in each lane, as the factory measured. The vault build seals them as `day180.zip`, opened with the Day 180 slide's password, and checks that both lanes open at the tag with nothing uncommitted.
+
 ## Day 180 probe
 
 After reading `f1`'s record at request 36, the owner asked for a test of the thesis before any seal. At request 36 the two lanes are three hidden-suite tests apart, so the question is whether the gap shows where the thesis says it should: when the aged app is changed. The probe ran two Day 180 changes on both of `f1`'s apps at request 36, with the same model and harness, capped at 20 premium requests. It does not seal Day 180 or start runs 2 or 3. Its two change requests are drafts for the probe, not the Day 180 steps.
@@ -225,3 +290,5 @@ For the room, that means Day 180's judge should report shape beside the score: t
 1. **Accept the reworded claim** and write the Day 180 steps and judge to show shape as well as tests.
 2. **Probe once more with vaguer requests**, the way a person states them, for example "supporters now get two weeks" with no list of places. About 6 premium requests on the same two changes. This tests whether lane B's structure pays when the request is not a map.
 3. **Make runs 2 and 3 first**, as the selection rule says, and probe again on the run that ships.
+
+The owner chose the third on 2026-12-17. Runs 2 and 3 are in [the record](#the-record), `f2` ships, and the Day 180 steps were written against its apps. Their change requests state the rule as a person at the desk would, not every place it reaches, which was the point of the second option. The three Day 180 dry runs on `f2`'s apps are in [the dry run](dry-run.md#results-day-180-three-runs-on-the-sealed-round).

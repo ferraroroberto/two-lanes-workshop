@@ -62,6 +62,13 @@ def test_button_words_are_not_read_as_a_status() -> None:
     assert tool_row("<p>family tent</p>", "family tent") is None
 
 
+def test_a_form_label_is_not_read_as_a_status() -> None:
+    # A checkbox's caption names the action, as a button's does: the row's status is still on_loan.
+    page = ('<table><tr><td>family tent</td><td class="status">on_loan</td>'
+            '<td><label><input type="checkbox"> Damaged</label></td></tr></table>')
+    assert row_status(tool_row(page, "family tent"), "family tent") == "on_loan"
+
+
 def test_a_lane_without_the_endpoints_is_not_confirmed() -> None:
     """The untouched starter answers 404 to every action, so agreement cannot be claimed."""
     with LaneApp(CLONE_ROOT / "starter", Path(sys.executable)) as app:

@@ -1,25 +1,25 @@
 {
   "step": 6,
   "title": {
-    "es": "Cambian las normas",
-    "en": "The rules change"
+    "es": "Un aviso del mostrador",
+    "en": "A report from the desk"
   },
   "change_request": {
-    "es": "Cambio de normas: una reserva lista caduca a las 48 h y pasa al siguiente. La lista de espera ordena primero a los Plus y luego por orden de llegada.",
-    "en": "A rule change: a ready reservation expires after 48 h and passes to the next member. The waitlist puts Plus members first, then first come, first served."
+    "es": "Un aviso del mostrador: Noa tiene el cortasetos desde hace más de un mes. En la página principal sale como vencido, pero en su página de socia no: ahí parece que va bien.",
+    "en": "A report from the desk: Noa has had the hedge trimmer for over a month. The main page shows it as overdue, but her member page does not: there it looks fine."
   },
   "rung": {
     "name": {
-      "es": "Registro de decisiones (ADR)",
-      "en": "Decision record (ADR)"
+      "es": "Reproducir antes de arreglar",
+      "en": "Reproduce first, then fix"
     },
     "why": {
-      "es": "Una decisión escrita antes de tocar el código deja que un chat nuevo cambie una norma sin romper las de alrededor.",
-      "en": "A decision written down before the code lets a fresh chat change one rule without breaking the ones around it."
+      "es": "Un test que falla demuestra que encontraste el fallo y no solo un síntoma; la lección evita que vuelva.",
+      "en": "A failing test proves you found the bug, not just a symptom, and the lesson keeps it from coming back."
     }
   },
   "debrief": {
-    "es": "¿Qué comportamiento anterior se rompió en el carril A? ¿Lo detectó el juez?",
-    "en": "Which old behaviour broke in lane A? Did the judge catch it?"
+    "es": "¿Qué carril escribió primero un test que fallaba? ¿Hay otra página que calcule «vencido» por su cuenta?",
+    "en": "Which lane wrote a failing test first? Is there another page that works out \"overdue\" on its own?"
   }
 }

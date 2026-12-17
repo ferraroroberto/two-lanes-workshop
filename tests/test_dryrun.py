@@ -396,3 +396,75 @@ def test_the_person_answers_only_what_was_asked() -> None:
 
 def _no_picker(message: str, lines: list[str]) -> list[int]:
     raise AssertionError("the picker must not be asked")
+
+
+# --- the Day 180 dry run: every step from the aged commit ---
+
+def _open_aged(shop, day, **options) -> int:
+    """Stands for `open.bat day180`: two aged lanes, each with its commit tagged day-180."""
+    from src.workshop.lanes import commit_all, init_repository
+
+    for name in ("a", "b"):
+        lane = shop.lane(name)
+        lane.mkdir(parents=True)
+        (lane / "app.py").write_text(f"AGED = {name!r}\n", encoding="utf-8")
+        init_repository(lane)
+        commit_all(lane, "request 36")
+        git(lane, "tag", "day-180")
+    return 0
+
+
+def _fake_day180_judge(shop, step, **options):
+    maintenance = {"step_tests": [1, 2], "regressions": [], "unconfirmed": [],
+                   "places": {"expected": 2, "still_old": ["the due date"], "outside": [], "extra_files": []}}
+    lane = {"tests": [{"outcome": "passed"}], "shape": {"loc": 10}, "maintenance": maintenance}
+    record = {"step": step, "score_line": f"STEP {step} fake", "summary": "fake", "lanes": {"a": lane, "b": lane}}
+    with (shop.home / "results.jsonl").open("a", encoding="utf-8") as results:
+        results.write(json.dumps(record) + "\n")
+    return 0
+
+
+def test_each_day180_step_starts_from_the_aged_commit_in_both_lanes(isolated: Path,
+                                                                     monkeypatch: pytest.MonkeyPatch) -> None:
+    from src.workshop.dryrun import day180
+
+    monkeypatch.setattr(day180, "open_round", _open_aged)
+    monkeypatch.setattr(day180, "facilitator_passwords",
+                        lambda: {**{f"STEP_{n}": f"pw-{n}" for n in range(1, 8)}, "DAY180": "pw-round"})
+    monkeypatch.setattr(run, "judge", _fake_day180_judge)
+    seen: dict[str, list[str]] = {}
+
+    class Watching(FakeAgent):
+        def __call__(self, prompt: Prompt, *, name: str, lane: Path, **rest) -> Call:
+            seen[name] = sorted(path.name for path in lane.iterdir() if path.suffix == ".txt")
+            return super().__call__(prompt, name=name, lane=lane, **rest)
+
+    agent = Watching()
+    options = run.Options(steps=day180.parse_day180_steps("4-5"), name="d", resume=False, budget=200,
+                          model=copilot.MODEL_ID, timeout_s=60, runs=isolated / "runs", lanes_root=isolated / "lanes",
+                          answers=answers.ASKED)
+
+    assert day180.day180_run(options, agent=agent, picker=_no_picker) == 0
+
+    record = load_json(isolated / "runs" / "d" / "run.json")
+    # Step 5 sees nothing step 4 left: each lane was put back at the aged commit first.
+    assert seen["a-05"] == [] and seen["b-05.questions"] == []
+    for number in ("4", "5"):
+        step = record["steps"][number]
+        assert step["from_aged"] == {"a": True, "b": True}
+        assert step["start"] == record["aged"]
+        assert step["maintenance"]["a"]["places"]["still_old"] == ["the due date"]
+    sessions = [prompt.session for name, prompt in agent.calls if name.startswith("a-")]
+    assert len(set(sessions)) == 2 and all(prompt.autopilot for name, prompt in agent.calls if name.startswith("a-"))
+    lane_b = [prompt for name, prompt in agent.calls if name.startswith("b-")]
+    assert lane_b[0].session == lane_b[1].session != lane_b[2].session
+    assert lane_b[0].text.startswith("Sigue prompts/grill.md")
+
+
+def test_day180_steps_parse_within_day180() -> None:
+    from src.workshop.dryrun import day180
+
+    assert day180.parse_day180_steps(None) == [4, 5, 6, 7]
+    assert day180.parse_day180_steps("6") == [6]
+    with pytest.raises(WorkshopError, match="within Day 180"):
+        day180.parse_day180_steps("3-5")

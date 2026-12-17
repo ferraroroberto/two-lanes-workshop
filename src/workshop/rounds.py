@@ -88,7 +88,7 @@ def make_round(shop: Workshop, *, ask: Ask = ask_password) -> None:
             if files is None:
                 make_sandbox(shop.clone, target)
             else:
-                _unpack(files, name.upper(), target)
+                unpack_lane(files, name.upper(), target)
         put_bytes(staging / "GUIDE.md", (shop.clone / "steps" / "rounds" / f"{shop.day}.md").read_bytes())
         move_folder(staging, shop.round_folder)
     except OSError as exc:
@@ -119,7 +119,7 @@ def _check_sealed(files: dict[str, bytes], zip_name: str) -> None:
             raise WorkshopError(f"{zip_name} has no git history for lane {lane}. Nothing was changed.")
 
 
-def _unpack(files: dict[str, bytes], prefix: str, target: Path) -> None:
+def unpack_lane(files: dict[str, bytes], prefix: str, target: Path) -> None:
     for entry, data in files.items():
         parts = entry_parts(entry)
         if parts[0] == prefix:
