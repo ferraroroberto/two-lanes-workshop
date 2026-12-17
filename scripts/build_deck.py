@@ -25,9 +25,8 @@ log = logging.getLogger("workshop")
 
 LANGUAGES = ("en", "es")
 STEP_MINUTES = 15
-#: Minutes into a step at which everyone judges, and at which the debrief starts.
-JUDGE_MINUTE, DEBRIEF_MINUTE = 10, 12
-LAST_STEP = material.STEPS[-1]
+#: Minutes into a step at which the Day 180 prediction is asked, everyone judges, and the debrief starts.
+PREDICT_MINUTE, JUDGE_MINUTE, DEBRIEF_MINUTE = 1, 10, 12
 PASSWORDS_SCRIPT = "passwords.local.js"
 #: The facilitator's own password opens every solution, so it never reaches a deck.
 SLIDE_PASSWORD_KEYS = tuple(key for key in material.PASSWORD_KEYS if key != "FACILITATOR")
@@ -53,8 +52,10 @@ def _in_language(value: Any, language: str) -> Any:
     return value
 
 
-def _step_slides(clone: Path, texts: dict[str, str], language: str, step: int, start: str) -> list[dict[str, Any]]:
-    """One step's three slides: the change request, the password and the debrief question."""
+def _step_slides(clone: Path, texts: dict[str, str], language: str, step: int, start: str,
+                 *, day: str, first: bool, last: bool) -> list[dict[str, Any]]:
+    """One step's slides. Day 1: the change request, the password and the debrief question.
+    Day 180 adds the prediction after the request, and never offers a rescue."""
     folder = f"{step:02d}"
     source = _in_language(_read_json(clone / "steps" / folder / "slide.json"), language)
     words = {"step": step, "next": step + 1, "folder": folder, "name": source["rung"]["name"]}
@@ -62,45 +63,60 @@ def _step_slides(clone: Path, texts: dict[str, str], language: str, step: int, s
     def text(key: str) -> str:
         return texts[key].format(**words)
 
-    blocks = [
-        {"label": text("rung"), "text": source["rung"]["why"]},
-        {"label": text("lane_a"), "text": text("paste_a_first" if step == 1 else "paste_a")},
-        {"label": text("lane_b"), "text": text("paste_b")},
-    ]
-    if step == LAST_STEP:
-        blocks.insert(1, {"label": text("bug_label"), "text": text("bug_first")})
+    day180 = day == "day180"
+    if day180:
+        blocks = [{"label": text("lane_a"), "text": text("paste_a")}, {"label": text("lane_b"), "text": text("paste_b")}]
+        if not first:
+            blocks.insert(0, {"label": text("reset_label"), "text": text("reset")})
+    else:
+        blocks = [
+            {"label": text("rung"), "text": source["rung"]["why"]},
+            {"label": text("lane_a"), "text": text("paste_a_first" if first else "paste_a")},
+            {"label": text("lane_b"), "text": text("paste_b")},
+        ]
     judging = [{"label": text("judge_label"), "text": text("judge")}]
-    if step < LAST_STEP:
+    if not day180 and not last:
         judging.append({"label": text("rescue_label"), "text": text("rescue")})
-    return [
-        {"id": f"step-{folder}", "kind": "step", "time": start, "kicker": text("kicker"),
-         "title": source["title"], "text": source["change_request"], "blocks": blocks, "image": f"step-{folder}.png"},
+    slides = [{"id": f"step-{folder}", "kind": "step", "time": start, "kicker": text("kicker"),
+               "title": source["title"], "text": source["change_request"], "blocks": blocks,
+               "image": f"step-{folder}.png"}]
+    if day180:
+        slides.append({"id": f"predict-{folder}", "kind": "predict", "time": _later(start, PREDICT_MINUTE),
+                       "kicker": text("predict_kicker"), "title": text("predict_title"),
+                       "text": text("predict"), "blocks": [{"label": text("predict_label"), "text": text("predict_counts")}],
+                       "image": "predict.png"})
+    slides += [
         {"id": f"password-{folder}", "kind": "password", "time": _later(start, JUDGE_MINUTE),
          "kicker": text("password_kicker"), "title": text("password_title"), "password": f"STEP_{step}",
          "blocks": judging},
         {"id": f"debrief-{folder}", "kind": "debrief", "time": _later(start, DEBRIEF_MINUTE),
          "kicker": text("debrief_kicker"), "title": source["debrief"], "text": text("debrief"), "image": "debrief.png"},
     ]
+    return slides
 
 
 def deck_slides(clone: Path, language: str) -> list[dict[str, Any]]:
     """Every slide of one deck, in order."""
     content = _read_json(clone / "deck" / "slides.json")
-    texts = _in_language(content["steps"], language)
+    steps = _in_language(content["steps"], language)
     slides: list[dict[str, Any]] = []
     for entry in content["slides"]:
         if entry["kind"] == "steps":
+            texts = {**steps["shared"], **steps[entry["round"]]}
             for number, step in enumerate(range(entry["first"], entry["last"] + 1)):
                 start = _later(entry["time"], number * STEP_MINUTES)
-                slides += _step_slides(clone, texts, language, step, start)
+                slides += _step_slides(clone, texts, language, step, start, day=entry["round"],
+                                       first=step == entry["first"], last=step == entry["last"])
             continue
         slide = _in_language(entry, language)
         if slide["kind"] == "ladder":
             slide["numbered"] = True
-            slide["bullets"] = [
+            names = [
                 _read_json(clone / "steps" / f"{step:02d}" / "slide.json")["rung"]["name"][language]
                 for step in material.STEPS
             ]
+            notes = slide.pop("notes", None)
+            slide["bullets"] = [f"{name}: {note}" for name, note in zip(names, notes, strict=True)] if notes else names
         slides.append(slide)
     return slides
 

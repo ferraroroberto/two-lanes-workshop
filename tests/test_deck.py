@@ -50,13 +50,31 @@ def test_the_committed_decks_are_fresh() -> None:
     assert build_deck.stale(CLONE_ROOT) == []
 
 
+def _rounds() -> dict[str, range]:
+    """The steps each round of the day works through, as the deck's source lists them."""
+    content = json.loads((DECK / "slides.json").read_text(encoding="utf-8"))
+    return {entry["round"]: range(entry["first"], entry["last"] + 1)
+            for entry in content["slides"] if entry["kind"] == "steps"}
+
+
+def _step_source(step: int) -> dict[str, Any]:
+    return json.loads((CLONE_ROOT / "steps" / f"{step:02d}" / "slide.json").read_text(encoding="utf-8"))
+
+
+def test_the_two_rounds_cover_every_step_once() -> None:
+    rounds = _rounds()
+
+    assert list(rounds) == ["day1", "day180"]
+    assert [step for steps in rounds.values() for step in steps] == list(material.STEPS)
+
+
 @pytest.mark.parametrize("language", build_deck.LANGUAGES)
-def test_each_step_has_its_slides_with_the_change_request_it_ships(language: str) -> None:
+def test_each_day_1_step_has_its_slides_with_the_change_request_it_ships(language: str) -> None:
     slides = build_deck.deck_slides(CLONE_ROOT, language)
     ids = [slide["id"] for slide in slides]
 
-    for step in material.STEPS:
-        source = json.loads((CLONE_ROOT / "steps" / f"{step:02d}" / "slide.json").read_text(encoding="utf-8"))
+    for step in _rounds()["day1"]:
+        source = _step_source(step)
         first = ids.index(f"step-{step:02d}")
         assert ids[first:first + 3] == [f"{kind}-{step:02d}" for kind in ("step", "password", "debrief")]
         change, password, debrief = slides[first:first + 3]
@@ -64,6 +82,48 @@ def test_each_step_has_its_slides_with_the_change_request_it_ships(language: str
         assert source["rung"]["why"][language] in [block["text"] for block in change["blocks"]]
         assert password["password"] == f"STEP_{step}"
         assert debrief["title"] == source["debrief"][language]
+
+
+@pytest.mark.parametrize("language", build_deck.LANGUAGES)
+def test_each_day_180_step_asks_for_the_prediction_before_the_password(language: str) -> None:
+    slides = build_deck.deck_slides(CLONE_ROOT, language)
+    ids = [slide["id"] for slide in slides]
+
+    for step in _rounds()["day180"]:
+        source = _step_source(step)
+        first = ids.index(f"step-{step:02d}")
+        assert ids[first:first + 4] == [f"{kind}-{step:02d}" for kind in ("step", "predict", "password", "debrief")]
+        change, predict, password, debrief = slides[first:first + 4]
+        assert change["text"] == source["change_request"][language]
+        # The rung is already in lane B's aged app, so the step slide does not hand one over.
+        assert source["rung"]["why"][language] not in [block["text"] for block in change["blocks"]]
+        assert change["time"] < predict["time"] < password["time"] < debrief["time"]
+        assert password["password"] == f"STEP_{step}"
+        assert debrief["title"] == source["debrief"][language]
+
+
+@pytest.mark.parametrize("language", build_deck.LANGUAGES)
+def test_only_day_1_offers_a_rescue_and_only_day_180_a_reset(language: str) -> None:
+    slides = build_deck.deck_slides(CLONE_ROOT, language)
+    rounds = _rounds()
+
+    def holding(command: str) -> list[str]:
+        return [slide["id"] for slide in slides if command in json.dumps(slide, ensure_ascii=False)]
+
+    # A rescue on Day 180 would put a Day 1 solution over the aged app, and Day 1's last step has no step after it.
+    assert holding("rescue.bat") == [f"password-{step:02d}" for step in rounds["day1"][:-1]]
+    # The first Day 180 step opens on the aged app as it was unpacked, so only the later ones reset.
+    assert holding("reset.bat") == [f"step-{step:02d}" for step in rounds["day180"][1:]]
+
+
+@pytest.mark.parametrize("language", build_deck.LANGUAGES)
+def test_the_reveal_names_every_rung_with_what_it_catches(language: str) -> None:
+    slides = {slide["id"]: slide for slide in build_deck.deck_slides(CLONE_ROOT, language)}
+    names = [_step_source(step)["rung"]["name"][language] for step in material.STEPS]
+
+    assert [bullet.split(": ")[0] for bullet in slides["reveal-rungs"]["bullets"]] == names
+    assert all(bullet.split(": ", 1)[1] for bullet in slides["reveal-rungs"]["bullets"])
+    assert slides["ladder"]["bullets"] == names
 
 
 def test_a_changed_step_leaves_the_decks_stale_until_they_are_rebuilt(tmp_path: Path) -> None:

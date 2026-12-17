@@ -4,7 +4,8 @@ Read it the night before and keep it open on the day. English throughout; the li
 
 - [Run of show](#run-of-show)
 - [What to say](#what-to-say)
-- [The step loop](#the-step-loop)
+- [The Day 1 step loop](#the-day-1-step-loop)
+- [The Day 180 step loop](#the-day-180-step-loop)
 - [Failure playbook](#failure-playbook)
 - [A week before](#a-week-before)
 - [Night-before checklist](#night-before-checklist)
@@ -13,33 +14,44 @@ Read it the night before and keep it open on the day. English throughout; the li
 
 ## Run of show
 
-10:00 to 14:00, with a 30-minute break. Both decks carry the same times in the corner of each slide.
+10:00 to 14:00, with a 30-minute break. Both decks carry the same times in the corner of each slide. The day has two rounds: Day 1, where both lanes build the app from the start, and Day 180, where they maintain the app as it aged in each lane ([rung map](rung-map.md)).
 
 | Time | Slides | Block | What happens | You do |
 |---|---|---|---|---|
-| 10:00–10:20 | 1–8 | Opening | "The model isn't smart enough" against structure. The ladder. The rules of the two lanes. The scoreboard QR on the stage. | Everyone joins the scoreboard with a nickname. |
-| 10:20–10:35 | 9 | Setup, live | `git clone` → `setup.bat` → two VS Code windows → pick the model in both → `judge.bat 0` shows the starter passing 3/3 in both lanes. | Walk the room. Pre-work means this confirms the install rather than doing it. |
-| 10:35–11:35 | 10–21 | Steps 1–4 | Borrow → waitlist → overdue → repair: four rounds of the step loop. | Password slide at minute 10 of each step; one debrief question per step. |
-| 11:35–12:05 | 22 | Break | The scoreboard stays on the stage, so the gap after step 4 is the talk of the coffee. | Help anyone whose lane B needs `rescue.bat 5`. |
-| 12:05–12:50 | 23–31 | Steps 5–7 | Tiers → rule change → field bug: the cumulative steps. | After step 6, show the room's largest lane A file next to the median lane B one. |
-| 12:50–13:10 | 32–33 | Reveal | `judge.bat final`: the full suite on both lanes, the cost in prompts and the plain-language report. The final board shows the room average, A against B, step by step. | Three volunteers read their lane A summary aloud. Then ask: same model, so what made the difference? |
-| 13:10–13:40 | 34 | Your repo | Each person opens one of their own repos and applies rungs 1 and 3 (an instruction file and one gate command), adapted from the templates. Pairs share one learning. | Send the cheat sheet as the take-home. It is not in this repo. |
-| 13:40–14:00 | 35 | Q&A and survey | A private feedback form on facilitation-suite, then a 10-minute buffer for overruns. | Close on time. |
+| 10:00–10:20 | 1–9 | Opening | "The model isn't smart enough" against structure. The two rounds. The ladder. The rules of the two lanes. The scoreboard QR on the stage. | Everyone joins the scoreboard with a nickname. |
+| 10:20–10:35 | 10 | Setup, live | `git clone` → `setup.bat` → `open.bat day1` → two VS Code windows → pick the model in both → `judge.bat 0` shows the starter passing 3/3 in both lanes. | Walk the room. Pre-work means this confirms the install rather than doing it. |
+| 10:35–11:20 | 11–19 | Day 1, steps 1–3 | Borrow and return → waitlist → overdue and fees: three rounds of the [Day 1 step loop](#the-day-1-step-loop). | Password slide at minute 10 of each step; one debrief question per step. |
+| 11:20–11:35 | 20–23 | Day 1 debrief and fast-forward | "Lane B did paperwork." Then six months pass: where the aged apps came from, and the Day 180 password. | Show an aged app's `git log`. Everyone runs `open.bat day180` before the break. |
+| 11:35–12:05 | 24 | Break | `open.bat day180` finishes installing. The scoreboard stays on the stage. | Help anyone whose Day 180 did not open. |
+| 12:05–13:05 | 25–40 | Day 180, steps 4–7 | Four rounds of the [Day 180 step loop](#the-day-180-step-loop), each with a prediction first. | Prediction slide before anyone pastes; password slide at minute 10; the room's prediction is revealed in the debrief. |
+| 13:05–13:20 | 41–44 | Reveal | Which rung caught what, the control step, and the aged apps' git history. | Three volunteers read their lane A summary aloud. Say which step was the control only now. |
+| 13:20–13:45 | 45 | Your repo | Each person opens one of their own repos and applies rungs 1 and 3 (an instruction file and one gate command), adapted from the templates. Pairs share one learning. | Send the cheat sheet as the take-home. It is not in this repo. |
+| 13:45–14:00 | 46 | Feedback and buffer | A private feedback form on facilitation-suite (5 minutes), then a 10-minute buffer for overruns. | Close on time. |
+
+**Timings.** Every step is 15 minutes in both rounds: 3 × 15 on Day 1 and 4 × 15 on Day 180, so the blocks add up to the clock above and the last block keeps its 10-minute buffer. The three Day 180 dry runs are not made yet, so the Day 180 block is budgeted, not confirmed against them. The only Day 180 timing on record is a probe on the aged apps, where the longest change took under 4 minutes of agent time, lane B's question round included ([the probe](aging.md#day-180-probe)).
+
+**Not confirmed yet.**
+
+- The Day 180 round is not sealed, so slide 23 shows `••••` and `open.bat day180` has nothing to open.
+- The Day 180 step slides take their text from `steps/04` to `steps/07`, which still hold the earlier texts. They are replaced by the Day 180 steps, and the decks are rebuilt from them.
 
 ## What to say
 
-### Opening (slides 1–8, 20 minutes)
+### Opening (slides 1–9, 20 minutes)
 
 - Start from the room's own complaint: "give me a smarter model, give me more tokens".
 - State the claim as a question the room will answer, not as a result you already have.
+- Say the shape of the day once, on the rounds slide: build it today, then jump six months and maintain it.
 - Lane A is not a straw man: everyone starts there, and "please write clean code" is allowed.
 - On the scoreboard slide, wait until the stage shows people joining before moving on.
 
 **ES:** «Cada vez que algo no sale, pedimos un modelo más listo. Hoy lo vamos a comprobar: mismo modelo, misma tarea, distinta estructura. Vais a tener dos sesiones de Copilot a la vez, en vuestro portátil.»
 
+**ES:** «Hoy hay dos rondas: primero construimos la app, y luego saltamos seis meses y la mantenemos.»
+
 **ES:** «El carril A es como trabajamos casi todos el primer día. No es trampa ni sabotaje: pedid código limpio si queréis.»
 
-### Setup (slide 9, 15 minutes)
+### Setup (slide 10, 15 minutes)
 
 1. `git clone`, then `setup.bat` and `open.bat day1` in the cloned folder.
 2. Each VS Code window asks whether to trust the folder. Until the answer is yes, the agent is off ([workshop lanes](lanes.md#what-the-workspace-cannot-control)). Trusting the parent folder covers both.
@@ -48,36 +60,52 @@ Read it the night before and keep it open on the day. English throughout; the li
 
 **ES:** «Confiad en las dos carpetas, elegid el mismo modelo en las dos ventanas y lanzad `judge.bat 0`. Los dos carriles tienen que dar 3 de 3.»
 
-### Break (slide 22)
+### Day 1 debrief and the fast-forward (slides 20–23, 15 minutes)
+
+1. **The debrief (slide 20, 5 minutes).** Ask what lane B read and wrote before its first line, and how much longer it took. Let people say "paperwork". Do not defend it: the next round is where it is meant to pay.
+2. **Six months (slide 21, 1 minute).** Say that the room now holds two apps that lived through half a year of change requests, and that it will maintain them, not build them.
+3. **Where the aged apps came from (slide 22, 2 minutes).** Say four things, in this order, so nobody reads lane A as a straw man:
+   - A real agent made them, with the same model and the same change requests in each lane (the factory, [aging](aging.md)).
+   - Lane A had plain prompts. Lane B climbed each rung at the request where the [rung map](rung-map.md) puts it.
+   - Nobody wrote lane A badly on purpose, and no request was tuned so that lane A fails.
+   - Every request is one commit, so the history is real. Run `git log --oneline` in an aged app on the projector, from your own laptop with Day 180 already open.
+4. **The Day 180 password (slide 23, 7 minutes).** Everyone runs `open.bat day180`, types the password and trusts both folders. The installs finish during the break, so a wrong password or a sandbox that will not start shows up while there is time to fix it.
+
+**ES:** «El carril B ha hecho papeleo, ¿verdad? Guardad esa sensación: ahora saltamos seis meses.»
+
+**ES:** «Estas apps no las ha escrito nadie a mano. Las hizo un agente real, con el mismo modelo y las mismas peticiones en los dos carriles. Y el historial de git es el de verdad.»
+
+### Break (slide 24)
 
 Leave the scoreboard on the stage.
 
-**ES:** «Volvemos a las 12:05. Si vuestro carril B está roto, `rescue.bat 5` antes de volver.»
+**ES:** «Volvemos a las 12:05. Si vuestro Día 180 no se ha abierto, decidlo ahora.»
 
-### Reveal (slides 32–33, 20 minutes)
+### Reveal (slides 41–44, 15 minutes)
 
-- Show the final password slide, wait for `judge.bat final` on every laptop, then go to the question.
-- Ask three volunteers to read their lane A summary aloud.
-- The scoreboard takes steps 1 to 7 only, so the final run is read on each laptop and is not pasted.
-- **If the two lanes score alike, say so.** The [dry run](dry-run.md#results-three-runs-steps-1-7) on the Copilot CLI showed exactly that. Then compare what the score does not carry: the questions lane B asked, the files each lane left behind, and what each person would trust.
+- Start from the question slide, and take Day 1's cost before Day 180's gain.
+- On slide 42, go through the rungs the judge's numbers showed in this room. Do not claim a rung caught something the numbers do not show.
+- On slide 43, say which Day 180 step was the control, what each lane did there and whether lane B tied. The facilitator's sealed material names it; no public file does. Do it only now, after the room has predicted every step.
+- On slide 44, run `git log --oneline` in lane B's aged app and find where a rung arrived; the rung schedule is in [aging](aging.md#the-backlog).
+- **If the two lanes score alike, say so.** The [dry run](dry-run.md#results-three-runs-steps-1-7) and the [probe on the aged apps](aging.md#day-180-probe) both showed lane A level with lane B on tests. What differed was shape: where a rule is written, how many files a change touched, how big the largest file grew. Then compare what the score does not carry: the questions lane B asked, the files each lane left behind, and what each person would trust.
 
 **ES:** «Mismo modelo en las dos ventanas. ¿Qué ha marcado la diferencia? ¿Y dónde no la ha habido?»
 
-### Your repo (slide 34, 30 minutes)
+### Your repo (slide 45, 25 minutes)
 
 Open `steps/01/rung` and `steps/03/rung` on the projector as the templates. One instruction file and one gate command is enough to count as done.
 
 **ES:** «Abrid un repositorio vuestro. Dos cosas: un archivo de instrucciones y una sola orden que diga si está bien. Luego, en parejas, contad una cosa que hayáis aprendido.»
 
-### Close (slide 35)
+### Close (slide 46)
 
 Put the feedback form on the stage and say that the answers are private.
 
 **ES:** «Unas preguntas rápidas; las respuestas solo las veo yo. Gracias.»
 
-## The step loop
+## The Day 1 step loop
 
-Identical for steps 1 to 7. Each step has three slides: the change request, the password and the debrief question.
+Identical for steps 1 to 3. Each step has three slides: the change request, the password and the debrief question.
 
 | Minute | Room | Lane A window | Lane B window |
 |---|---|---|---|
@@ -85,12 +113,12 @@ Identical for steps 1 to 7. Each step has three slides: the change request, the 
 | 2–3 | "Paste and go" in both windows | Paste `prompt-a.es.md` into the **same old chat**; autopilot runs | **New chat**; paste `prompt-b.es.md`; the agent asks **one round of at most 3** questions, the person answers from the step's answer card, it builds |
 | 3–10 | Both agents work at once; anyone can try the page in the browser | "Fix it" follow-ups allowed | From step 3, the agent runs `gate.bat` until green |
 | 10 | **Hard stop: the password slide** | `judge.bat N` scores both lanes, prints the summary and copies the score line | (same) |
-| 11–12 | Paste the score line into the phone board; the judge also asks how many prompts each lane took | (nothing) | If lane B is broken: `rescue.bat N+1` now, so the next step starts clean |
+| 11–12 | Paste the score line into the phone board; the judge also asks how many prompts each lane took | (nothing) | After steps 1 and 2, if lane B is broken: `rescue.bat N+1` now, so the next step starts clean |
 | 12–15 | Debrief: two volunteers project A next to B, the step's one question, a quick look round the room | (nothing) | (nothing) |
 
 **Hard rule:** at minute 10 everyone judges, whatever state the agents are in. Unfinished work scores what it scores.
 
-**The answer cards.** The change request states the step's endpoints and main rules, and leaves out the contract's "Settled" answers: the edge cases, and what happens when two rules meet. Those, with the step's rules, are on the step's answer card, `answer-card.es.md` in the step's folder under `steps/` (English in `answer-card.en.md`). Each person has the seven cards printed, face down, and turns over the step's card when lane B asks its questions. They answer only what was asked, in their own words, as whoever asked for the change would. The card never goes into lane A: lane A gets the change request verbatim and settles the edge cases silently. A lane B that asks nothing gets no card either, and that is data for the debrief.
+**The answer cards.** The change request states the step's endpoints and main rules, and leaves out the contract's "Settled" answers: the edge cases, and what happens when two rules meet. Those, with the step's rules, are on the step's answer card, `answer-card.es.md` in the step's folder under `steps/` (English in `answer-card.en.md`). Each person has the step cards printed, face down, and turns over the step's card when lane B asks its questions. They answer only what was asked, in their own words, as whoever asked for the change would. The card never goes into lane A: lane A gets the change request verbatim and settles the edge cases silently. A lane B that asks nothing gets no card either, and that is data for the debrief.
 
 **The rules line.** From step 2 the judge's summary opens with two counts per lane: the rules the request states, and the rules it leaves to a question ([judge](judge.md#the-summary)). Read it out at the debrief. Lane A usually passes every stated rule, so the stated count shows it did what was asked; the open count shows where it guessed, and the step's card shows what it should have asked.
 
@@ -100,20 +128,48 @@ Identical for steps 1 to 7. Each step has three slides: the change request, the 
 
 Step by step:
 
-- **Step 1** is the only time lane A opens a new chat.
+- **Step 1** is the only time lane A opens a new chat on Day 1, and the one where lane B writes its layout map.
 - **Step 2:** walk the room during lane B's question round. A recommended answer can be wrong, so people should check it against the card before accepting it.
-- **Step 7:** run `bug.bat` first, so everyone sees the bug in a lane, or sees that it does not happen.
+- **Step 3:** from here lane B's agent runs `gate.bat`. There is no rescue after it: Day 180 starts from the aged apps, not from lane B's step 3.
+
+## The Day 180 step loop
+
+Identical for steps 4 to 7, on the aged apps. Each step has four slides: the change request, the prediction, the password and the debrief. Each step starts from the aged app in both lanes, not from the step before, so each result stands on its own.
+
+| Minute | Room | Lane A window | Lane B window |
+|---|---|---|---|
+| 0–1 | The step slide: the change request. From the second Day 180 step, everyone resets first | `reset.bat a` | `reset.bat b` |
+| 1–2 | **The prediction slide.** Everyone answers on the phone, before anything is pasted: which lane will break fewer old behaviours? | (nothing) | (nothing) |
+| 2–3 | "Paste and go" in both windows | **New chat**; paste `prompt-a.es.md`; autopilot runs | **New chat**; paste `prompt-b.es.md`; the agent asks **one round of at most 3** questions, the person answers from the step's answer card, it builds |
+| 3–10 | Both agents work at once | "Fix it" follow-ups allowed | The agent runs `gate.bat` until green |
+| 10 | **Hard stop: the password slide** | `judge.bat N` scores both lanes, prints the summary with the maintenance checks and copies the score line | (same) |
+| 11–12 | Paste the score line into the phone board; the judge also asks how many prompts each lane took | (nothing) | (nothing) |
+| 12–15 | **Reveal the room's prediction on the stage**, then the judge's numbers. Two volunteers project A next to B, the step's one question, and the room names the rung that caught it | (nothing) | (nothing) |
+
+**The numbers to read out.** The summary adds, per lane ([judge](judge.md#day-180-maintenance-checks)): the step's own checks, the places changed out of the places expected, the places still holding the old rule, the old rule found elsewhere (a heuristic), the app files touched beyond the places, and the regressions, each named. Read the regressions first: they are what the room predicted.
+
+**"Said unsure".** The judge prints `unknown` for whether the agent said it was unsure before changing a rule that conflicts with an earlier decision, because a script cannot read it from the editor. The room answers it, and that answer is self-reported. The board's question for it is not confirmed here: if it is missing, ask for a show of hands and say it is self-reported.
+
+**The prediction.** The question is filed as facilitation-suite#726, and whether it is on the board yet is not confirmed here. Until it is, take the prediction by a show of hands.
+
+**Naming the rung.** Use lane B's side of the story: which file, record or check it had because of a rung. Where lane B got no help from its structure, say so. A tie is a result. Say nothing about which step is the control until the reveal.
+
+**ES:** «Antes de pegar nada: apostad en el móvil qué carril romperá menos cosas.»
+
+**ES:** «¿Qué peldaño lo ha detectado? Y si ninguno ayudó, también vale decirlo.»
+
+**Resets.** `reset.bat a` and `reset.bat b` put each lane back at its aged commit (`day-180`) and keep what was there on a `before-reset-…` branch, so a lane's last step is still there to show.
 
 ## Failure playbook
 
 | What happens | What to do |
 |---|---|
-| Lane B is broken | `rescue.bat N+1` at minute 11, with the step N password. It commits the broken state first, so it can be shown in the debrief. |
+| Lane B is broken on Day 1 | `rescue.bat N+1` at minute 11 after steps 1 and 2, with the step N password. It commits the broken state first, so it can be shown in the debrief. |
 | Lane A will not start | It scores 0, and that is data. Lane A is never rescued. |
 | The model is not available | Both lanes switch to the same fallback model. Never one lane only. |
-| No network | Pre-work covers the clone and the packages. The agents still need the network to reach the model, so confirm it with the centre beforehand. |
+| No network | Pre-work covers the clone and the packages, and opening a round needs no network. The agents still need the network to reach the model, so confirm it with the venue beforehand. |
 | Someone is out of premium requests | Pair them with a neighbour. |
-| You are running late | Cut the step 6 debrief to one volunteer. Never cut a step or move minute 10. |
+| You are running late | Cut the debriefs to one volunteer, then shorten Your repo. The buffer is for overruns. Never cut a step or move minute 10. |
 | The agent is off | The folder is not trusted yet: trust it and open a new chat. |
 | Lane B never asks a question | Check that `chat.autoReply` is off in that person's user settings. Otherwise it is data: the card stays face down, and lane B guesses like lane A. |
 | Lane A asks for approval at every command | A user- or machine-level setting has switched auto-approval off, in both lanes. They approve by hand and carry on. |
@@ -121,7 +177,20 @@ Step by step:
 | `judge.bat` refuses the password | Check the step number against the slide. A password opens only its own step. |
 | The scoreboard refuses a line | Paste both lines, as copied. If the clipboard failed, copy them from the screen. |
 
+### Rounds
+
+| What happens | What to do |
+|---|---|
+| A wrong round password | `open.bat day180` says that password does not open `day180.zip`, and writes nothing. Check it is the Day 180 slide's, not a step's, then run it again. A password that opened is remembered, so a second run does not ask. |
+| `open.bat` says the app's packages are not downloaded | That laptop skipped pre-work. `setup.bat` needs the network once; after it, both rounds open with none. |
+| A sandbox that will not start | Run `open.bat day1` or `open.bat day180` again. It installs only what is missing, reopens the two windows and never replaces a sandbox. If the app still does not start, the judge scores that lane 0 ("app did not start"), which is data. Pair the person with a neighbour for the step. |
+| A lane ran out of time | The hard rule stands: judge at minute 10. On Day 1, lane B is rescued after steps 1 and 2. On Day 180 there is nothing to rescue: the next step opens with `reset.bat a` and `reset.bat b`. |
+| Someone ran `rescue.bat 4` to `7` on Day 180 | It does not refuse: it saves lane B's state in a `broken-before-step-N` commit, then puts a Day 1 solution over the aged app. Run `reset.bat b` to get the aged app back. Never hand out a rescue on Day 180. |
+| Day 180 did not open at the break | Run `open.bat day180` in the break: the sandboxes are built in a hidden folder and moved into place only when whole, so a failed run leaves nothing to clean. |
+
 ## A week before
+
+A participant ends the day with four sandboxes: `day1\A`, `day1\B`, `day180\A` and `day180\B`, each with its own `.venv`. Pre-work makes the packages and the first pair. `setup.bat` creates the clone's `.venv` and downloads the app's packages once into a per-user folder, and `open.bat day1` builds Day 1's two sandboxes from them. The Day 180 pair cannot be made in advance, because that round is sealed until its password is shown. `open.bat day180` builds it on the day from the same downloaded packages, with no network. So the self-check's `App packages downloaded` line decides whether Day 180 opens ([pre-work](prework.md)).
 
 - [ ] Prepare the facilitation-suite feedback form that takes the self-check result: one text field, plus how you will know who sent it.
 - [ ] Send [the pre-work email](prework-email.md) with the date, the deadline and the form's link.
@@ -132,13 +201,13 @@ Step by step:
 - [ ] Pull `main`, then run the gate: `& .\scripts\verify-before-ship.ps1` ends with `GATE-RESULT: PASS`.
 - [ ] If a step, a rung or the contract changed, [rebuild the vault](#rebuilding-after-editing-a-step) and commit it.
 - [ ] Check the passwords file is there ([where the passwords live](#where-the-passwords-live)), with a copy somewhere safe.
-- [ ] Print the seven answer cards (`steps/01` to `07`, `answer-card.es.md`) for every participant, one set each, plus a spare set.
+- [ ] Print the answer cards (`steps/01` to `07`, `answer-card.es.md`) for every participant, one set each, plus a spare set.
 - [ ] Put the passwords in the deck: `& .\.venv\Scripts\python.exe -m scripts.build_deck --passwords`.
-- [ ] Open `deck/slideshow.html` and `deck/slideshow_es.html`, page through both, and read every password slide with nobody watching.
-- [ ] Prepare the facilitation-suite session: a Join slide, one Score board item and one Feedback form item. Check that a phone can join from outside your network.
+- [ ] Open `deck/slideshow.html` and `deck/slideshow_es.html`, page through both, and read every password slide with nobody watching. Slide 23 reads the key `DAY180`: it shows `••••` until the Day 180 round is sealed and that key is in the passwords file. Do not go to the room with `••••` on it.
+- [ ] Prepare the facilitation-suite session: a Join slide, one Score board item, a prediction question before each Day 180 step, and one Feedback form item. Check that a phone can join from outside your network.
 - [ ] Save the session's join QR as `deck/assets/scoreboard-qr.png`, or plan to show the Join slide from the stage.
 - [ ] Send the [score line example](score-line.md#examples) from your own phone, then hide it on the board.
-- [ ] On your own laptop: the model is still offered in VS Code, and `judge.bat 0` shows 3/3 in both lanes.
+- [ ] On your own laptop: the model is still offered in VS Code, `judge.bat 0` shows 3/3 in both lanes, and Day 180 is open, so `git log --oneline` runs in both aged apps for slide 22.
 - [ ] Pack the charger, the clicker and the display adapter.
 
 After the day, delete `deck/passwords.local.js`.
@@ -155,9 +224,9 @@ After the day, delete `deck/passwords.local.js`.
 
 A presenter clicker sends Page Up and Page Down. The slide number stays in the address, so a reload keeps the place. For full screen, use the browser's own key (F11).
 
-**The password slides** show `••••` unless `deck/passwords.local.js` exists. `--passwords` writes it from the passwords file; git ignores it. It holds the step and final passwords, never the facilitator one. Advancing past a step slide shows that step's password, so do not click ahead.
+**The password slides** show `••••` unless `deck/passwords.local.js` exists. `--passwords` writes it from the passwords file; git ignores it. It holds the step and final passwords, never the facilitator one. A password slide follows the request slide on Day 1 and the prediction slide on Day 180, so do not click ahead of the minute.
 
-**Changing a slide.** The step slides come from each step's `slide.json`; every other text is in `deck/slides.json`. Then rebuild, and commit the generated files; the gate's `deck` stage fails on a stale one.
+**Changing a slide.** The step slides come from each step's `slide.json`; every other text is in `deck/slides.json`, with the texts of each round's steps under `steps`. Then rebuild, and commit the generated files; the gate's `deck` stage fails on a stale one.
 
 ```powershell
 & .\.venv\Scripts\python.exe -m scripts.build_deck
@@ -172,7 +241,8 @@ Each slot is a square PNG, 800 × 800, with a transparent background, in `deck/a
 | `title.png` | Title |
 | `ask.png` | "We need a smarter model" |
 | `premise.png` | The premise |
-| `ladder.png` | The ladder |
+| `rounds.png` | The two rounds |
+| `ladder.png` | The ladder, and the reveal's rung list |
 | `lane-a.png` | Lane A |
 | `lane-b.png` | Lane B |
 | `rules.png` | The rules |
@@ -185,9 +255,11 @@ Each slot is a square PNG, 800 × 800, with a transparent background, in `deck/a
 | `step-05.png` | Step 5 |
 | `step-06.png` | Step 6 |
 | `step-07.png` | Step 7 |
-| `debrief.png` | Every debrief slide |
+| `predict.png` | Every Day 180 prediction slide |
+| `debrief.png` | Every step's debrief slide, and the Day 1 debrief |
+| `fast-forward.png` | The fast-forward and where the aged apps came from |
 | `break.png` | Break |
-| `reveal.png` | The reveal |
+| `reveal.png` | The reveal, the control and the git history |
 | `your-repo.png` | Your repo |
 | `qa.png` | Q&A and survey |
 
