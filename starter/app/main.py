@@ -7,7 +7,7 @@ from pathlib import Path
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, Response
 from fastapi.templating import Jinja2Templates
 
 APP_DIR = Path(__file__).parent
@@ -15,6 +15,20 @@ APP_DIR = Path(__file__).parent
 # request-budget-exempt: a small local app with nothing polling it, so no request timing.
 app = FastAPI(title="Tool Library")
 templates = Jinja2Templates(directory=APP_DIR / "templates")
+
+# Sent on every response so no other site can frame the page and no browser guesses a content type.
+SECURITY_HEADERS = {
+    "X-Frame-Options": "DENY",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+}
+
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next) -> Response:
+    response = await call_next(request)
+    response.headers.update(SECURITY_HEADERS)
+    return response
 
 # Held in memory only, so every start begins from the same data.
 store = json.loads((APP_DIR / "seed.json").read_text(encoding="utf-8"))

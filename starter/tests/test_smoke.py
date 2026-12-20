@@ -21,3 +21,11 @@ def test_get_one_tool() -> None:
 
 def test_missing_tool_is_404() -> None:
     assert client.get("/api/tools/999").status_code == 404
+
+
+def test_every_response_carries_the_security_headers() -> None:
+    for path in ("/", "/api/tools", "/api/tools/999"):
+        headers = client.get(path).headers
+        assert headers["x-frame-options"] == "DENY"
+        assert headers["x-content-type-options"] == "nosniff"
+        assert headers["referrer-policy"] == "no-referrer"
