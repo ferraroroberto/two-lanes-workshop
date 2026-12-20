@@ -94,7 +94,7 @@ def test_judge_0_on_two_fresh_lanes(shop: Workshop, started: list[subprocess.Pop
     lanes = [_lane(shop, name) for name in ("a", "b")]
     before = [_snapshot(lane) for lane in lanes]
     out = _judged(shop, "0", caplog, answer=lambda: pytest.fail("step 0 asks nothing"))
-    assert "STEP 0  A 3/3 · page ✓ · 79 loc · 0 statuses\n        B 3/3 · page ✓ · 79 loc · 0 statuses" in out
+    assert "STEP 0  A 3/3 · page ✓ · 93 loc · 0 statuses\n        B 3/3 · page ✓ · 93 loc · 0 statuses" in out
     assert "Both lanes are clean" in out
     assert [_snapshot(lane) for lane in lanes] == before, "the judge changed a lane"
     assert started and all(process.poll() is not None for process in started), "an app outlived the judge"

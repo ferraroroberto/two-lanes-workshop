@@ -11,7 +11,7 @@ from src.workshop.shop import CLONE_ROOT, run
 WORKPLACE = re.compile(
     r"\b(compan(y|ies)|corporat\w*|corporativ\w*|employ(er|ee)s?|colleagues?|co-?workers?|workplace"
     r"|organi[sz]ations?|organizaci[oó]n|empresas?|compa[nñ]er[oa]s?|inform[aá]tica|training cent(re|er)"
-    r"|centro de formaci[oó]n|work (laptop|repo)s?|repositorios? de trabajo|polic(y|ies)|pol[ií]tica"
+    r"|centro de formaci[oó]n|work (laptop|repo)s?|repositorios? de trabajo|(?<!referrer-)polic(y|ies)|pol[ií]tica"
     r"|internal (documentation|package|index|url)s?|documentaci[oó]n interna|[ií]ndice interno)\b",
     re.IGNORECASE,
 )
