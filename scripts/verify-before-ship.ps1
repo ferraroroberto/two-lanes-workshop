@@ -5,7 +5,7 @@
 
 .DESCRIPTION
     Runs every stage even after one fails, so a single run shows everything that is
-    red: scripts/run_ratchets.py (each ratchet enabled in .fleet.toml, rules in
+    red: fleet_ratchets.run_ratchets (each ratchet enabled in .fleet.toml, rules in
     docs/<name>-ratchet.md, then pytest), the starter's own tests, the deck freshness
     check, the vault check (docs/facilitator-guide.md) and ruff.
 
@@ -94,7 +94,7 @@ if (-not (Test-Path $py)) {
 # pytest with the runtime write probe so a file the tests leave under a code folder fails.
 $pyAbs = (Resolve-Path $py).Path
 $env:PYTHONDONTWRITEBYTECODE = "1"
-Invoke-Stage "ratchets and tests" { & $pyAbs scripts/run_ratchets.py --tests $pyAbs -m pytest -q tests }
+Invoke-Stage "ratchets and tests" { & $pyAbs -m fleet_ratchets.run_ratchets --tests $pyAbs -m pytest -q tests }
 # A separate run: starter/ ships with its own pytest.ini, as the workshop lanes receive it.
 Invoke-Stage "starter tests" { & $pyAbs -m pytest -q -p no:cacheprovider starter/tests }
 # Rebuilds the decks in memory: a step edited without them is a stale slide in the room.

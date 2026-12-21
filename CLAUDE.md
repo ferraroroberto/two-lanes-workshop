@@ -16,7 +16,7 @@ A hands-on workshop run from a participant's clone: a starter app, per-step mate
 
 - Read `docs/layout.md` first; it is the source of truth for paths.
 - Before naming anything, read `docs/fleet-glossary.md` and `GLOSSARY.md`.
-- A new root folder or root file is declared in `.fleet.toml` and in `docs/layout.md`. A declared one that is not yet in `.ratchets/structure.json` is recorded by the PR that adds it, with `python scripts/structure_ratchet.py --update-baseline --allow-additions`.
+- A new root folder or root file is declared in `.fleet.toml` and in `docs/layout.md`. A declared one that is not yet in `.ratchets/structure.json` is recorded by the PR that adds it, with `python -m fleet_ratchets.structure_ratchet --update-baseline --allow-additions`.
 
 ## Gate stages
 
@@ -35,7 +35,7 @@ Each `.fleet.toml` ratchet table is one stage; a count may only go down against 
 - `docs/personal-data-ratchet.md`
 - `docs/glossary-ratchet.md`
 
-`scripts/run_ratchets.py` runs these, then `pytest`; the gate adds the starter's own tests (`starter/tests`), the deck freshness check, the vault check and `ruff`. A change that makes the workshop prove more about itself adds a test or a gate stage.
+`fleet_ratchets.run_ratchets` runs these, then `pytest`; the gate adds the starter's own tests (`starter/tests`), the deck freshness check, the vault check and `ruff`. A change that makes the workshop prove more about itself adds a test or a gate stage.
 
 Vendored files (the `[vendored]` table in `.fleet.toml`) are never edited in this repo.
 

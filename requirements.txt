@@ -10,3 +10,6 @@ pyzipper==0.4.0
 # The gate: unit tests and lint
 pytest==9.2.0
 ruff==0.17.6
+
+# The gate's ratchets (stdlib only, Python 3.11+); an update edits the version in this one line.
+fleet-ratchets @ https://github.com/ferraroroberto/project-scaffolding/releases/download/ratchets-v1.0.0/fleet_ratchets-1.0.0-py3-none-any.whl
