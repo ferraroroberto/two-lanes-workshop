@@ -4,7 +4,7 @@ The workshop's only web page is the starter app, a read-only tool library whose 
 GETs. The judge and the dry run call a lane's own app on loopback, or a facilitator-configured
 model endpoint; none of them fetches an address a request, a payload or a stored setting names.
 Each control below therefore carries a reasoned exempt marker, and the test at the bottom fails
-the day a surface appears that would need the real check from `tests/security/_security_contract.py`.
+the day a surface appears that would need the real check from `fleet_ratchets.security_contract`.
 """
 
 from __future__ import annotations
@@ -42,5 +42,5 @@ def test_the_starter_has_no_surface_that_needs_a_contract_check() -> None:
     assert "get" in decorators, "the starter declares no GET route: the scan is not reading its routes"
     assert not decorators & _WRITE_DECORATORS, (
         f"the starter now declares {sorted(decorators & _WRITE_DECORATORS)}: replace the matching "
-        "security-contract-exempt marker with the real check from tests/security/_security_contract.py"
+        "security-contract-exempt marker with the real check from fleet_ratchets.security_contract"
     )
