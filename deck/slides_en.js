@@ -105,7 +105,7 @@ window.DECK = {
       "image": "rules.png",
       "title": "The rules",
       "bullets": [
-        "The same model in both windows: Microsoft AI Code Flash 2.",
+        "The same model in both windows: MAI Code 2 Flash.",
         "At minute 10 everyone judges, whatever state it is in.",
         "Whatever it scores, it scores.",
         "On Day 1, lane B can be rescued. Lane A never.",
@@ -136,7 +136,7 @@ window.DECK = {
         "`git clone https://github.com/ferraroroberto/two-lanes-workshop`",
         "In the cloned folder: `.\\setup.bat`. Once only; after that nothing needs the network.",
         "`.\\open.bat day1`: two VS Code windows open. In each, press Restricted Mode, then Trust.",
-        "Pick Microsoft AI Code Flash 2 in both.",
+        "Pick MAI Code 2 Flash in both, not MAI Code 2.",
         "`.\\judge.bat 0`: both lanes show 3/3."
       ]
     },

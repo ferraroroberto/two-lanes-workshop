@@ -11,7 +11,8 @@ import pytest
 import pyzipper
 
 from src.workshop import __main__ as cli
-from src.workshop.shop import CLONE_ROOT, Workshop
+from src.workshop import selfcheck
+from src.workshop.shop import CLONE_ROOT, Workshop, run
 
 WRAPPERS = ("open", "reset", "rung", "rescue", "bug")
 
@@ -103,3 +104,34 @@ def test_the_guides_say_how_to_trust_a_folder_that_does_not_ask(name: str) -> No
     text = (CLONE_ROOT / name).read_text(encoding="utf-8")
 
     assert "Restricted Mode" in text and "Trust" in text
+
+
+MODEL = "MAI Code 2 Flash"
+
+
+def test_the_model_is_named_as_vs_code_lists_it() -> None:
+    tracked = run(["git", "ls-files", "*.md", "*.json", "*.js", "*.py", "*.html"], timeout=60,
+                  cwd=CLONE_ROOT).stdout.splitlines()
+    old_name = "Code " + "Flash 2"
+
+    assert "deck/slides.json" in tracked
+    assert [name for name in tracked if old_name in (CLONE_ROOT / name).read_text(encoding="utf-8")] == []
+    assert MODEL in (CLONE_ROOT / "docs" / "dry-run.md").read_text(encoding="utf-8")
+
+
+def test_whoever_picks_the_model_is_warned_about_its_neighbour() -> None:
+    deck = json.loads((CLONE_ROOT / "deck" / "slides.json").read_text(encoding="utf-8"))
+    setup = next(slide for slide in deck["slides"] if slide.get("id") == "setup")
+    guide = (CLONE_ROOT / "docs" / "facilitator-guide.md").read_text(encoding="utf-8")
+    question = next(texts for name, *texts in selfcheck.QUESTIONS if name == "Model visible")
+    picks = [*(" ".join(setup["bullets"][language]) for language in ("es", "en")), *question,
+             guide.split("### Setup")[1].split("\n### ")[0]]
+
+    for text in picks:
+        assert MODEL in text and re.search(r"MAI Code 2(?! Flash)", text)
+
+
+def test_git_ignores_a_root_env_file() -> None:
+    rules = (CLONE_ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
+
+    assert "/.env" in rules

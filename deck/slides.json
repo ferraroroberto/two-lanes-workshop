@@ -96,8 +96,8 @@
       "id": "rules", "kind": "list", "time": "10:00", "image": "rules.png",
       "title": {"es": "Las reglas", "en": "The rules"},
       "bullets": {
-        "es": ["El mismo modelo en las dos ventanas: Microsoft AI Code Flash 2.", "En el minuto 10 se juzga, esté como esté.", "Lo que puntúe, puntúa.", "El carril B se puede rescatar en el Día 1. El carril A, nunca.", "Cada paso del Día 180 vuelve a empezar desde la app envejecida."],
-        "en": ["The same model in both windows: Microsoft AI Code Flash 2.", "At minute 10 everyone judges, whatever state it is in.", "Whatever it scores, it scores.", "On Day 1, lane B can be rescued. Lane A never.", "Every Day 180 step starts again from the aged app."]
+        "es": ["El mismo modelo en las dos ventanas: MAI Code 2 Flash.", "En el minuto 10 se juzga, esté como esté.", "Lo que puntúe, puntúa.", "El carril B se puede rescatar en el Día 1. El carril A, nunca.", "Cada paso del Día 180 vuelve a empezar desde la app envejecida."],
+        "en": ["The same model in both windows: MAI Code 2 Flash.", "At minute 10 everyone judges, whatever state it is in.", "Whatever it scores, it scores.", "On Day 1, lane B can be rescued. Lane A never.", "Every Day 180 step starts again from the aged app."]
       }
     },
     {
@@ -112,8 +112,8 @@
       "id": "setup", "kind": "list", "time": "10:20", "image": "setup.png", "numbered": true,
       "title": {"es": "Preparación", "en": "Setup"},
       "bullets": {
-        "es": ["`git clone https://github.com/ferraroroberto/two-lanes-workshop`", "En la carpeta clonada: `.\\setup.bat`. Se hace una sola vez; después nada necesita la red.", "`.\\open.bat day1`: se abren dos ventanas de VS Code. En cada una, pulsa Restricted Mode y luego Trust.", "Elige Microsoft AI Code Flash 2 en las dos.", "`.\\judge.bat 0`: los dos carriles dan 3/3."],
-        "en": ["`git clone https://github.com/ferraroroberto/two-lanes-workshop`", "In the cloned folder: `.\\setup.bat`. Once only; after that nothing needs the network.", "`.\\open.bat day1`: two VS Code windows open. In each, press Restricted Mode, then Trust.", "Pick Microsoft AI Code Flash 2 in both.", "`.\\judge.bat 0`: both lanes show 3/3."]
+        "es": ["`git clone https://github.com/ferraroroberto/two-lanes-workshop`", "En la carpeta clonada: `.\\setup.bat`. Se hace una sola vez; después nada necesita la red.", "`.\\open.bat day1`: se abren dos ventanas de VS Code. En cada una, pulsa Restricted Mode y luego Trust.", "Elige MAI Code 2 Flash en las dos, no MAI Code 2.", "`.\\judge.bat 0`: los dos carriles dan 3/3."],
+        "en": ["`git clone https://github.com/ferraroroberto/two-lanes-workshop`", "In the cloned folder: `.\\setup.bat`. Once only; after that nothing needs the network.", "`.\\open.bat day1`: two VS Code windows open. In each, press Restricted Mode, then Trust.", "Pick MAI Code 2 Flash in both, not MAI Code 2.", "`.\\judge.bat 0`: both lanes show 3/3."]
       }
     },
     {"kind": "steps", "round": "day1", "first": 1, "last": 3, "time": "10:35"},
