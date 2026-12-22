@@ -5,7 +5,6 @@ import ast
 import getpass
 import json
 import re
-import subprocess
 from pathlib import Path
 
 import pytest
@@ -13,7 +12,7 @@ import pyzipper
 
 from src.workshop import __main__ as cli
 from src.workshop import selfcheck
-from src.workshop.shop import CLONE_ROOT, Workshop
+from src.workshop.shop import CLONE_ROOT, Workshop, run
 
 WRAPPERS = ("open", "reset", "rung", "rescue", "bug")
 
@@ -111,10 +110,11 @@ MODEL = "MAI Code 2 Flash"
 
 
 def test_the_model_is_named_as_vs_code_lists_it() -> None:
-    tracked = subprocess.run(["git", "ls-files", "*.md", "*.json", "*.js", "*.py", "*.html"], cwd=CLONE_ROOT,
-                             capture_output=True, text=True, encoding="utf-8", check=True).stdout.splitlines()
+    tracked = run(["git", "ls-files", "*.md", "*.json", "*.js", "*.py", "*.html"], timeout=60,
+                  cwd=CLONE_ROOT).stdout.splitlines()
     old_name = "Code " + "Flash 2"
 
+    assert "deck/slides.json" in tracked
     assert [name for name in tracked if old_name in (CLONE_ROOT / name).read_text(encoding="utf-8")] == []
     assert MODEL in (CLONE_ROOT / "docs" / "dry-run.md").read_text(encoding="utf-8")
 
