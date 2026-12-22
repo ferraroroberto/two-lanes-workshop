@@ -477,7 +477,7 @@ window.DECK = {
       "time": "12:35",
       "kicker": "Día 180 · paso 6",
       "title": "Un aviso del mostrador",
-      "text": "Un aviso del mostrador: Noa tiene el cortasetos desde hace más de un mes. En la página principal sale como vencido, pero en su página de socia no: ahí parece que va bien.",
+      "text": "Un aviso del mostrador: Noa tiene el hedge trimmer desde hace más de un mes. En la página principal sale como vencido, pero en su página de socia no: ahí parece que va bien.",
       "blocks": [
         {
           "label": "Primero, los dos carriles",
