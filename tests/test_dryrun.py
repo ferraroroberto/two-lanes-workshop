@@ -312,7 +312,8 @@ def test_the_factory_commits_one_request_at_a_time_from_day1s_end(isolated: Path
     # The hidden suite grows by one file per request, and the record shows when a lane broke an old one.
     first, second = record["requests"]["1"]["suite"], record["requests"]["2"]["suite"]
     day1 = len(list(STEP0.glob("step_*.py"))) + 3
-    assert first["a"] == {"passed": day1 + 1, "tests": day1 + 1, "failed": [], "retired": []}, \
+    assert first["a"] == {"passed": day1 + 1, "tests": day1 + 1, "failed": [],
+                          "open_passed": 0, "open_tests": 0, "retired": []}, \
         "step 0, Day 1's packs, request 1"
     assert second["a"]["failed"] == ["backlog_01_x.py"] and second["b"]["passed"] == day1 + 2
     assert record["requests"]["1"]["shape"]["a"]["loc"] >= 0
@@ -332,7 +333,8 @@ def test_a_later_request_retires_a_test_only_while_its_rule_is_out(tmp_path: Pat
                 Outcome(name="backlog_01_x.py::test_new", sentence="", outcome=PASSED)]
 
     score = factory.HiddenSuite(suite.source, runner).score(3, tmp_path, tmp_path)
-    assert score == {"passed": 1, "tests": 1, "failed": [], "retired": sorted(suite.retired(3))}
+    assert score == {"passed": 1, "tests": 1, "failed": [], "open_passed": 0, "open_tests": 0,
+                     "retired": sorted(suite.retired(3))}
 
 
 def test_the_judge_collects_the_hidden_suites_files(tmp_path: Path) -> None:

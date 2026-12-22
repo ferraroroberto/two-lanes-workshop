@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from collections import Counter
 
 import pytest
 
@@ -14,6 +15,8 @@ FACTORY_RUNGS = (4, 5, 6, 7)
 #: How far a rung may sit from the request the map names with "about".
 ABOUT = 2
 TITLE_MAX = 60
+#: Requests in half a year; the pre-registration (docs/aging.md) fixes the second half's mix to the first's.
+HALF = 36
 ENDPOINT = re.compile(r"`(GET|POST|PUT|PATCH|DELETE) (/[^`?]*)")
 ABOUT_REQUEST = re.compile(r"about request (\d+)")
 # What the Day 180 steps change (docs/rung-map.md): a backlog request must not get there first.
@@ -35,10 +38,12 @@ def _first(kind: str) -> int:
     return next(request.number for request in BACKLOG_REQUESTS if request.kind == kind)
 
 
-def test_the_backlog_stands_for_half_a_year() -> None:
+def test_the_backlog_stands_for_a_year_in_two_halves_of_the_same_mix() -> None:
     backlog = load_backlog()
+    halves = [Counter(request.kind for request in backlog.requests[start:start + HALF]) for start in (0, HALF)]
 
-    assert 30 <= len(backlog.requests) <= 40
+    assert len(backlog.requests) == 2 * HALF
+    assert halves[0] == halves[1], "the second half-year asks for the same kinds of change as the first"
     assert sorted(path.name for path in BACKLOG.iterdir() if path.is_dir()) == [
         f"{n:02d}" for n in range(1, len(backlog.requests) + 1)]
     assert {request.kind for request in backlog.requests} == set(KINDS), "features, rule changes, bugs, renames, reversals"

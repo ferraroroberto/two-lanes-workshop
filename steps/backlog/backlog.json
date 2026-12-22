@@ -184,6 +184,186 @@
       "number": 36,
       "title": "Show names in the waitlist",
       "kind": "feature"
+    },
+    {
+      "number": 37,
+      "title": "Keep members' contact details",
+      "kind": "feature"
+    },
+    {
+      "number": 38,
+      "title": "Write notes on a tool",
+      "kind": "feature"
+    },
+    {
+      "number": 39,
+      "title": "List the days the library is closed",
+      "kind": "feature"
+    },
+    {
+      "number": 40,
+      "title": "Put notices on the page",
+      "kind": "feature"
+    },
+    {
+      "number": 41,
+      "title": "Never fall due on a closed day",
+      "kind": "rule-change"
+    },
+    {
+      "number": 42,
+      "title": "Record donations",
+      "kind": "feature"
+    },
+    {
+      "number": 43,
+      "title": "Fix a repaired tool kept for someone who cancelled",
+      "kind": "field-bug"
+    },
+    {
+      "number": 44,
+      "title": "Give every tool a level",
+      "kind": "feature"
+    },
+    {
+      "number": 45,
+      "title": "Change a member's tier",
+      "kind": "feature"
+    },
+    {
+      "number": 46,
+      "title": "Group tools into kits",
+      "kind": "feature"
+    },
+    {
+      "number": 47,
+      "title": "Charge €15 for a damaged return",
+      "kind": "rule-change"
+    },
+    {
+      "number": 48,
+      "title": "Give each tool a page",
+      "kind": "feature"
+    },
+    {
+      "number": 49,
+      "title": "Fix a deposit that vanished",
+      "kind": "field-bug"
+    },
+    {
+      "number": 50,
+      "title": "Lend a whole kit",
+      "kind": "feature"
+    },
+    {
+      "number": 51,
+      "title": "Bring a retired tool back",
+      "kind": "reversal"
+    },
+    {
+      "number": 52,
+      "title": "List the most borrowed tools",
+      "kind": "feature"
+    },
+    {
+      "number": 53,
+      "title": "Keep a reservation while the library is closed",
+      "kind": "rule-change"
+    },
+    {
+      "number": 54,
+      "title": "Keep a record of repairs",
+      "kind": "feature"
+    },
+    {
+      "number": 55,
+      "title": "Sell supplies at the desk",
+      "kind": "feature"
+    },
+    {
+      "number": 56,
+      "title": "One tool at a time in the first month",
+      "kind": "rule-change"
+    },
+    {
+      "number": 57,
+      "title": "Ask for a safety briefing on expert tools",
+      "kind": "feature"
+    },
+    {
+      "number": 58,
+      "title": "Let members suggest tools",
+      "kind": "feature"
+    },
+    {
+      "number": 59,
+      "title": "Book a tool for a date",
+      "kind": "feature"
+    },
+    {
+      "number": 60,
+      "title": "Let supporters renew twice",
+      "kind": "rule-change"
+    },
+    {
+      "number": 61,
+      "title": "Fix a booked tool lent with a kit",
+      "kind": "field-bug"
+    },
+    {
+      "number": 62,
+      "title": "Rename the expert level to guided",
+      "kind": "rename"
+    },
+    {
+      "number": 63,
+      "title": "Show the opening hours",
+      "kind": "feature"
+    },
+    {
+      "number": 64,
+      "title": "Report the month's numbers",
+      "kind": "feature"
+    },
+    {
+      "number": 65,
+      "title": "Stop reservations while fees are owed",
+      "kind": "rule-change"
+    },
+    {
+      "number": 66,
+      "title": "Give the desk a page for today",
+      "kind": "feature"
+    },
+    {
+      "number": 67,
+      "title": "Fix a new supporter still behind in the waitlist",
+      "kind": "field-bug"
+    },
+    {
+      "number": 68,
+      "title": "Stop charging for damage",
+      "kind": "reversal"
+    },
+    {
+      "number": 69,
+      "title": "Itemise what a member was charged",
+      "kind": "feature"
+    },
+    {
+      "number": 70,
+      "title": "Leave a message for a member",
+      "kind": "feature"
+    },
+    {
+      "number": 71,
+      "title": "Report tools due for a check",
+      "kind": "feature"
+    },
+    {
+      "number": 72,
+      "title": "Cancel a booking",
+      "kind": "feature"
     }
   ]
 }
