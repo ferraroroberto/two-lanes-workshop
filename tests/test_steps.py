@@ -89,6 +89,21 @@ def test_lane_b_opens_every_step_from_2_with_the_grill(step: int) -> None:
     assert first_line.startswith("Sigue prompts/grill.md")
 
 
+def test_the_bug_step_asks_lane_b_for_a_failing_test_before_the_fix() -> None:
+    # Step 6 teaches "reproduce first, then fix". The grill line alone asks for a spec and a
+    # build, which would leave the step's own lesson out of the prompt.
+    lead = _read(_folder(6) / "prompt-b.es.md").split(_read(_folder(6) / "change-request.es.md").rstrip("\n"))[0]
+    assert "un test que lo reproduzca" in lead and lead.index("falla") < lead.index("arréglalo")
+
+
+def test_step_6_names_the_tool_as_the_app_does() -> None:
+    seed = json.loads(_read(STEPS.parent / "starter" / "app" / "seed.json"))
+    tools = [tool["name"] for tool in seed["tools"]]
+    for language in LANGUAGES:
+        request = _read(_folder(6) / f"change-request.{language}.md")
+        assert any(tool in request for tool in tools), f"step 6 ({language}) names no tool of the app"
+
+
 @pytest.mark.parametrize("step", NUMBERS)
 def test_change_requests_name_exactly_the_contract_endpoints(step: int) -> None:
     expected = _endpoints(_contract_section(step))

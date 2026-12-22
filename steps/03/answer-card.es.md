@@ -6,4 +6,4 @@
 - `overdue` no es un estado: la herramienta sigue `on_loan`.
 - `GET /api/members/{id}/fees` responde 200 con `{total_eur}`, la suma de todos sus préstamos, abiertos y devueltos; puede pasar de 20 €. 404 si el socio no existe.
 - Al devolver, la multa se queda como estaba ese día. Nadie la paga.
-- Las multas no impiden prestar ni reservar.
+- Las multas no impiden tomar prestado ni reservar.
