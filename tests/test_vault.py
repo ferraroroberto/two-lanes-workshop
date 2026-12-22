@@ -84,6 +84,16 @@ def test_a_day_180_pack_is_its_own_step_with_the_hidden_suite_and_the_record() -
     assert zips["judge-final.zip"] == zips["judge-07.zip"]
 
 
+def test_a_day_180_pack_stops_at_the_request_the_round_was_frozen_after() -> None:
+    source = _source()
+    source["backlog/backlog_03_c.py"] = b'RETIRES = {"backlog_02_b.py::test_new": None}\n'
+
+    pack = material.contents(source, Path("unused"))["judge-04.zip"]
+
+    assert "backlog_02_b.py" in pack and "backlog_03_c.py" not in pack
+    assert json.loads(pack["places.json"])["retired"] == ["backlog_01_a.py::test_old"]
+
+
 def test_the_day_180_round_is_both_aged_sandboxes_byte_for_byte(tmp_path: Path) -> None:
     source = tmp_path / "source"
     for name, data in _source().items():

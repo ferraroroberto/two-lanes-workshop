@@ -11,13 +11,13 @@ from __future__ import annotations
 import logging
 import time
 import uuid
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 from typing import Optional
 
 from src.workshop.dryrun import answers, copilot
 from src.workshop.dryrun.copilot import Prompt
-from src.workshop.dryrun.records import load_json
+from src.workshop.dryrun.records import CHECKPOINTS, load_json
 from src.workshop.dryrun.run import (
     Agent,
     DryRun,
@@ -32,6 +32,7 @@ from src.workshop.lanes import git
 from src.workshop.rounds import AGED_TAG, open_round
 from src.workshop.setup_command import setup
 from src.workshop.shop import (
+    CLONE_ROOT,
     DAY180_FIRST_STEP,
     EXIT_NOT_CONFIRMED,
     LANES,
@@ -60,6 +61,16 @@ def parse_day180_steps(text: Optional[str]) -> list[int]:
     return list(range(low, high + 1))
 
 
+def checkpoint_folder(request: Optional[int]) -> Optional[Path]:
+    """Where `scripts/checkpoint.py` sealed the apps as they stood after `request`; None is the shipped round."""
+    if request is None:
+        return None
+    folder = CHECKPOINTS / f"{request:02d}"
+    if not (folder / "vault" / f"{ROUND}.zip").is_file():
+        raise WorkshopError(f"{folder} holds no sealed checkpoint: seal it with scripts.checkpoint first.")
+    return folder
+
+
 def back_to_aged(lane: Path, commit: str) -> None:
     """The lane at its aged commit with nothing else in it, as `reset.bat` leaves it."""
     log.info("ℹ️ %s: back to the aged commit %s", lane.name, commit[:8])
@@ -73,12 +84,15 @@ class Day180Run(DryRun):
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
         self.shop = self.shop.in_round(ROUND)
+        if self.options.checkpoint is not None:
+            # The round and the judge's packs are read from the vault under the shop's clone.
+            self.shop = replace(self.shop, clone=self.options.checkpoint)
 
     def prepare(self) -> None:
         if self.record.get("setup_done"):
             return
         log.info("ℹ️ opening the sealed Day 180 round in %s", self.shop.home)
-        setup(self.shop)
+        setup(replace(self.shop, clone=CLONE_ROOT))
         store_key(self.shop.keys, f"{ROUND}.zip", self.passwords["DAY180"])
         open_round(self.shop, ROUND, open_windows=False)
         self.record["aged"] = {name: self.aged(name) for name in LANES}
@@ -164,6 +178,9 @@ def day180_run(options: Options, *, agent: Agent = copilot.call,
     record.setdefault("round", ROUND)
     if record["round"] != ROUND:
         raise WorkshopError(f"run {record['run']} is a Day 1 run; a Day 180 run needs a name of its own.")
+    checkpoint = str(options.checkpoint) if options.checkpoint else None
+    if record.setdefault("checkpoint", checkpoint) != checkpoint:
+        raise WorkshopError(f"run {record['run']} was started on another round ({record['checkpoint']}).")
     todo = [number for number in options.steps if not record["steps"].get(str(number), {}).get("done")]
     expected = estimate(len(todo))
     log.info("ℹ️ estimate: %s Day 180 steps × %s lanes = %.0f premium requests at most (cap %.0f)",

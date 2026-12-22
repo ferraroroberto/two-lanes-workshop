@@ -17,7 +17,7 @@ two-lanes-workshop/
                        and rung-addition.md from step 2 (steps/README.md);
                        01 to 03 are Day 1, 04 to 07 are Day 180 (docs/rung-map.md)
     rounds/            day1.md and day180.md, each round's GUIDE.md
-    backlog/           the aging factory's change requests, 01 ... 36, and backlog.json (docs/aging.md)
+    backlog/           the aging factory's change requests, 01 ... 72, and backlog.json (docs/aging.md)
   vault/               encrypted zips (judge, rescue, solutions, the Day 180 round)
   deck/                slideshow.html (EN) and slideshow_es.html, their data and scripts; assets/ for illustrations,
                        prompts/ for the prompt behind each one
@@ -29,7 +29,8 @@ two-lanes-workshop/
                        reference app in backlog/, and in day180/ the frozen aged lanes A/ and B/, their
                        freeze.json, each step's places record and the control record, git-ignored
   facilitator/passwords.env  the vault passwords, git-ignored
-  dryrun/runs/         dry-run transcripts and results, git-ignored
+  dryrun/runs/         dry-run transcripts and results, git-ignored; checkpoints/NN/ holds the aged apps frozen
+                       after request NN, their places records and a vault of their own
   selfcheck-result.txt the result `selfcheck` writes for the person to send, git-ignored
 ```
 

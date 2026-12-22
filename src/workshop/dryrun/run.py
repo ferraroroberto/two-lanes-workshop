@@ -69,6 +69,8 @@ class Options:
     backlog: list[int] = field(default_factory=list)
     answers: str = CARD
     size_budget: int = SIZE_BUDGET
+    #: A folder with its own sealed vault, for a Day 180 run on a checkpoint instead of the shipped round.
+    checkpoint: Optional[Path] = None
 
 
 def parse_steps(text: str) -> list[int]:

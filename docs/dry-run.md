@@ -38,6 +38,7 @@ From the clone, with the vault passwords file in place ([facilitator guide](faci
 | `--answers asked` | How lane B's questions are answered in a new run: `asked`, only the card lines that answer them, or `card`, the whole card, an upper bound. The default is `asked` with `--backlog` and `card` without it. |
 | `--size-budget 4000` | With `--backlog`, stop when a lane's app passes this many lines. |
 | `--day180` | Run Day 180's steps, 4 to 7 or the `--steps` given, on the sealed round: [one Day 180 step](#what-one-day-180-step-does). |
+| `--checkpoint 54` | With `--day180`, run on the apps frozen after that request instead of the shipped round: [checkpoints](aging.md#checkpoints). |
 
 Before it starts, the run prints its estimate: steps × 2 lanes × about 5 calls × the multiplier. Without the passwords file it stops before spending anything and reports `not confirmed`.
 

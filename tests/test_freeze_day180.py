@@ -77,6 +77,30 @@ def test_freezing_refuses_a_second_round_or_a_lane_with_uncommitted_work(factory
         freeze_day180.freeze("f9", source, runs=factory_run / "runs", suite=_suite(source))
 
 
+def test_a_checkpoint_holds_the_lane_as_it_stood_and_nothing_later(factory_run: Path) -> None:
+    lanes = factory_run / "lanes" / "f9" / "day1"
+    path = factory_run / "runs" / "f9" / "run.json"
+    record = json.loads(path.read_text(encoding="utf-8"))
+    record["requests"]["1"] = {"done": True, **{
+        name: {"commit": git(lanes / name.upper(), "rev-parse", "HEAD").strip()} for name in ("a", "b")}}
+    path.write_text(json.dumps(record), encoding="utf-8")
+    for name in ("A", "B"):
+        (lanes / name / "later.py").write_text("LATER = 1\n", encoding="utf-8")
+        commit_all(lanes / name, "a later request")
+    source, target = factory_run / "source", factory_run / "checkpoint"
+
+    assert freeze_day180.freeze("f9", source, runs=factory_run / "runs", suite=_suite(source),
+                                at_request=1, target=target) == 0
+
+    assert json.loads((target / "freeze.json").read_text(encoding="utf-8"))["request"] == 1
+    assert not (source / "day180").exists()
+    for name in ("A", "B"):
+        assert not (target / name / "later.py").exists()
+        assert "a later request" not in git(target / name, "log", "--all", "--reflog", "--format=%s")
+        # Not even as a loose commit an agent could dig up.
+        assert "commit" not in git(target / name, "fsck", "--lost-found", "--no-reflogs")
+
+
 def test_a_run_with_a_gap_in_its_requests_is_not_frozen() -> None:
     with pytest.raises(WorkshopError, match="unbroken"):
         freeze_day180.last_request({"run": "f9", "requests": {"1": {"done": True}, "3": {"done": True}}})

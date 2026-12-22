@@ -69,6 +69,20 @@ The factory is the dry run ([dry run](dry-run.md#running-it)) carried on past Da
 - **Size budget.** When either lane passes 4,000 lines of app code, the factory stops and records why in `run.json`, so the app stays readable in the room. `--size-budget` moves the line, and the record says so.
 - Before anything runs, the factory checks that the vault passwords and the hidden suite are in place. If either one is missing, the run is `not confirmed`.
 
+## Checkpoints
+
+A checkpoint is a run's two apps as they stood after a given request, sealed with judge packs of their own, so the Day 180 steps can be tried at several sizes. It lives in the git-ignored `dryrun/runs/checkpoints/NN/`, and the committed `vault/` is never touched.
+
+```powershell
+& .\.venv\Scripts\python.exe -m scripts.checkpoint freeze --request 54 --runs g1 g2 g3
+& .\.venv\Scripts\python.exe -m scripts.checkpoint seal --request 54
+& .\.venv\Scripts\python.exe -m src.workshop.dryrun --day180 --checkpoint 54 --run y54-1
+```
+
+- `freeze` picks the run by [the selection rule](#the-selection-rule), copies both lanes at that request's commit with nothing later left in their history, and records the hidden-suite tests that pass.
+- The facilitator then writes `day180/places-04.json` to `places-07.json` in the checkpoint's folder ([judge](judge.md#day-180-maintenance-checks)).
+- `seal` refuses a place whose pattern is not in the aged app, since the judge would read it as already changed. A pack's hidden suite stops at the checkpoint's request.
+
 ## The hidden suite
 
 One contract test file per backlog request, `backlog_NN_<topic>.py`, kept in the git-ignored `facilitator/source/backlog/` beside the judge packs and sealed with the facilitator source in `solutions.zip`. The files are ordinary judge tests: each test gets a fresh copy of the lane's app through the `api` fixture, and a test of a rule that only the answer card states carries the `open_rule` marker ([judge](judge.md)). After request N, the suite is step 0's tests, Day 1's judge packs and every backlog file up to N. So the record shows the first request at which a lane broke an old behaviour.

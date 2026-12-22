@@ -8,7 +8,11 @@ from typing import Optional
 
 from src.workshop.dryrun.answers import ASKED, CARD, MODES
 from src.workshop.dryrun.copilot import MODEL_ID
-from src.workshop.dryrun.day180 import day180_run, parse_day180_steps
+from src.workshop.dryrun.day180 import (
+    checkpoint_folder,
+    day180_run,
+    parse_day180_steps,
+)
 from src.workshop.dryrun.factory import SIZE_BUDGET, load_backlog, parse_requests
 from src.workshop.dryrun.run import (
     DEFAULT_BUDGET,
@@ -27,6 +31,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--steps", help="a step or a range, such as 1-2 (default: 1-3, or 4-7 with --day180)")
     parser.add_argument("--day180", action="store_true",
                         help="run Day 180's steps on the sealed aged round, each from the aged commit")
+    parser.add_argument("--checkpoint", metavar="REQUEST", type=int,
+                        help="with --day180, run on this sealed aging checkpoint instead of the shipped round")
     parser.add_argument("--backlog", help="then these backlog requests, such as 1-10: the aging factory (docs/aging.md)")
     parser.add_argument("--answers", choices=MODES,
                         help=f"how lane B's questions are answered in a new run: '{ASKED}', only the card lines "
@@ -57,7 +63,10 @@ def main(argv: Optional[list[str]] = None) -> int:
                 raise WorkshopError("--day180 runs the sealed aged round; it takes no --backlog.")
             return day180_run(Options(steps=parse_day180_steps(args.steps), name=args.resume_run or args.name,
                                       resume=bool(args.resume_run), budget=args.budget, model=args.model,
-                                      timeout_s=args.timeout * 60, answers=args.answers or ASKED))
+                                      timeout_s=args.timeout * 60, answers=args.answers or ASKED,
+                                      checkpoint=checkpoint_folder(args.checkpoint)))
+        if args.checkpoint is not None:
+            raise WorkshopError("--checkpoint goes with --day180.")
         backlog = parse_requests(args.backlog, len(load_backlog().requests)) if args.backlog else []
         options = Options(steps=parse_steps(args.steps or "1-3"), name=args.resume_run or args.name,
                           resume=bool(args.resume_run), budget=args.budget, model=args.model,

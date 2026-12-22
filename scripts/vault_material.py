@@ -168,6 +168,7 @@ def _pack(source: dict[str, bytes], step: int) -> dict[str, bytes]:
 def _day180_pack(source: dict[str, bytes], step: int) -> dict[str, bytes]:
     """The step's own tests, the hidden suite in force at the freeze, and the step's places record.
 
+    The suite stops at the request the round was frozen after: the backlog goes on past it.
     The record gains, per lane, `passing` from the freeze, and `retired`: the hidden-suite tests a
     later request took out of force, read from the RETIRES tables, so the judge counts only the
     tests the aged apps were held to.
@@ -176,25 +177,32 @@ def _day180_pack(source: dict[str, bytes], step: int) -> dict[str, bytes]:
     pack = {name: data for name, data in tests.items() if name.startswith((*DAY1_PREFIXES, f"step_{step:02d}_"))}
     if not any(name.startswith(f"step_{step:02d}_") for name in pack):
         raise WorkshopError(f"the source has no judge tests for step {step}.")
+    frozen = source.get(f"{DAY180}/freeze.json")
+    if frozen is None:
+        raise WorkshopError(f"the source has no {DAY180}/freeze.json: freeze the shipped run first.")
+    freeze = json.loads(frozen.decode("utf-8"))
     suite = {name: data for name, data in subtree(source, "backlog").items()
-             if "/" not in name and name.startswith("backlog_") and name.endswith(".py")}
+             if "/" not in name and name.startswith("backlog_") and name.endswith(".py")
+             and _request_of(name) <= freeze["request"]}
     if not suite:
         raise WorkshopError("the source has no hidden suite in backlog/.")
     pack.update(suite)
     places = source.get(f"{DAY180}/places-{step:02d}.json")
     if places is None:
         raise WorkshopError(f"the source has no {DAY180}/places-{step:02d}.json.")
-    frozen = source.get(f"{DAY180}/freeze.json")
-    if frozen is None:
-        raise WorkshopError(f"the source has no {DAY180}/freeze.json: freeze the shipped run first.")
-    passing = json.loads(frozen.decode("utf-8"))["passing"]
+    passing = freeze["passing"]
     record = json.loads(places.decode("utf-8"))
     for name, lane in record["lanes"].items():
         lane["passing"] = passing[name]
-    tables = {int(name[len("backlog_"):][:2]): retires_in(data.decode("utf-8")) for name, data in suite.items()}
+    tables = {_request_of(name): retires_in(data.decode("utf-8")) for name, data in suite.items()}
     record["retired"] = sorted(retired_by(tables, max(tables)))
     pack[PLACES_FILE] = (json.dumps(record, indent=1, ensure_ascii=False) + "\n").encode("utf-8")
     return pack
+
+
+def _request_of(suite_file: str) -> int:
+    """The backlog request a hidden-suite file, `backlog_NN_<topic>.py`, belongs to."""
+    return int(suite_file.removeprefix("backlog_")[:2])
 
 
 def _round(source: dict[str, bytes]) -> dict[str, bytes]:
