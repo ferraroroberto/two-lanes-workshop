@@ -1,12 +1,12 @@
 # Aging factory
 
-How the Day 180 apps are made, and the record of the runs that made them. Day 180 needs the same tool library after about half a year of change requests, once in each workshop lane. Those apps are produced, not hand-written. A real agent works a backlog of 36 change requests through each lane, with the same model and the same requests. Lane A gets plain prompts, and lane B climbs the rungs where the [rung map](rung-map.md) places them. Nobody codes lane A badly on purpose: lane A may still be asked for clean code, and no request is tuned so that lane A fails.
+How the Day 180 apps are made, and the record of the runs that made them. Day 180 needs the same tool library after about half a year of change requests, once in each workshop lane. Those apps are produced, not hand-written. A real agent works a backlog of change requests through each lane, 36 for the shipped round and 72 for [the year](#the-year-pre-registration), with the same model and the same requests. Lane A gets plain prompts, and lane B climbs the rungs where the [rung map](rung-map.md) places them. Nobody codes lane A badly on purpose: lane A may still be asked for clean code, and no request is tuned so that lane A fails.
 
 Each request is one commit in each sandbox, titled with the request's title, so the mess in either app can be traced in `git log`.
 
 ## The backlog
 
-`steps/backlog/` holds one folder per request, `01` to `36`, in the step-folder shape ([steps](../steps/README.md)), plus `backlog.json`, which gives each request's title, kind and rung. The requests start from Day 1's end state (loans, the waitlist, the clock and fees) and stand for the months after it. They are features, rule changes, field bugs, a rename and two reversals, and a later request may cross a rule an earlier one set, as real backlogs do. Each change request states its endpoints the way the contract does, and its answer card holds what it leaves open.
+`steps/backlog/` holds one folder per request, `01` to `72`, in the step-folder shape ([steps](../steps/README.md)), plus `backlog.json`, which gives each request's title, kind and rung. The requests start from Day 1's end state (loans, the waitlist, the clock and fees) and stand for the months after it. They are features, rule changes, field bugs, a rename and two reversals, and a later request may cross a rule an earlier one set, as real backlogs do. Each change request states its endpoints the way the contract does, and its answer card holds what it leaves open.
 
 The backlog grows the things the Day 180 steps will change: member tiers with their own rules, a status set that the app spells in several places, a page that shows statuses and due dates, and an inventory with categories, shelves and values. It never gets to those changes first, and `tests/test_backlog.py` checks that.
 
@@ -48,6 +48,42 @@ The backlog grows the things the Day 180 steps will change: member tiers with th
 | 34 | Give each member a page | feature | |
 | 35 | Fix a tool still reserved for a member who left | field bug | |
 | 36 | Show names in the waitlist | feature | |
+| 37 | Keep members' contact details | feature | |
+| 38 | Write notes on a tool | feature | |
+| 39 | List the days the library is closed | feature | |
+| 40 | Put notices on the page | feature | |
+| 41 | Never fall due on a closed day | rule change | |
+| 42 | Record donations | feature | |
+| 43 | Fix a repaired tool kept for someone who cancelled | field bug | |
+| 44 | Give every tool a level | feature | |
+| 45 | Change a member's tier | feature | |
+| 46 | Group tools into kits | feature | |
+| 47 | Charge €15 for a damaged return | rule change | |
+| 48 | Give each tool a page | feature | |
+| 49 | Fix a deposit that vanished | field bug | |
+| 50 | Lend a whole kit | feature | |
+| 51 | Bring a retired tool back | reversal | |
+| 52 | List the most borrowed tools | feature | |
+| 53 | Keep a reservation while the library is closed | rule change | |
+| 54 | Keep a record of repairs | feature | |
+| 55 | Sell supplies at the desk | feature | |
+| 56 | One tool at a time in the first month | rule change | |
+| 57 | Ask for a safety briefing on expert tools | feature | |
+| 58 | Let members suggest tools | feature | |
+| 59 | Book a tool for a date | feature | |
+| 60 | Let supporters renew twice | rule change | |
+| 61 | Fix a booked tool lent with a kit | field bug | |
+| 62 | Rename the expert level to guided | rename | |
+| 63 | Show the opening hours | feature | |
+| 64 | Report the month's numbers | feature | |
+| 65 | Stop reservations while fees are owed | rule change | |
+| 66 | Give the desk a page for today | feature | |
+| 67 | Fix a new supporter still behind in the waitlist | field bug | |
+| 68 | Stop charging for damage | reversal | |
+| 69 | Itemise what a member was charged | feature | |
+| 70 | Leave a message for a member | feature | |
+| 71 | Report tools due for a check | feature | |
+| 72 | Cancel a booking | feature | |
 
 **The rung schedule.** Lane B keeps rungs 1 to 3 from Day 1. Rung 4 arrives at request 8 and rung 5 at request 15, as the map's "about request 8" and "about request 15" say. Rung 6 arrives at request 17, the first rule change, and rung 7 at request 19, the first field bug. Every rung's instruction file builds on the one before it, so the four arrive in order. A request where a rung arrives carries `rung-lead.es.md`, the rung's lines for lane B's prompt, and the factory copies the rung's templates from the `rung/` folder of the step with the rung's number (`steps/04/rung/` for rung 4) into lane B as part of that request's commit. From then on, lane B's instructions carry the rung, and the later requests' prompts do not repeat it.
 
@@ -69,6 +105,20 @@ The factory is the dry run ([dry run](dry-run.md#running-it)) carried on past Da
 - **Size budget.** When either lane passes 4,000 lines of app code, the factory stops and records why in `run.json`, so the app stays readable in the room. `--size-budget` moves the line, and the record says so.
 - Before anything runs, the factory checks that the vault passwords and the hidden suite are in place. If either one is missing, the run is `not confirmed`.
 
+## Checkpoints
+
+A checkpoint is a run's two apps as they stood after a given request, sealed with judge packs of their own, so the Day 180 steps can be tried at several sizes. It lives in the git-ignored `dryrun/runs/checkpoints/NN/`, and the committed `vault/` is never touched.
+
+```powershell
+& .\.venv\Scripts\python.exe -m scripts.checkpoint freeze --request 54 --runs g1 g2 g3
+& .\.venv\Scripts\python.exe -m scripts.checkpoint seal --request 54
+& .\.venv\Scripts\python.exe -m src.workshop.dryrun --day180 --checkpoint 54 --run y54-1
+```
+
+- `freeze` picks the run by [the selection rule](#the-selection-rule), copies both lanes at that request's commit with nothing later left in their history, and records the hidden-suite tests that pass.
+- The facilitator then writes `day180/places-04.json` to `places-07.json` in the checkpoint's folder ([judge](judge.md#day-180-maintenance-checks)).
+- `seal` refuses a place whose pattern is not in the aged app, since the judge would read it as already changed. A pack's hidden suite stops at the checkpoint's request.
+
 ## The hidden suite
 
 One contract test file per backlog request, `backlog_NN_<topic>.py`, kept in the git-ignored `facilitator/source/backlog/` beside the judge packs and sealed with the facilitator source in `solutions.zip`. The files are ordinary judge tests: each test gets a fresh copy of the lane's app through the `api` fixture, and a test of a rule that only the answer card states carries the `open_rule` marker ([judge](judge.md)). After request N, the suite is step 0's tests, Day 1's judge packs and every backlog file up to N. So the record shows the first request at which a lane broke an old behaviour.
@@ -81,10 +131,13 @@ A test of a rule that a later request changes stays in its file. The later reque
 | 17, €2 a day | Day 1's two tests of the €1 rate | request 27 brings €1 back |
 | 27, €1 a day | request 17's two tests of €2 | for good |
 | 33, the deposit threshold | request 10's two tests of €20 over €100 | for good |
+| 62, the rename of a level | the three tests of requests 44 and 57 that use `expert` | for good |
+| 65, no reservations while owing | request 24's test that owing may still reserve | for good |
+| 68, no charge for damage | request 47's three tests | for good |
 
 Tests that hang on money use a loan past the cap, €20 at either daily rate, so they hold across the rate changes. Every date is set on the app's clock, from Friday 2041-03-01, so no test depends on the day it runs.
 
-**The reference app.** `facilitator/source/backlog/reference/` is the tool library after all 36 requests, written by the facilitator and never given to a lane. Every test in force after request 36 passes against it, so a red test in the record is the lane's, not the suite's. The Day 1 end state (`solution-03`) passes only 7 of the 92 backlog tests in force after request 36, such as an unknown id's 404, so the suite tells a request done from one not done. A test retired before request 36 is checked only by reading it.
+**The reference app.** `facilitator/source/backlog/reference/` is the tool library after request 36, and `reference-54/` and `reference-72/` after those requests, written by the facilitator and never given to a lane. Every test in force after request 36 passes against it, so a red test in the record is the lane's, not the suite's. The Day 1 end state (`solution-03`) passes only 7 of the 92 backlog tests in force after request 36, such as an unknown id's 404, so the suite tells a request done from one not done. A test retired before request 36 is checked only by reading it.
 
 ## The selection rule
 
@@ -292,3 +345,81 @@ For the room, that means Day 180's judge should report shape beside the score: t
 3. **Make runs 2 and 3 first**, as the selection rule says, and probe again on the run that ships.
 
 The owner chose the third on 2026-12-17. Runs 2 and 3 are in [the record](#the-record), `f2` ships, and the Day 180 steps were written against its apps. Their change requests state the rule as a person at the desk would, not every place it reaches, which was the point of the second option. The three Day 180 dry runs on `f2`'s apps are in [the dry run](dry-run.md#results-day-180-three-runs-on-the-sealed-round).
+
+## The year: pre-registration
+
+Written and committed on 2026-12-22, before the backlog past request 36 existed and before any run of this round. The Day 180 dry runs on `f2`'s apps found no benefit from structure ([dry run](dry-run.md#results-day-180-three-runs-on-the-sealed-round)), and one reading of that is that the apps are too small. This round grows the apps to about a year of requests and measures again. It is a test of that reading, not a search for a result that favours a lane: a tie, or a lane B that costs more, is a result and is reported as one.
+
+Nothing in this section changes once the first run has started. A change needs a new dated section and a rerun of every checkpoint.
+
+**Hypothesis.** Lane A's maintenance cost rises faster with the size of the app than lane B's.
+
+**The runs.** Three new factory runs, `g1` to `g3`, each from Day 1 to request 72, at the same time, each with its own lanes and CLI profile. They start from the starter, not from `f1` to `f3`, whose results are known. Both lanes get the same backlog in the same order, the model the room uses (`mai-code-2-flash`), one CLI version for the whole round, and lane B's questions answered only where the card answers them (`--answers asked`). Lane B climbs rungs 4 to 7 at requests 8, 15, 17 and 19 as before, and no rung after that. Nobody edits a sandbox. The size budget is raised to 8,000 lines, so that a lane is not cut off for growing; it still stops a run that grows without end.
+
+**The backlog, requests 37 to 72.** The same number of each kind as in requests 1 to 36: 23 features, 6 rule changes, 4 field bugs, 2 reversals and 1 rename, spread over both halves. An author who has seen neither lane's code, no result and nothing about lane B's rungs writes the requests, their answer cards, the hidden suite's tests and the reference app. A request says what a person at the desk would say and never lists the places a rule lives. A second reader, who has not seen any result either, then reviews the new requests, the tests and the Day 180 judge for anything that favours one lane. The findings and what was done about each are recorded below before the first run.
+
+**The checkpoints.** Requests 36, 54 and 72. At each one, the run whose apps are used is chosen by [the selection rule](#the-selection-rule): the run whose lane A hidden-suite score after that request is the median of the three, and the earlier run on a tie. Different checkpoints may therefore use different runs. The premise check at request 20 is not repeated: no result stops a run.
+
+**The Day 180 dry runs.** At each checkpoint, three runs of steps 4 to 7 on the chosen run's two apps, each step from the aged commit, exactly as `d1` to `d3` ran. The three runs of one checkpoint run at the same time, and the checkpoints one after the other, so the machine is under the same load at each.
+
+**The places records.** A checkpoint's apps are new code, so each needs its own places record: every literal, branch or list in the aged app that has to change for the step's rule to hold, found the same way in both lanes, each pattern matching the aged app. They are written after the freeze and before that checkpoint's first Day 180 run.
+
+**What is measured**, per lane, step and run, all from the judge and the CLI's own reports: own checks passed, places changed and places still holding the old rule, regressions, extra app files, agent time and premium requests. Two totals per run over steps 4 to 7 decide the verdict:
+
+- **Defects**: own checks that did not pass, plus regressions.
+- **Agent time**: seconds, lane B's question round included.
+
+Everything else is reported beside them and does not decide.
+
+**How the verdict is read.** For each total, a lane's figure at a checkpoint is the median of its three runs, and its growth is the figure at 72 minus the figure at 36. The noise is the widest spread (highest minus lowest) of any lane at either of those two checkpoints.
+
+- Lane A's growth exceeds lane B's by more than the noise: the hypothesis is **supported** on that total.
+- Lane B's growth exceeds lane A's by more than the noise: **the opposite** is supported.
+- Anything else: **no difference** shown.
+
+The two totals are read separately and never merged. For agent time the ratio of 72 to 36 is reported too, and if it points the other way from the difference, the reading is **mixed**. Beside the growth, the table says which lane has the lower figure at each checkpoint, since a lane can grow more slowly and still cost more. Three runs per checkpoint can show a large effect, not a small one, and the report says so.
+
+**The judge is frozen.** The Day 180 change requests, prompts, answer cards and judge are those of commit `c4e14eb`: the judge's code is git tree `6457bf0e`, and the sealed tests have these SHA-256 prefixes: step 4 `50d88598a545`, step 5 `1e515cef8f75`, step 6 `fff19988f878`, step 7 `81b485398c08`. The new backlog has to leave those tests valid, which is checked on the reference app at each checkpoint before the first run. A fault found in the judge later, or in a places record, is fixed for both lanes, every earlier result of this round is judged again, and both figures are recorded.
+
+**Stopping and voiding.** A run stops early only at the size budget or at a total of 1,000 premium requests for the round. A call that times out or fails counts as it stands, after the harness's one retry for a lost network. Only a fault of the harness voids work, never a result: the request or step is redone from its starting commit, in both lanes if both were affected, and the record names it. Every run is kept and reported.
+
+**The report.** `docs/dry-run.md` gets one table per checkpoint with every run, the verdict by the rule above, and what the round cannot show. The owner decides from it what the workshop says. The sealed Day 180 round stays `f2`'s until the owner decides otherwise.
+
+### The bias review
+
+On 2026-12-22, before any run, a second reader who had seen no result read the 72 requests with their cards, the hidden suite and the Day 180 judge. The author's and the reviewer's file accesses were checked afterwards: neither opened a lane's code or a result. The reviewer's verdict: the requests are balanced, the hidden suite is not.
+
+| | 1–36 | 37–72 |
+|---|---|---|
+| Features, rule changes, field bugs, reversals, renames | 23, 6, 4, 2, 1 | 23, 6, 4, 2, 1 |
+| Requests that change an earlier rule (a hand count) | 20 | 20 |
+| Words per request, in Spanish | 60.8 | 72.6 |
+| Lines per answer card | 3.6 | 3.7 |
+| Hidden-suite tests | 99 | 126 |
+| Of them, tests of an open rule | 7 (7%) | 49 (39%) |
+
+What was found, and what was done before the first run:
+
+1. **Open rules weigh more in the second half's tests.** Lane A can only guess a rule that the card alone holds, so lane B's lead on the whole suite would grow with the backlog even if both apps aged alike. The factory now counts the open-rule tests apart, and the record gives stated and open rules separately at every checkpoint. A gap that shows only in the open rules is reported as a gap in asking, not in aging. Four older tests rest on a card line without the mark (one each in requests 16, 20, 24 and 34); they stay as they are, because the shipped round's packs hold them, and are listed here instead.
+2. **The people contradicted each other.** A member said to have left in request 35 was active again in 43, 49 and 67, which only lane A's one long chat could notice. Those three requests now name other people.
+3. **One Spanish word meant two things**, a member's tier and a tool's level, where the English has two. The Spanish texts now use another word for the tool's.
+4. **The size budget** of 4,000 lines could have ended a run for growing. The pre-registration had already raised it to 8,000.
+5. **Two page tests** asked for more than the request states: a date format and the case of a word. Both now accept what the request allows.
+
+### Added before the first run
+
+These points from the review add to the pre-registration or make it exact. They were committed on 2026-12-22, before the first run started.
+
+- **Defects are also given for the stated rules alone.** 14 of the 35 own checks of steps 4 to 7 test open rules, the same at every checkpoint, so they move a lane's level more than its growth. If the two counts lead to different readings, the report gives both and claims neither.
+- **Agent time** is the sum of the agent calls' own seconds, so the second model that picks card lines for lane B is not charged to lane B.
+- **What an app already has.** Each step's own checks also run on every frozen app before any change, and the count is reported. Step 6's bug may not exist in an app that built the member's page to its card, and that lane then starts the step with nothing to fix.
+- **A place** is a literal, branch or list that must change for the step's request and card to hold, and nothing else. The 7 days between two bookings (request 59) are not a place of step 4's loan period.
+- **Regressions** are also given as a share of the tests that passed at the freeze, since a lane that passes more has more to lose.
+
+Known limits, the same at every checkpoint unless said otherwise:
+
+- Lane A runs before lane B in every step, never the other way round.
+- The selection rule looks only at lane A's score, open rules included, and may take a different run at each checkpoint, so part of a difference between checkpoints can be a difference between runs.
+- After request 45 a member can change tier, and step 4's card does not say whether an open loan then changes its period. After request 59 a tool can be booked, and step 5 does not say what happens to the booking of a lost tool. No test looks at either, but an agent may spend time on them. Both arise only at 54 or 72.
+- A field bug in the backlog may not exist in a given lane, as in requests 1 to 36.
+- The judge reads `booked` and `in stock` as words for a status, and requests 55 and 59 give both an ordinary use, so the spelling count can overstate either lane.

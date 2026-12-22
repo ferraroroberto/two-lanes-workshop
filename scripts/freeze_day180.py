@@ -46,10 +46,16 @@ def last_request(record: dict) -> int:
     return done[-1]
 
 
-def freeze_lane(source: Path, target: Path) -> str:
-    """The lane copied with its history, its aged commit tagged; the commit it was frozen at."""
+def freeze_lane(source: Path, target: Path, commit: Optional[str] = None) -> str:
+    """The lane copied with its history up to `commit` (its last by default), which is tagged; the commit it froze at."""
     # runtime-write-exempt: the facilitator's git-ignored source, asked for by name
     shutil.copytree(source, target, ignore=shutil.ignore_patterns(*_LEFT_OUT))
+    if commit is not None:
+        git(target, "reset", "-q", "--hard", commit)
+        git(target, "clean", "-q", "-fdx")
+        # The requests after the checkpoint must not stay in reach of an agent that reads the history.
+        git(target, "reflog", "expire", "--expire=now", "--all")
+        (target / ".git" / "ORIG_HEAD").unlink(missing_ok=True)
     git(target, "tag", "-f", AGED_TAG)
     git(target, "gc", "-q", "--prune=now")
     for sample in (target / ".git" / "hooks").glob("*.sample"):
@@ -58,13 +64,19 @@ def freeze_lane(source: Path, target: Path) -> str:
     return git(target, "rev-parse", "HEAD").strip()
 
 
-def freeze(run_name: str, source: Path, runs: Path = RUNS, suite: Optional[HiddenSuite] = None) -> int:
+def freeze(run_name: str, source: Path, runs: Path = RUNS, suite: Optional[HiddenSuite] = None, *,
+           at_request: Optional[int] = None, target: Optional[Path] = None) -> int:
+    """Freeze a run after its last request, or `at_request`; into the source's Day 180 round unless `target` says."""
     record = load_json(runs / run_name / "run.json")
     request = last_request(record)
+    if at_request is not None and not 1 <= at_request <= request:
+        raise WorkshopError(f"run {run_name} finished request {request}; it cannot be frozen at {at_request}.")
     lanes_root = Path(record["lanes"]) / "day1"
-    target = source / material.DAY180
+    target = target or source / material.DAY180
     if any((target / name.upper()).exists() for name in LANES):
         raise WorkshopError(f"{target} already holds a frozen round. Move it aside yourself to freeze another.")
+    commits = {name: record["requests"][str(at_request)][name]["commit"] if at_request else None for name in LANES}
+    request = at_request or request
     suite = suite or HiddenSuite(source)
     retired = suite.retired(request)
     for name in LANES:
@@ -78,7 +90,7 @@ def freeze(run_name: str, source: Path, runs: Path = RUNS, suite: Optional[Hidde
     for name in LANES:
         lane = lanes_root / name.upper()
         frozen = target / name.upper()
-        freeze["commits"][name] = freeze_lane(lane, frozen)
+        freeze["commits"][name] = freeze_lane(lane, frozen, commits[name])
         outcomes = [outcome for outcome in suite.runner(suite.pack(request), frozen, venv_python(lane / ".venv"))
                     if outcome.name not in retired]
         if not outcomes or any(outcome.outcome not in (PASSED, FAILED) for outcome in outcomes):

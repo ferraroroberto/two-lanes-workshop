@@ -148,7 +148,11 @@ class HiddenSuite:
         retired = self.retired(number)
         outcomes = [outcome for outcome in self.runner(self.pack(number), lane, python) if outcome.name not in retired]
         failed = [outcome.name for outcome in outcomes if outcome.outcome != PASSED]
+        # Apart, because lane A can only guess an open rule: a gap there is not a gap in keeping rules.
+        open_rules = [outcome for outcome in outcomes if outcome.open_rule]
         return {"passed": len(outcomes) - len(failed), "tests": len(outcomes), "failed": failed,
+                "open_passed": sum(outcome.outcome == PASSED for outcome in open_rules),
+                "open_tests": len(open_rules),
                 "retired": sorted(retired)}
 
 
