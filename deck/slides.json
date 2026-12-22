@@ -11,24 +11,24 @@
       "lane_b": {"es": "Carril B", "en": "Lane B"},
       "password_title": {"es": "Parad: toca juzgar", "en": "Stop: time to judge"},
       "judge_label": {"es": "Esté como esté el agente", "en": "Whatever state the agents are in"},
-      "judge": {"es": "`judge.bat {step}` y pega tu línea de resultado en el móvil.", "en": "`judge.bat {step}`, then paste your score line on your phone."}
+      "judge": {"es": "`.\\judge.bat {step}` y pega tu línea de resultado en el móvil.", "en": "`.\\judge.bat {step}`, then paste your score line on your phone."}
     },
     "day1": {
       "kicker": {"es": "Día 1 · paso {step}", "en": "Day 1 · step {step}"},
       "rung": {"es": "Peldaño del carril B: {name}", "en": "Lane B's rung: {name}"},
       "paste_a_first": {"es": "Chat nuevo, solo esta vez. Pega `steps/{folder}/prompt-a.es.md` y deja que trabaje.", "en": "A new chat, this once. Paste `steps/{folder}/prompt-a.es.md` and let it run."},
       "paste_a": {"es": "El mismo chat de siempre. Pega `steps/{folder}/prompt-a.es.md`.", "en": "The same old chat. Paste `steps/{folder}/prompt-a.es.md`."},
-      "paste_b": {"es": "`rung.bat {step}`, léelo un minuto. Chat nuevo: pega `steps/{folder}/prompt-b.es.md`.", "en": "`rung.bat {step}`, read it for a minute. New chat: paste `steps/{folder}/prompt-b.es.md`."},
+      "paste_b": {"es": "`.\\rung.bat {step}`, léelo un minuto. Chat nuevo: pega `steps/{folder}/prompt-b.es.md`.", "en": "`.\\rung.bat {step}`, read it for a minute. New chat: paste `steps/{folder}/prompt-b.es.md`."},
       "password_kicker": {"es": "Día 1 · paso {step} · minuto 10", "en": "Day 1 · step {step} · minute 10"},
       "rescue_label": {"es": "¿Carril B roto?", "en": "Lane B broken?"},
-      "rescue": {"es": "`rescue.bat {next}` ahora, con esta misma contraseña.", "en": "`rescue.bat {next}` now, with this same password."},
+      "rescue": {"es": "`.\\rescue.bat {next}` ahora, con esta misma contraseña.", "en": "`.\\rescue.bat {next}` now, with this same password."},
       "debrief_kicker": {"es": "Día 1 · paso {step} · puesta en común", "en": "Day 1 · step {step} · debrief"},
       "debrief": {"es": "Dos voluntarios: carril A junto a carril B.", "en": "Two volunteers: lane A next to lane B."}
     },
     "day180": {
       "kicker": {"es": "Día 180 · paso {step}", "en": "Day 180 · step {step}"},
       "reset_label": {"es": "Primero, los dos carriles", "en": "First, both lanes"},
-      "reset": {"es": "`reset.bat a` y `reset.bat b`: cada paso parte de la app envejecida.", "en": "`reset.bat a` and `reset.bat b`: every step starts from the aged app."},
+      "reset": {"es": "`.\\reset.bat a` y `.\\reset.bat b`: cada paso parte de la app envejecida.", "en": "`.\\reset.bat a` and `.\\reset.bat b`: every step starts from the aged app."},
       "paste_a": {"es": "Chat nuevo. Pega `steps/{folder}/prompt-a.es.md` y deja que trabaje.", "en": "A new chat. Paste `steps/{folder}/prompt-a.es.md` and let it run."},
       "paste_b": {"es": "Chat nuevo. Pega `steps/{folder}/prompt-b.es.md` y contesta su ronda de preguntas con la tarjeta del paso.", "en": "A new chat. Paste `steps/{folder}/prompt-b.es.md` and answer its question round from the step's card."},
       "predict_kicker": {"es": "Día 180 · paso {step} · apuesta", "en": "Day 180 · step {step} · prediction"},
@@ -112,8 +112,8 @@
       "id": "setup", "kind": "list", "time": "10:20", "image": "setup.png", "numbered": true,
       "title": {"es": "Preparación", "en": "Setup"},
       "bullets": {
-        "es": ["`git clone https://github.com/ferraroroberto/two-lanes-workshop`", "En la carpeta clonada: `setup.bat`. Se hace una sola vez; después nada necesita la red.", "`open.bat day1`: se abren dos ventanas de VS Code. Confía en las carpetas.", "Elige Microsoft AI Code Flash 2 en las dos.", "`judge.bat 0`: los dos carriles dan 3/3."],
-        "en": ["`git clone https://github.com/ferraroroberto/two-lanes-workshop`", "In the cloned folder: `setup.bat`. Once only; after that nothing needs the network.", "`open.bat day1`: two VS Code windows open. Trust the folders.", "Pick Microsoft AI Code Flash 2 in both.", "`judge.bat 0`: both lanes show 3/3."]
+        "es": ["`git clone https://github.com/ferraroroberto/two-lanes-workshop`", "En la carpeta clonada: `.\\setup.bat`. Se hace una sola vez; después nada necesita la red.", "`.\\open.bat day1`: se abren dos ventanas de VS Code. En cada una, pulsa Restricted Mode y luego Trust.", "Elige Microsoft AI Code Flash 2 en las dos.", "`.\\judge.bat 0`: los dos carriles dan 3/3."],
+        "en": ["`git clone https://github.com/ferraroroberto/two-lanes-workshop`", "In the cloned folder: `.\\setup.bat`. Once only; after that nothing needs the network.", "`.\\open.bat day1`: two VS Code windows open. In each, press Restricted Mode, then Trust.", "Pick Microsoft AI Code Flash 2 in both.", "`.\\judge.bat 0`: both lanes show 3/3."]
       }
     },
     {"kind": "steps", "round": "day1", "first": 1, "last": 3, "time": "10:35"},
@@ -148,7 +148,7 @@
       "blocks": [
         {
           "label": {"es": "En la carpeta clonada", "en": "In the cloned folder"},
-          "text": {"es": "`open.bat day180`, con esta contraseña. Termina durante la pausa. Confía en las dos carpetas.", "en": "`open.bat day180`, with this password. It finishes during the break. Trust both folders."}
+          "text": {"es": "`.\\open.bat day180`, con esta contraseña. Termina durante la pausa. Confía en las dos carpetas.", "en": "`.\\open.bat day180`, with this password. It finishes during the break. Trust both folders."}
         }
       ]
     },

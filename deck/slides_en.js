@@ -134,10 +134,10 @@ window.DECK = {
       "title": "Setup",
       "bullets": [
         "`git clone https://github.com/ferraroroberto/two-lanes-workshop`",
-        "In the cloned folder: `setup.bat`. Once only; after that nothing needs the network.",
-        "`open.bat day1`: two VS Code windows open. Trust the folders.",
+        "In the cloned folder: `.\\setup.bat`. Once only; after that nothing needs the network.",
+        "`.\\open.bat day1`: two VS Code windows open. In each, press Restricted Mode, then Trust.",
         "Pick Microsoft AI Code Flash 2 in both.",
-        "`judge.bat 0`: both lanes show 3/3."
+        "`.\\judge.bat 0`: both lanes show 3/3."
       ]
     },
     {
@@ -158,7 +158,7 @@ window.DECK = {
         },
         {
           "label": "Lane B",
-          "text": "`rung.bat 1`, read it for a minute. New chat: paste `steps/01/prompt-b.es.md`."
+          "text": "`.\\rung.bat 1`, read it for a minute. New chat: paste `steps/01/prompt-b.es.md`."
         }
       ],
       "image": "step-01.png",
@@ -174,11 +174,11 @@ window.DECK = {
       "blocks": [
         {
           "label": "Whatever state the agents are in",
-          "text": "`judge.bat 1`, then paste your score line on your phone."
+          "text": "`.\\judge.bat 1`, then paste your score line on your phone."
         },
         {
           "label": "Lane B broken?",
-          "text": "`rescue.bat 2` now, with this same password."
+          "text": "`.\\rescue.bat 2` now, with this same password."
         }
       ]
     },
@@ -209,7 +209,7 @@ window.DECK = {
         },
         {
           "label": "Lane B",
-          "text": "`rung.bat 2`, read it for a minute. New chat: paste `steps/02/prompt-b.es.md`."
+          "text": "`.\\rung.bat 2`, read it for a minute. New chat: paste `steps/02/prompt-b.es.md`."
         }
       ],
       "image": "step-02.png",
@@ -225,11 +225,11 @@ window.DECK = {
       "blocks": [
         {
           "label": "Whatever state the agents are in",
-          "text": "`judge.bat 2`, then paste your score line on your phone."
+          "text": "`.\\judge.bat 2`, then paste your score line on your phone."
         },
         {
           "label": "Lane B broken?",
-          "text": "`rescue.bat 3` now, with this same password."
+          "text": "`.\\rescue.bat 3` now, with this same password."
         }
       ]
     },
@@ -260,7 +260,7 @@ window.DECK = {
         },
         {
           "label": "Lane B",
-          "text": "`rung.bat 3`, read it for a minute. New chat: paste `steps/03/prompt-b.es.md`."
+          "text": "`.\\rung.bat 3`, read it for a minute. New chat: paste `steps/03/prompt-b.es.md`."
         }
       ],
       "image": "step-03.png",
@@ -276,7 +276,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "Whatever state the agents are in",
-          "text": "`judge.bat 3`, then paste your score line on your phone."
+          "text": "`.\\judge.bat 3`, then paste your score line on your phone."
         }
       ]
     },
@@ -339,7 +339,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "In the cloned folder",
-          "text": "`open.bat day180`, with this password. It finishes during the break. Trust both folders."
+          "text": "`.\\open.bat day180`, with this password. It finishes during the break. Trust both folders."
         }
       ]
     },
@@ -396,7 +396,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "Whatever state the agents are in",
-          "text": "`judge.bat 4`, then paste your score line on your phone."
+          "text": "`.\\judge.bat 4`, then paste your score line on your phone."
         }
       ]
     },
@@ -419,7 +419,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "First, both lanes",
-          "text": "`reset.bat a` and `reset.bat b`: every step starts from the aged app."
+          "text": "`.\\reset.bat a` and `.\\reset.bat b`: every step starts from the aged app."
         },
         {
           "label": "Lane A",
@@ -458,7 +458,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "Whatever state the agents are in",
-          "text": "`judge.bat 5`, then paste your score line on your phone."
+          "text": "`.\\judge.bat 5`, then paste your score line on your phone."
         }
       ]
     },
@@ -481,7 +481,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "First, both lanes",
-          "text": "`reset.bat a` and `reset.bat b`: every step starts from the aged app."
+          "text": "`.\\reset.bat a` and `.\\reset.bat b`: every step starts from the aged app."
         },
         {
           "label": "Lane A",
@@ -520,7 +520,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "Whatever state the agents are in",
-          "text": "`judge.bat 6`, then paste your score line on your phone."
+          "text": "`.\\judge.bat 6`, then paste your score line on your phone."
         }
       ]
     },
@@ -543,7 +543,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "First, both lanes",
-          "text": "`reset.bat a` and `reset.bat b`: every step starts from the aged app."
+          "text": "`.\\reset.bat a` and `.\\reset.bat b`: every step starts from the aged app."
         },
         {
           "label": "Lane A",
@@ -582,7 +582,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "Whatever state the agents are in",
-          "text": "`judge.bat 7`, then paste your score line on your phone."
+          "text": "`.\\judge.bat 7`, then paste your score line on your phone."
         }
       ]
     },

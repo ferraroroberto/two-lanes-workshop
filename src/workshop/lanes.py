@@ -11,6 +11,8 @@ from src.workshop.writes import put_text
 #: questions; "Bypass Approvals" runs tools unasked but waits for the person's answer.
 #: Which keys VS Code honours from a workspace: docs/lanes.md.
 PERMISSION_LEVEL = {"a": "autopilot", "b": "autoApprove"}
+#: The same difference for a Copilot chat, VS Code's default kind, which ignores the level above.
+CHAT_MODE = {"a": "autopilot", "b": "interactive"}
 
 #: Kept out of lane commits without adding a file the lane's agent would read. The settings
 #: name this laptop's paths, so they stay local too.
@@ -28,6 +30,7 @@ def lane_settings(shop: Workshop, name: str) -> dict:
         "chat.agent.enabled": True,
         "chat.newSession.defaultMode": "agent",
         "chat.permissions.default": PERMISSION_LEVEL[name],
+        "chat.defaultConfiguration": {"mode": CHAT_MODE[name], "approvals": "allowAll"},
         # So `python` in the agent's terminal is the one with the app's packages.
         "terminal.integrated.env.windows": {"VIRTUAL_ENV": str(venv), "PATH": f"{scripts};${{env:PATH}}"},
     }
@@ -53,7 +56,7 @@ def require_lane(shop: Workshop, name: str) -> Path:
     lane = shop.lane(name)
     if not (lane / ".git").is_dir():
         raise WorkshopError(f"lane {name.upper()} of {ROUND_TITLES[shop.day]} is not at {lane}. "
-                            f"Run open.bat {shop.day} first.")
+                            f"Run .\\open.bat {shop.day} first.")
     return lane
 
 

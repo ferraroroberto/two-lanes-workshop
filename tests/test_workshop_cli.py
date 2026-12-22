@@ -1,6 +1,7 @@
 """The command line and its wrappers, and what a wrong vault password does."""
 from __future__ import annotations
 
+import ast
 import getpass
 import json
 import re
@@ -57,3 +58,48 @@ def test_every_command_a_wrapper_names_is_registered() -> None:
         with pytest.raises(SystemExit) as stop:
             cli.build_parser().parse_args([command[1], "--help"])
         assert stop.value.code == 0
+
+
+#: What a participant types from. PowerShell runs nothing from the current folder without `.\\`.
+TYPED_FROM = ("docs/prework.md", "docs/prework-email.md", "docs/facilitator-guide.md",
+              "steps/rounds/day1.md", "steps/rounds/day180.md",
+              "deck/slides.json", "deck/slides_en.js", "deck/slides_es.js")
+
+
+@pytest.mark.parametrize("name", TYPED_FROM)
+def test_every_command_a_participant_types_runs_in_powershell(name: str) -> None:
+    text = (CLONE_ROOT / name).read_text(encoding="utf-8")
+    wrappers = "|".join(path.stem for path in CLONE_ROOT.glob("*.bat"))
+
+    assert re.findall(rf"(?<!\\)\b(?:{wrappers})\.bat", text) == []
+    assert re.search(rf"\.\\+(?:{wrappers})\.bat", text)
+
+
+def test_every_command_a_message_names_runs_in_powershell() -> None:
+    bare = re.compile(rf"(?<!\\)\b(?:{'|'.join(path.stem for path in CLONE_ROOT.glob('*.bat'))})\.bat")
+    found = []
+    for source in (CLONE_ROOT / "src" / "workshop").glob("*.py"):
+        tree = ast.parse(source.read_text(encoding="utf-8"))
+        docstrings = {id(node.value) for node in ast.walk(tree) if isinstance(node, ast.Expr)}
+        found += [f"{source.name}:{node.lineno}" for node in ast.walk(tree)
+                  if isinstance(node, ast.Constant) and isinstance(node.value, str)
+                  and id(node) not in docstrings and bare.search(node.value)]
+
+    assert found == []
+
+
+def test_the_readme_quick_start_runs_in_powershell() -> None:
+    readme = (CLONE_ROOT / "README.md").read_text(encoding="utf-8")
+    quick_start = readme.split("## Participant quick start")[1].split("\n## ")[0]
+    wrappers = "|".join(path.stem for path in CLONE_ROOT.glob("*.bat"))
+
+    assert re.findall(rf"(?<!\\)\b(?:{wrappers})\.bat", quick_start) == []
+    assert ".\\setup.bat" in quick_start and ".\\open.bat day1" in quick_start
+
+
+@pytest.mark.parametrize("name", ["docs/prework.md", "docs/facilitator-guide.md", "docs/lanes.md",
+                                  "deck/slides.json", "src/workshop/rounds.py"])
+def test_the_guides_say_how_to_trust_a_folder_that_does_not_ask(name: str) -> None:
+    text = (CLONE_ROOT / name).read_text(encoding="utf-8")
+
+    assert "Restricted Mode" in text and "Trust" in text

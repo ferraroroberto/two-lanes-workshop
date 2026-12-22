@@ -134,10 +134,10 @@ window.DECK = {
       "title": "Preparación",
       "bullets": [
         "`git clone https://github.com/ferraroroberto/two-lanes-workshop`",
-        "En la carpeta clonada: `setup.bat`. Se hace una sola vez; después nada necesita la red.",
-        "`open.bat day1`: se abren dos ventanas de VS Code. Confía en las carpetas.",
+        "En la carpeta clonada: `.\\setup.bat`. Se hace una sola vez; después nada necesita la red.",
+        "`.\\open.bat day1`: se abren dos ventanas de VS Code. En cada una, pulsa Restricted Mode y luego Trust.",
         "Elige Microsoft AI Code Flash 2 en las dos.",
-        "`judge.bat 0`: los dos carriles dan 3/3."
+        "`.\\judge.bat 0`: los dos carriles dan 3/3."
       ]
     },
     {
@@ -158,7 +158,7 @@ window.DECK = {
         },
         {
           "label": "Carril B",
-          "text": "`rung.bat 1`, léelo un minuto. Chat nuevo: pega `steps/01/prompt-b.es.md`."
+          "text": "`.\\rung.bat 1`, léelo un minuto. Chat nuevo: pega `steps/01/prompt-b.es.md`."
         }
       ],
       "image": "step-01.png",
@@ -174,11 +174,11 @@ window.DECK = {
       "blocks": [
         {
           "label": "Esté como esté el agente",
-          "text": "`judge.bat 1` y pega tu línea de resultado en el móvil."
+          "text": "`.\\judge.bat 1` y pega tu línea de resultado en el móvil."
         },
         {
           "label": "¿Carril B roto?",
-          "text": "`rescue.bat 2` ahora, con esta misma contraseña."
+          "text": "`.\\rescue.bat 2` ahora, con esta misma contraseña."
         }
       ]
     },
@@ -209,7 +209,7 @@ window.DECK = {
         },
         {
           "label": "Carril B",
-          "text": "`rung.bat 2`, léelo un minuto. Chat nuevo: pega `steps/02/prompt-b.es.md`."
+          "text": "`.\\rung.bat 2`, léelo un minuto. Chat nuevo: pega `steps/02/prompt-b.es.md`."
         }
       ],
       "image": "step-02.png",
@@ -225,11 +225,11 @@ window.DECK = {
       "blocks": [
         {
           "label": "Esté como esté el agente",
-          "text": "`judge.bat 2` y pega tu línea de resultado en el móvil."
+          "text": "`.\\judge.bat 2` y pega tu línea de resultado en el móvil."
         },
         {
           "label": "¿Carril B roto?",
-          "text": "`rescue.bat 3` ahora, con esta misma contraseña."
+          "text": "`.\\rescue.bat 3` ahora, con esta misma contraseña."
         }
       ]
     },
@@ -260,7 +260,7 @@ window.DECK = {
         },
         {
           "label": "Carril B",
-          "text": "`rung.bat 3`, léelo un minuto. Chat nuevo: pega `steps/03/prompt-b.es.md`."
+          "text": "`.\\rung.bat 3`, léelo un minuto. Chat nuevo: pega `steps/03/prompt-b.es.md`."
         }
       ],
       "image": "step-03.png",
@@ -276,7 +276,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "Esté como esté el agente",
-          "text": "`judge.bat 3` y pega tu línea de resultado en el móvil."
+          "text": "`.\\judge.bat 3` y pega tu línea de resultado en el móvil."
         }
       ]
     },
@@ -339,7 +339,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "En la carpeta clonada",
-          "text": "`open.bat day180`, con esta contraseña. Termina durante la pausa. Confía en las dos carpetas."
+          "text": "`.\\open.bat day180`, con esta contraseña. Termina durante la pausa. Confía en las dos carpetas."
         }
       ]
     },
@@ -396,7 +396,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "Esté como esté el agente",
-          "text": "`judge.bat 4` y pega tu línea de resultado en el móvil."
+          "text": "`.\\judge.bat 4` y pega tu línea de resultado en el móvil."
         }
       ]
     },
@@ -419,7 +419,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "Primero, los dos carriles",
-          "text": "`reset.bat a` y `reset.bat b`: cada paso parte de la app envejecida."
+          "text": "`.\\reset.bat a` y `.\\reset.bat b`: cada paso parte de la app envejecida."
         },
         {
           "label": "Carril A",
@@ -458,7 +458,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "Esté como esté el agente",
-          "text": "`judge.bat 5` y pega tu línea de resultado en el móvil."
+          "text": "`.\\judge.bat 5` y pega tu línea de resultado en el móvil."
         }
       ]
     },
@@ -481,7 +481,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "Primero, los dos carriles",
-          "text": "`reset.bat a` y `reset.bat b`: cada paso parte de la app envejecida."
+          "text": "`.\\reset.bat a` y `.\\reset.bat b`: cada paso parte de la app envejecida."
         },
         {
           "label": "Carril A",
@@ -520,7 +520,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "Esté como esté el agente",
-          "text": "`judge.bat 6` y pega tu línea de resultado en el móvil."
+          "text": "`.\\judge.bat 6` y pega tu línea de resultado en el móvil."
         }
       ]
     },
@@ -543,7 +543,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "Primero, los dos carriles",
-          "text": "`reset.bat a` y `reset.bat b`: cada paso parte de la app envejecida."
+          "text": "`.\\reset.bat a` y `.\\reset.bat b`: cada paso parte de la app envejecida."
         },
         {
           "label": "Carril A",
@@ -582,7 +582,7 @@ window.DECK = {
       "blocks": [
         {
           "label": "Esté como esté el agente",
-          "text": "`judge.bat 7` y pega tu línea de resultado en el móvil."
+          "text": "`.\\judge.bat 7` y pega tu línea de resultado en el móvil."
         }
       ]
     },

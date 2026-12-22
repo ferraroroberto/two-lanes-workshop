@@ -42,24 +42,27 @@ Commands that take a step find its round: steps 0 to 3 are Day 1, steps 4 to 7 a
 |---|---|---|---|
 | `chat.agent.enabled` | `true` | `true` | Agent mode is available (the default; a machine-level setting can switch it off) |
 | `chat.newSession.defaultMode` | `agent` | `agent` | A new chat opens in agent mode |
-| `chat.permissions.default` | `autopilot` | `autoApprove` | The permission level of a new chat: **Autopilot** or **Allow all** (called Bypass Approvals in the settings editor) |
+| `chat.permissions.default` | `autopilot` | `autoApprove` | The permission level of a new **Local** chat: **Autopilot** or **Allow all** (called Bypass Approvals in the settings editor) |
+| `chat.defaultConfiguration` | `autopilot`, `allowAll` | `interactive`, `allowAll` | The mode and the approvals of a new **Copilot** chat, the kind VS Code 1.151 opens by default. It ignores the level above |
 | `terminal.integrated.env.windows` | `VIRTUAL_ENV`, `PATH` | the same | `python` in the sandbox's terminal is the one in its own `.venv` |
 
-The one difference between the lanes is the permission level. Both levels run tools and terminal commands without asking. Autopilot also answers the agent's own questions and keeps going until the work is done, while the other level leaves a question waiting for the person.
+The one difference between the lanes is whether a chat runs on Autopilot, written once for each kind of chat. Both lanes run tools and terminal commands without asking. Autopilot also answers the agent's own questions and keeps going until the work is done, while lane B leaves a question waiting for the person.
 
 ## Keys, and how far each is verified
 
-Checked on **VS Code 1.137.0** with the built-in **Copilot Chat 0.65.0**.
+Checked on **VS Code 1.137.0** with the built-in **Copilot Chat 0.65.0**, and `chat.defaultConfiguration` on **VS Code 1.151.1** with **Copilot Chat 0.79.0**.
 
 - **Applied** means a running VS Code, started on a folder with the setting in `.vscode/settings.json`, reported that value as the effective one.
 - **Ignored** means the same run reported the default instead.
-- No chat was started in those runs, so what a setting makes the agent *do* is a separate column.
+- **Shown** means a signed-out VS Code, in a clean profile with the folder trusted, displayed that value in every new chat, also after the window was reopened.
+- No prompt was sent in those runs, so what a setting makes the agent *do* is a separate column.
 
 | Key | From workspace settings | Behaviour in a chat |
 |---|---|---|
 | `chat.agent.enabled` | applied | **not confirmed** |
 | `chat.newSession.defaultMode` | applied | **not confirmed** |
 | `chat.permissions.default` | applied | **not confirmed**. The build's code skips the question tool under `autopilot` and shows no first-use warning for a level that comes from settings |
+| `chat.defaultConfiguration` | shown: Autopilot and Allow all in lane A, Interactive and Allow all in lane B | **not confirmed** |
 | `terminal.integrated.env.windows` | applied | **not confirmed** for the agent's terminal |
 | `chat.tools.global.autoApprove` | **ignored** (user settings only), so it is not written | not used |
 | `chat.autoReply` | **ignored** (user settings only), so it is not written | not used |
@@ -69,7 +72,8 @@ Behaviour is confirmed by running both lanes in a real VS Code with Copilot: lan
 
 ## What the workspace cannot control
 
-- **Trust.** VS Code asks "Do you trust the authors of the files in this folder?" on first open. Until the answer is yes, the folder is in Restricted Mode and the agent is off. Ticking "trust the parent folder" covers both sandboxes of the round.
+- **Trust.** A folder opens in Restricted Mode, with the agent off, until the person trusts it: **Restricted Mode** in the bottom bar, then **Trust**, in each window. Current VS Code does not ask first (`security.workspace.trust.startupPrompt` is `never` by default); one that does is answered "Yes, I trust the authors". **Add Folder** on the same page, with the round's folder, covers both sandboxes.
+- **A chat that is already open.** The settings reach new chats only.
 - **`chat.autoReply`.** If a person has switched it on in their user settings, lane B stops asking. It is off by default, and `selfcheck.bat` fails its line when it is on.
 - **Machine-level settings.** Where a machine-level setting disables auto-approval, a new chat falls back to Default Permissions in both lanes.
 - **The model.** Each person picks it in both windows.

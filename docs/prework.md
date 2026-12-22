@@ -18,12 +18,12 @@ Necesitas Windows, [Git](https://git-scm.com/download/win), [Python](https://www
    cd two-lanes-workshop
    ```
 
-2. Ejecuta `setup.bat`. Instala el entorno y descarga una vez los paquetes de la app, para que el día del taller nada necesite la red.
-3. Ejecuta `open.bat day1`. Crea los dos carriles del Día 1, `day1\A` y `day1\B`, en la carpeta `two-lanes` de tu usuario, cada uno con su propio entorno, y abre dos ventanas de VS Code. En cada una, responde que confías en los autores.
-4. Ejecuta `selfcheck.bat`. Primero comprueba el portátil solo; después te hace tres preguntas que solo tú puedes contestar. Contesta `sí` únicamente a lo que hayas visto.
+2. Ejecuta `.\setup.bat`. Instala el entorno y descarga una vez los paquetes de la app, para que el día del taller nada necesite la red.
+3. Ejecuta `.\open.bat day1`. Crea los dos carriles del Día 1, `day1\A` y `day1\B`, en la carpeta `two-lanes` de tu usuario, cada uno con su propio entorno, y abre dos ventanas de VS Code. Si sale la bienvenida de VS Code, inicia sesión en GitHub Copilot desde ahí. En cada ventana, confía en la carpeta: pulsa **Restricted Mode** en la barra de abajo y luego **Trust**. Si VS Code te pregunta antes, responde que confías en los autores. Hasta entonces el agente está apagado.
+4. Ejecuta `.\selfcheck.bat`. Primero comprueba el portátil solo; después te hace tres preguntas que solo tú puedes contestar. Contesta `sí` únicamente a lo que hayas visto.
 5. Abre `selfcheck-result.txt`, en la carpeta del repositorio, copia **todo** su contenido y pégalo en el formulario cuyo enlace tienes en el correo. Envíalo aunque diga `NOT READY`: así sabemos a quién ayudar.
 
-La última línea es `READY` solo si todas las demás dicen `pass` o `confirmed by the person`. `not confirmed` significa que no se ha podido comprobar, y cuenta como pendiente. Puedes repetir `selfcheck.bat` las veces que quieras.
+La última línea es `READY` solo si todas las demás dicen `pass` o `confirmed by the person`. `not confirmed` significa que no se ha podido comprobar, y cuenta como pendiente. Puedes repetir `.\selfcheck.bat` las veces que quieras.
 
 ### Si una línea falla
 
@@ -31,10 +31,10 @@ La última línea es `READY` solo si todas las demás dicen `pass` o `confirmed 
 |---|---|
 | `Git and Python 3.11+` | Instala o actualiza Git y Python, abre una terminal nueva y repite. |
 | `pip through the proxy` | Sigue la sección [proxy](#proxy). |
-| `App packages downloaded` | Repite `setup.bat` con red; si falla, sigue la sección [proxy](#proxy). |
+| `App packages downloaded` | Repite `.\setup.bat` con red; si falla, sigue la sección [proxy](#proxy). |
 | `The app runs locally` | Si el puerto 8765 está ocupado, cierra el programa que lo usa. Si no, copia lo que sale en la terminal y pide ayuda. |
 | `VS Code and Copilot Chat` | Instala o actualiza VS Code e inicia sesión en GitHub Copilot. |
-| `Lane commits (git hooks)` | Un hook de git o la firma de commits de tu portátil rechaza el commit del taller, y `open.bat` se parará. El mensaje está en la terminal: pide ayuda con él. Si `open.bat` se paró, no deja nada a medias: puedes repetirlo. |
+| `Lane commits (git hooks)` | Un hook de git o la firma de commits de tu portátil rechaza el commit del taller, y `.\open.bat` se parará. El mensaje está en la terminal: pide ayuda con él. Si `.\open.bat` se paró, no deja nada a medias: puedes repetirlo. |
 | `Lane B questions (chat.autoReply)` | En VS Code, abre los ajustes de usuario, busca `chat.autoReply` y desactívalo. |
 | `Model visible`, `Autopilot allowed` | Puede ser un ajuste de tu portátil. Envía el resultado tal cual y lo vemos antes del taller. |
 | `Premium request budget` | Envía el resultado tal cual; en el taller puedes compartir con otra persona. |
@@ -69,7 +69,7 @@ py -m pip config set global.index-url https://SERVIDOR/simple
 
 Si el error es de certificado, pide a quien administre tu red su certificado raíz y ponlo con `py -m pip config set global.cert RUTA\certificado.pem`. No desactives la verificación de certificados.
 
-Después repite `selfcheck.bat`. Si `git clone` también falla por el proxy: `git config --global http.proxy http://SERVIDOR:PUERTO`.
+Después repite `.\selfcheck.bat`. Si `git clone` también falla por el proxy: `git config --global http.proxy http://SERVIDOR:PUERTO`.
 
 Si tu proxy lleva usuario y contraseña, no los pegues en el formulario ni en un correo. `selfcheck-result.txt` no los contiene.
 
@@ -86,12 +86,12 @@ You need Windows, [Git](https://git-scm.com/download/win), [Python](https://www.
    cd two-lanes-workshop
    ```
 
-2. Run `setup.bat`. It installs the environment and downloads the app's packages once, so that nothing on the day needs the network.
-3. Run `open.bat day1`. It makes Day 1's two workshop lanes, `day1\A` and `day1\B`, in the `two-lanes` folder of your user folder, each with its own environment, and opens two VS Code windows. In each, answer that you trust the authors.
-4. Run `selfcheck.bat`. It first checks the laptop by itself, then asks three questions only you can answer. Answer `yes` only to what you have seen.
+2. Run `.\setup.bat`. It installs the environment and downloads the app's packages once, so that nothing on the day needs the network.
+3. Run `.\open.bat day1`. It makes Day 1's two workshop lanes, `day1\A` and `day1\B`, in the `two-lanes` folder of your user folder, each with its own environment, and opens two VS Code windows. If VS Code's welcome page comes up, sign in to GitHub Copilot from there. In each window, trust the folder: press **Restricted Mode** in the bottom bar, then **Trust**. If VS Code asks first, answer that you trust the authors. Until then the agent is off.
+4. Run `.\selfcheck.bat`. It first checks the laptop by itself, then asks three questions only you can answer. Answer `yes` only to what you have seen.
 5. Open `selfcheck-result.txt` in the repository folder, copy **all** of it and paste it into the form linked in the email. Send it even when it says `NOT READY`: that is how we know who needs help.
 
-The last line is `READY` only when every other line says `pass` or `confirmed by the person`. `not confirmed` means it could not be checked, and counts as still open. Run `selfcheck.bat` as often as you like.
+The last line is `READY` only when every other line says `pass` or `confirmed by the person`. `not confirmed` means it could not be checked, and counts as still open. Run `.\selfcheck.bat` as often as you like.
 
 ### If a line fails
 
@@ -99,10 +99,10 @@ The last line is `READY` only when every other line says `pass` or `confirmed by
 |---|---|
 | `Git and Python 3.11+` | Install or update Git and Python, open a new terminal and run it again. |
 | `pip through the proxy` | Follow the [proxy section](#proxy-section). |
-| `App packages downloaded` | Run `setup.bat` again with the network; if it fails, follow the [proxy section](#proxy-section). |
+| `App packages downloaded` | Run `.\setup.bat` again with the network; if it fails, follow the [proxy section](#proxy-section). |
 | `The app runs locally` | If port 8765 is in use, close the program using it. Otherwise copy what the terminal shows and ask for help. |
 | `VS Code and Copilot Chat` | Install or update VS Code and sign in to GitHub Copilot. |
-| `Lane commits (git hooks)` | A git hook or commit signing on your laptop rejects the workshop's commit, and `open.bat` will stop. The message is in the terminal: ask for help with it. When `open.bat` stops it leaves nothing half made, so you can run it again. |
+| `Lane commits (git hooks)` | A git hook or commit signing on your laptop rejects the workshop's commit, and `.\open.bat` will stop. The message is in the terminal: ask for help with it. When `.\open.bat` stops it leaves nothing half made, so you can run it again. |
 | `Lane B questions (chat.autoReply)` | In VS Code, open your user settings, search for `chat.autoReply` and switch it off. |
 | `Model visible`, `Autopilot allowed` | It may be a setting on your laptop. Send the result as it is and we sort it out before the day. |
 | `Premium request budget` | Send the result as it is; on the day you can pair with someone. |
@@ -137,6 +137,6 @@ py -m pip config set global.index-url https://HOST/simple
 
 For a certificate error, ask whoever runs your network for its root certificate and set it with `py -m pip config set global.cert PATH\certificate.pem`. Do not switch certificate verification off.
 
-Then run `selfcheck.bat` again. If `git clone` fails on the proxy too: `git config --global http.proxy http://HOST:PORT`.
+Then run `.\selfcheck.bat` again. If `git clone` fails on the proxy too: `git config --global http.proxy http://HOST:PORT`.
 
 If your proxy needs a user name and password, do not paste them into the form or an email. `selfcheck-result.txt` does not contain them.

@@ -23,7 +23,7 @@ def setup(shop: Workshop) -> int:
     refuse_inside_clone(shop)
     ensure_venv(shop.clone / ".venv", shop.clone / "requirements.txt")
     download_wheels(shop)
-    log.info("✅ installed. On the day, `open.bat day1` opens the first round.")
+    log.info("✅ installed. On the day, `.\\open.bat day1` opens the first round.")
     return 0
 
 
@@ -61,6 +61,6 @@ def ensure_venv(venv: Path, requirements: Path, *, wheels: Optional[Path] = None
     if done.returncode == 0:
         return
     if wheels:
-        raise WorkshopError(f"{venv.parent.name} could not install its packages from the ones setup.bat downloaded. "
-                            "Run setup.bat again while you have the network, then this command again.")
+        raise WorkshopError(f"{venv.parent.name} could not install its packages from the ones .\\setup.bat downloaded. "
+                            "Run .\\setup.bat again while you have the network, then this command again.")
     raise WorkshopError("pip install failed; the lines above say why. A network proxy is the usual cause.")
