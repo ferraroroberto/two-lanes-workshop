@@ -9,3 +9,7 @@ src = [".", "src", "starter"]
 [tool.ruff.lint]
 # Ruff's default rule set, named so it cannot drift.
 select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.isort]
+# Shared helpers arrive on `src` from the fleet-helpers package, so ruff cannot see their files.
+known-first-party = ["src"]

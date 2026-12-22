@@ -13,6 +13,4 @@
 /docs/security-ratchet.md
 /docs/static-ratchet.md
 /docs/structure-ratchet.md
-/src/safe_outbound.py
-/src/webhook_replay.py
 # END vendored-copies
