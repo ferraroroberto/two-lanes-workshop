@@ -6,7 +6,7 @@ Before anyone runs the workshop, agents run it end to end on the GitHub Copilot 
 
 | Fact | Value |
 |---|---|
-| Model | Microsoft AI Code Flash 2 |
+| Model | MAI Code 2 Flash |
 | Copilot CLI id | `mai-code-2-flash` |
 | CLI version | 1.0.124 |
 | Probe date | 2026-12-10 |

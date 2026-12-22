@@ -54,10 +54,10 @@ Read it the night before and keep it open on the day. English throughout; the li
 
 1. `git clone`, then `.\setup.bat` and `.\open.bat day1` in the cloned folder. PowerShell needs the `.\` before every command.
 2. In each VS Code window, press **Restricted Mode** in the bottom bar, then **Trust**. Until then the agent is off, and VS Code may not ask ([workshop lanes](lanes.md#what-the-workspace-cannot-control)).
-3. Everyone picks **Microsoft AI Code Flash 2** in both windows.
+3. Everyone picks **MAI Code 2 Flash** in both windows. **MAI Code 2**, next to it in the list, is another model, and a new window may open on a different one.
 4. `.\judge.bat 0` shows 3/3 in both lanes. Step 0 needs no password.
 
-**ES:** «Confiad en las dos carpetas, elegid el mismo modelo en las dos ventanas y lanzad `.\judge.bat 0`. Los dos carriles tienen que dar 3 de 3.»
+**ES:** «Confiad en las dos carpetas, elegid MAI Code 2 Flash en las dos ventanas, no MAI Code 2, y lanzad `.\judge.bat 0`. Los dos carriles tienen que dar 3 de 3.»
 
 ### Day 1 debrief and the fast-forward (slides 20–23, 15 minutes)
 

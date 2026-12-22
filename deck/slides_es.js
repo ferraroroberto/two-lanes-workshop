@@ -105,7 +105,7 @@ window.DECK = {
       "image": "rules.png",
       "title": "Las reglas",
       "bullets": [
-        "El mismo modelo en las dos ventanas: Microsoft AI Code Flash 2.",
+        "El mismo modelo en las dos ventanas: MAI Code 2 Flash.",
         "En el minuto 10 se juzga, esté como esté.",
         "Lo que puntúe, puntúa.",
         "El carril B se puede rescatar en el Día 1. El carril A, nunca.",
@@ -136,7 +136,7 @@ window.DECK = {
         "`git clone https://github.com/ferraroroberto/two-lanes-workshop`",
         "En la carpeta clonada: `.\\setup.bat`. Se hace una sola vez; después nada necesita la red.",
         "`.\\open.bat day1`: se abren dos ventanas de VS Code. En cada una, pulsa Restricted Mode y luego Trust.",
-        "Elige Microsoft AI Code Flash 2 en las dos.",
+        "Elige MAI Code 2 Flash en las dos, no MAI Code 2.",
         "`.\\judge.bat 0`: los dos carriles dan 3/3."
       ]
     },

@@ -59,8 +59,8 @@ REPLY_CHECK = "Lane B questions (chat.autoReply)"
 QUESTIONS = (
     (
         "Model visible",
-        "Abre Copilot Chat en VS Code, elige el modelo Microsoft AI Code Flash 2 y envía «hola». ¿Ha respondido?",
-        "Open Copilot Chat in VS Code, pick the model Microsoft AI Code Flash 2 and send \"hola\". Did it answer?",
+        "Abre Copilot Chat en VS Code, elige el modelo MAI Code 2 Flash (no MAI Code 2) y envía «hola». ¿Ha respondido?",
+        "Open Copilot Chat in VS Code, pick the model MAI Code 2 Flash (not MAI Code 2) and send \"hola\". Did it answer?",
     ),
     (
         "Autopilot allowed",
