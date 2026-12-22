@@ -19,10 +19,10 @@ Read it the night before and keep it open on the day. English throughout; the li
 | Time | Slides | Block | What happens | You do |
 |---|---|---|---|---|
 | 10:00–10:20 | 1–9 | Opening | "The model isn't smart enough" against structure. The two rounds. The ladder. The rules of the two lanes. The scoreboard QR on the stage. | Everyone joins the scoreboard with a nickname. |
-| 10:20–10:35 | 10 | Setup, live | `git clone` → `setup.bat` → `open.bat day1` → two VS Code windows → pick the model in both → `judge.bat 0` shows the starter passing 3/3 in both lanes. | Walk the room. Pre-work means this confirms the install rather than doing it. |
+| 10:20–10:35 | 10 | Setup, live | `git clone` → `.\setup.bat` → `.\open.bat day1` → two VS Code windows → pick the model in both → `.\judge.bat 0` shows the starter passing 3/3 in both lanes. | Walk the room. Pre-work means this confirms the install rather than doing it. |
 | 10:35–11:20 | 11–19 | Day 1, steps 1–3 | Borrow and return → waitlist → overdue and fees: three rounds of the [Day 1 step loop](#the-day-1-step-loop). | Password slide at minute 10 of each step; one debrief question per step. |
-| 11:20–11:35 | 20–23 | Day 1 debrief and fast-forward | "Lane B did paperwork." Then six months pass: where the aged apps came from, and the Day 180 password. | Show an aged app's `git log`. Everyone runs `open.bat day180` before the break. |
-| 11:35–12:05 | 24 | Break | `open.bat day180` finishes installing. The scoreboard stays on the stage. | Help anyone whose Day 180 did not open. |
+| 11:20–11:35 | 20–23 | Day 1 debrief and fast-forward | "Lane B did paperwork." Then six months pass: where the aged apps came from, and the Day 180 password. | Show an aged app's `git log`. Everyone runs `.\open.bat day180` before the break. |
+| 11:35–12:05 | 24 | Break | `.\open.bat day180` finishes installing. The scoreboard stays on the stage. | Help anyone whose Day 180 did not open. |
 | 12:05–13:05 | 25–40 | Day 180, steps 4–7 | Four rounds of the [Day 180 step loop](#the-day-180-step-loop), each with a prediction first. | Prediction slide before anyone pastes; password slide at minute 10; the room's prediction is revealed in the debrief. |
 | 13:05–13:20 | 41–44 | Reveal | Which rung caught what, the control step, and the aged apps' git history. | Three volunteers read their lane A summary aloud. Say which step was the control only now. |
 | 13:20–13:45 | 45 | Your repo | Each person opens one of their own repos and applies rungs 1 and 3 (an instruction file and one gate command), adapted from the templates. Pairs share one learning. | Send the cheat sheet as the take-home. It is not in this repo. |
@@ -55,9 +55,9 @@ Read it the night before and keep it open on the day. English throughout; the li
 1. `git clone`, then `.\setup.bat` and `.\open.bat day1` in the cloned folder. PowerShell needs the `.\` before every command.
 2. In each VS Code window, press **Restricted Mode** in the bottom bar, then **Trust**. Until then the agent is off, and VS Code may not ask ([workshop lanes](lanes.md#what-the-workspace-cannot-control)).
 3. Everyone picks **Microsoft AI Code Flash 2** in both windows.
-4. `judge.bat 0` shows 3/3 in both lanes. Step 0 needs no password.
+4. `.\judge.bat 0` shows 3/3 in both lanes. Step 0 needs no password.
 
-**ES:** «Confiad en las dos carpetas, elegid el mismo modelo en las dos ventanas y lanzad `judge.bat 0`. Los dos carriles tienen que dar 3 de 3.»
+**ES:** «Confiad en las dos carpetas, elegid el mismo modelo en las dos ventanas y lanzad `.\judge.bat 0`. Los dos carriles tienen que dar 3 de 3.»
 
 ### Day 1 debrief and the fast-forward (slides 20–23, 15 minutes)
 
@@ -68,7 +68,7 @@ Read it the night before and keep it open on the day. English throughout; the li
    - Lane A had plain prompts. Lane B climbed each rung at the request where the [rung map](rung-map.md) puts it.
    - Nobody wrote lane A badly on purpose, and no request was tuned so that lane A fails.
    - Every request is one commit, so the history is real. Run `git log --oneline` in an aged app on the projector, from your own laptop with Day 180 already open.
-4. **The Day 180 password (slide 23, 7 minutes).** Everyone runs `open.bat day180`, types the password and trusts both folders. The installs finish during the break, so a wrong password or a sandbox that will not start shows up while there is time to fix it.
+4. **The Day 180 password (slide 23, 7 minutes).** Everyone runs `.\open.bat day180`, types the password and trusts both folders. The installs finish during the break, so a wrong password or a sandbox that will not start shows up while there is time to fix it.
 
 **ES:** «El carril B ha hecho papeleo, ¿verdad? Guardad esa sensación: ahora saltamos seis meses.»
 
@@ -108,11 +108,11 @@ Identical for steps 1 to 3. Each step has three slides: the change request, the 
 
 | Minute | Room | Lane A window | Lane B window |
 |---|---|---|---|
-| 0–2 | The step slide: the change request and lane B's rung, with one sentence on why it matters | (nothing) | `rung.bat N` copies the rung's files in; read them for one minute |
+| 0–2 | The step slide: the change request and lane B's rung, with one sentence on why it matters | (nothing) | `.\rung.bat N` copies the rung's files in; read them for one minute |
 | 2–3 | "Paste and go" in both windows | Paste `prompt-a.es.md` into the **same old chat**; autopilot runs | **New chat**; paste `prompt-b.es.md`; the agent asks **one round of at most 3** questions, the person answers from the step's answer card, it builds |
 | 3–10 | Both agents work at once; anyone can try the page in the browser | "Fix it" follow-ups allowed | From step 3, the agent runs `gate.bat` until green |
-| 10 | **Hard stop: the password slide** | `judge.bat N` scores both lanes, prints the summary and copies the score line | (same) |
-| 11–12 | Paste the score line into the phone board; the judge also asks how many prompts each lane took | (nothing) | After steps 1 and 2, if lane B is broken: `rescue.bat N+1` now, so the next step starts clean |
+| 10 | **Hard stop: the password slide** | `.\judge.bat N` scores both lanes, prints the summary and copies the score line | (same) |
+| 11–12 | Paste the score line into the phone board; the judge also asks how many prompts each lane took | (nothing) | After steps 1 and 2, if lane B is broken: `.\rescue.bat N+1` now, so the next step starts clean |
 | 12–15 | Debrief: two volunteers project A next to B, the step's one question, a quick look round the room | (nothing) | (nothing) |
 
 **Hard rule:** at minute 10 everyone judges, whatever state the agents are in. Unfinished work scores what it scores.
@@ -137,11 +137,11 @@ Identical for steps 4 to 7, on the aged apps. Each step has four slides: the cha
 
 | Minute | Room | Lane A window | Lane B window |
 |---|---|---|---|
-| 0–1 | The step slide: the change request. From the second Day 180 step, everyone resets first | `reset.bat a` | `reset.bat b` |
+| 0–1 | The step slide: the change request. From the second Day 180 step, everyone resets first | `.\reset.bat a` | `.\reset.bat b` |
 | 1–2 | **The prediction slide.** Everyone answers on the phone, before anything is pasted: which lane will break fewer old behaviours? | (nothing) | (nothing) |
 | 2–3 | "Paste and go" in both windows | **New chat**; paste `prompt-a.es.md`; autopilot runs | **New chat**; paste `prompt-b.es.md`; the agent asks **one round of at most 3** questions, the person answers from the step's answer card, it builds |
 | 3–10 | Both agents work at once | "Fix it" follow-ups allowed | The agent runs `gate.bat` until green |
-| 10 | **Hard stop: the password slide** | `judge.bat N` scores both lanes, prints the summary with the maintenance checks and copies the score line | (same) |
+| 10 | **Hard stop: the password slide** | `.\judge.bat N` scores both lanes, prints the summary with the maintenance checks and copies the score line | (same) |
 | 11–12 | Paste the score line into the phone board; the judge also asks how many prompts each lane took | (nothing) | (nothing) |
 | 12–15 | **Reveal the room's prediction on the stage**, then the judge's numbers. Two volunteers project A next to B, the step's one question, and the room names the rung that caught it | (nothing) | (nothing) |
 
@@ -149,7 +149,7 @@ Identical for steps 4 to 7, on the aged apps. Each step has four slides: the cha
 
 **"Said unsure".** The judge prints `unknown` for whether the agent said it was unsure before changing a rule that conflicts with an earlier decision, because a script cannot read it from the editor. The room answers it on the phones with the board's "asked or warned" question, and that answer is self-reported: say so when you read it. If the question is not on the stage, ask for a show of hands and say the same.
 
-**The prediction.** It is a `prediction` item on the facilitation-suite board, one per Day 180 step, with three buttons: lane A, lane B, a tie. Open its capture on the prediction slide, before anything is pasted, and close it when the agents start: an answer after that is refused, so nobody bets with the result in hand. After `judge.bat N`, read which lane broke fewer old behaviours from the summary's regressions and press that verdict on the capture card; the stage shows the room's split beside it. The board's session setup and phone controls are described in facilitation-suite, not here. If the item is missing from your session, take the prediction by a show of hands.
+**The prediction.** It is a `prediction` item on the facilitation-suite board, one per Day 180 step, with three buttons: lane A, lane B, a tie. Open its capture on the prediction slide, before anything is pasted, and close it when the agents start: an answer after that is refused, so nobody bets with the result in hand. After `.\judge.bat N`, read which lane broke fewer old behaviours from the summary's regressions and press that verdict on the capture card; the stage shows the room's split beside it. The board's session setup and phone controls are described in facilitation-suite, not here. If the item is missing from your session, take the prediction by a show of hands.
 
 **Naming the rung.** Use lane B's side of the story: which file, record or check it had because of a rung. Where lane B got no help from its structure, say so. A tie is a result. Say nothing about which step is the control until the reveal.
 
@@ -157,13 +157,13 @@ Identical for steps 4 to 7, on the aged apps. Each step has four slides: the cha
 
 **ES:** «¿Qué peldaño lo ha detectado? Y si ninguno ayudó, también vale decirlo.»
 
-**Resets.** `reset.bat a` and `reset.bat b` put each lane back at its aged commit (`day-180`) and keep what was there on a `before-reset-…` branch, so a lane's last step is still there to show.
+**Resets.** `.\reset.bat a` and `.\reset.bat b` put each lane back at its aged commit (`day-180`) and keep what was there on a `before-reset-…` branch, so a lane's last step is still there to show.
 
 ## Failure playbook
 
 | What happens | What to do |
 |---|---|
-| Lane B is broken on Day 1 | `rescue.bat N+1` at minute 11 after steps 1 and 2, with the step N password. It commits the broken state first, so it can be shown in the debrief. |
+| Lane B is broken on Day 1 | `.\rescue.bat N+1` at minute 11 after steps 1 and 2, with the step N password. It commits the broken state first, so it can be shown in the debrief. |
 | Lane A will not start | It scores 0, and that is data. Lane A is never rescued. |
 | The model is not available | Both lanes switch to the same fallback model. Never one lane only. |
 | No network | Pre-work covers the clone and the packages, and opening a round needs no network. The agents still need the network to reach the model, so confirm it with the venue beforehand. |
@@ -172,24 +172,24 @@ Identical for steps 4 to 7, on the aged apps. Each step has four slides: the cha
 | The agent is off | The folder is not trusted yet: press **Restricted Mode** in the bottom bar, then **Trust**, and open a new chat. |
 | Lane B never asks a question | Check that `chat.autoReply` is off in that person's user settings. Otherwise it is data: the card stays face down, and lane B guesses like lane A. |
 | Lane A asks for approval at every command | A user- or machine-level setting has switched auto-approval off, in both lanes. They approve by hand and carry on. |
-| `open.bat day1` stops on a commit | A global git hook rejected the sandbox's first commit; the message on screen is the hook's. Nothing was left on disk, so `open.bat day1` can simply be run again. |
-| `judge.bat` refuses the password | Check the step number against the slide. A password opens only its own step. |
+| `.\open.bat day1` stops on a commit | A global git hook rejected the sandbox's first commit; the message on screen is the hook's. Nothing was left on disk, so `.\open.bat day1` can simply be run again. |
+| `.\judge.bat` refuses the password | Check the step number against the slide. A password opens only its own step. |
 | The scoreboard refuses a line | Paste both lines, as copied. If the clipboard failed, copy them from the screen. |
 
 ### Rounds
 
 | What happens | What to do |
 |---|---|
-| A wrong round password | `open.bat day180` says that password does not open `day180.zip`, and writes nothing. Check it is the Day 180 slide's, not a step's, then run it again. A password that opened is remembered, so a second run does not ask. |
-| `open.bat` says the app's packages are not downloaded | That laptop skipped pre-work. `setup.bat` needs the network once; after it, both rounds open with none. |
-| A sandbox that will not start | Run `open.bat day1` or `open.bat day180` again. It installs only what is missing, reopens the two windows and never replaces a sandbox. If the app still does not start, the judge scores that lane 0 ("app did not start"), which is data. Pair the person with a neighbour for the step. |
-| A lane ran out of time | The hard rule stands: judge at minute 10. On Day 1, lane B is rescued after steps 1 and 2. On Day 180 there is nothing to rescue: the next step opens with `reset.bat a` and `reset.bat b`. |
-| Someone ran `rescue.bat 4` to `7` on Day 180 | It refuses and touches nothing: Day 180 has no rescue, because each step starts from the aged app. `reset.bat b` puts lane B back there. |
-| Day 180 did not open at the break | Run `open.bat day180` in the break: the sandboxes are built in a hidden folder and moved into place only when whole, so a failed run leaves nothing to clean. |
+| A wrong round password | `.\open.bat day180` says that password does not open `day180.zip`, and writes nothing. Check it is the Day 180 slide's, not a step's, then run it again. A password that opened is remembered, so a second run does not ask. |
+| `.\open.bat` says the app's packages are not downloaded | That laptop skipped pre-work. `.\setup.bat` needs the network once; after it, both rounds open with none. |
+| A sandbox that will not start | Run `.\open.bat day1` or `.\open.bat day180` again. It installs only what is missing, reopens the two windows and never replaces a sandbox. If the app still does not start, the judge scores that lane 0 ("app did not start"), which is data. Pair the person with a neighbour for the step. |
+| A lane ran out of time | The hard rule stands: judge at minute 10. On Day 1, lane B is rescued after steps 1 and 2. On Day 180 there is nothing to rescue: the next step opens with `.\reset.bat a` and `.\reset.bat b`. |
+| Someone ran `.\rescue.bat 4` to `7` on Day 180 | It refuses and touches nothing: Day 180 has no rescue, because each step starts from the aged app. `.\reset.bat b` puts lane B back there. |
+| Day 180 did not open at the break | Run `.\open.bat day180` in the break: the sandboxes are built in a hidden folder and moved into place only when whole, so a failed run leaves nothing to clean. |
 
 ## A week before
 
-A participant ends the day with four sandboxes: `day1\A`, `day1\B`, `day180\A` and `day180\B`, each with its own `.venv`. Pre-work makes the packages and the first pair. `setup.bat` creates the clone's `.venv` and downloads the app's packages once into a per-user folder, and `open.bat day1` builds Day 1's two sandboxes from them. The Day 180 pair cannot be made in advance, because that round is sealed until its password is shown. `open.bat day180` builds it on the day from the same downloaded packages, with no network. So the self-check's `App packages downloaded` line decides whether Day 180 opens ([pre-work](prework.md)).
+A participant ends the day with four sandboxes: `day1\A`, `day1\B`, `day180\A` and `day180\B`, each with its own `.venv`. Pre-work makes the packages and the first pair. `.\setup.bat` creates the clone's `.venv` and downloads the app's packages once into a per-user folder, and `.\open.bat day1` builds Day 1's two sandboxes from them. The Day 180 pair cannot be made in advance, because that round is sealed until its password is shown. `.\open.bat day180` builds it on the day from the same downloaded packages, with no network. So the self-check's `App packages downloaded` line decides whether Day 180 opens ([pre-work](prework.md)).
 
 - [ ] Prepare the facilitation-suite feedback form that takes the self-check result: one text field, plus how you will know who sent it.
 - [ ] Send [the pre-work email](prework-email.md) with the date, the deadline and the form's link.
@@ -206,7 +206,7 @@ A participant ends the day with four sandboxes: `day1\A`, `day1\B`, `day180\A` a
 - [ ] Prepare the facilitation-suite session: a Join slide, one Score board item, a prediction question before each Day 180 step, and one Feedback form item. Check that a phone can join from outside your network.
 - [ ] Save the session's join QR as `deck/assets/scoreboard-qr.png`, or plan to show the Join slide from the stage.
 - [ ] Send the [score line example](score-line.md#examples) from your own phone, then hide it on the board.
-- [ ] On your own laptop: the model is still offered in VS Code, `judge.bat 0` shows 3/3 in both lanes, and Day 180 is open, so `git log --oneline` runs in both aged apps for slide 22.
+- [ ] On your own laptop: the model is still offered in VS Code, `.\judge.bat 0` shows 3/3 in both lanes, and Day 180 is open, so `git log --oneline` runs in both aged apps for slide 22.
 - [ ] Pack the charger, the clicker and the display adapter.
 
 After the day, delete `deck/passwords.local.js`.

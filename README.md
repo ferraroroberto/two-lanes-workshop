@@ -22,7 +22,7 @@ A round exists on disk only once it is opened, and each round folder holds its t
 
 ## Participant quick start
 
-One week before the day, follow the [pre-work guide](docs/prework.md) (ES/EN): clone, install, open Day 1, run `selfcheck.bat` and send its result.
+One week before the day, follow the [pre-work guide](docs/prework.md) (ES/EN): clone, install, open Day 1, run `.\selfcheck.bat` and send its result.
 
 Needs Windows, Git, Python 3.11 or newer and VS Code with GitHub Copilot.
 
@@ -33,7 +33,7 @@ cd two-lanes-workshop
 .\open.bat day1
 ```
 
-`setup.bat` is the one-time install: the virtual environment and the app's packages, downloaded once so that no round needs the network. `open.bat day1` makes Day 1's two sandboxes outside the clone, under your user folder, and opens one VS Code window for each.
+`.\setup.bat` is the one-time install: the virtual environment and the app's packages, downloaded once so that no round needs the network. `.\open.bat day1` makes Day 1's two sandboxes outside the clone, under your user folder, and opens one VS Code window for each.
 
 ## Facilitator quick start
 
