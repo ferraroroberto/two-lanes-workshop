@@ -21,7 +21,7 @@ FIRST, LAST = 2, DAY180_FIRST_STEP - 1
 def rescue(shop: Workshop, step: int, *, ask: Ask = ask_password) -> int:
     if step >= DAY180_FIRST_STEP:
         raise WorkshopError("Day 180 has no rescue: each of its steps starts from the aged app. "
-                            "`reset.bat b` puts lane B back there. Lane B was not touched.")
+                            "`.\\reset.bat b` puts lane B back there. Lane B was not touched.")
     if not FIRST <= step <= LAST:
         raise WorkshopError(f"there is a rescue for steps {FIRST} to {LAST}; step 1 starts from the starter.")
     shop = shop.for_step(str(step))

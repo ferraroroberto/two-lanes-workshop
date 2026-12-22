@@ -54,7 +54,7 @@ def open_round(shop: Workshop, day: str, *, open_windows: bool = True, ask: Ask 
     shop = shop.in_round(day)
     title = ROUND_TITLES[day]
     if not any(shop.wheels.glob("*.whl")):
-        raise WorkshopError("the app's packages are not downloaded yet. Run setup.bat first, with the network.")
+        raise WorkshopError("the app's packages are not downloaded yet. Run .\\setup.bat first, with the network.")
     if shop.round_folder.exists():
         log.info("ℹ️ %s is already open at %s", title, shop.round_folder)
     else:

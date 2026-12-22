@@ -19,7 +19,7 @@ Necesitas Windows, [Git](https://git-scm.com/download/win), [Python](https://www
    ```
 
 2. Ejecuta `.\setup.bat`. Instala el entorno y descarga una vez los paquetes de la app, para que el día del taller nada necesite la red.
-3. Ejecuta `.\open.bat day1`. Crea los dos carriles del Día 1, `day1\A` y `day1\B`, en la carpeta `two-lanes` de tu usuario, cada uno con su propio entorno, y abre dos ventanas de VS Code. En cada una, confía en la carpeta: pulsa **Restricted Mode** en la barra de abajo y luego **Trust**. Si VS Code te pregunta antes, responde que confías en los autores. Hasta entonces el agente está apagado.
+3. Ejecuta `.\open.bat day1`. Crea los dos carriles del Día 1, `day1\A` y `day1\B`, en la carpeta `two-lanes` de tu usuario, cada uno con su propio entorno, y abre dos ventanas de VS Code. Si sale la bienvenida de VS Code, inicia sesión en GitHub Copilot desde ahí. En cada ventana, confía en la carpeta: pulsa **Restricted Mode** en la barra de abajo y luego **Trust**. Si VS Code te pregunta antes, responde que confías en los autores. Hasta entonces el agente está apagado.
 4. Ejecuta `.\selfcheck.bat`. Primero comprueba el portátil solo; después te hace tres preguntas que solo tú puedes contestar. Contesta `sí` únicamente a lo que hayas visto.
 5. Abre `selfcheck-result.txt`, en la carpeta del repositorio, copia **todo** su contenido y pégalo en el formulario cuyo enlace tienes en el correo. Envíalo aunque diga `NOT READY`: así sabemos a quién ayudar.
 
@@ -87,7 +87,7 @@ You need Windows, [Git](https://git-scm.com/download/win), [Python](https://www.
    ```
 
 2. Run `.\setup.bat`. It installs the environment and downloads the app's packages once, so that nothing on the day needs the network.
-3. Run `.\open.bat day1`. It makes Day 1's two workshop lanes, `day1\A` and `day1\B`, in the `two-lanes` folder of your user folder, each with its own environment, and opens two VS Code windows. In each, trust the folder: press **Restricted Mode** in the bottom bar, then **Trust**. If VS Code asks first, answer that you trust the authors. Until then the agent is off.
+3. Run `.\open.bat day1`. It makes Day 1's two workshop lanes, `day1\A` and `day1\B`, in the `two-lanes` folder of your user folder, each with its own environment, and opens two VS Code windows. If VS Code's welcome page comes up, sign in to GitHub Copilot from there. In each window, trust the folder: press **Restricted Mode** in the bottom bar, then **Trust**. If VS Code asks first, answer that you trust the authors. Until then the agent is off.
 4. Run `.\selfcheck.bat`. It first checks the laptop by itself, then asks three questions only you can answer. Answer `yes` only to what you have seen.
 5. Open `selfcheck-result.txt` in the repository folder, copy **all** of it and paste it into the form linked in the email. Send it even when it says `NOT READY`: that is how we know who needs help.
 

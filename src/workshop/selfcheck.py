@@ -64,9 +64,9 @@ QUESTIONS = (
     ),
     (
         "Autopilot allowed",
-        "Abre en VS Code la carpeta two-lanes\\day1\\A de tu carpeta de usuario (la crea open.bat day1), confía en ella "
+        "Abre en VS Code la carpeta two-lanes\\day1\\A de tu carpeta de usuario (la crea .\\open.bat day1), confía en ella "
         "y abre un chat nuevo. ¿El nivel de permisos sigue en Autopilot?",
-        "In VS Code, open the folder two-lanes\\day1\\A in your user folder (open.bat day1 makes it), trust it and open "
+        "In VS Code, open the folder two-lanes\\day1\\A in your user folder (.\\open.bat day1 makes it), trust it and open "
         "a new chat. Does the permission level stay on Autopilot?",
     ),
     (
@@ -198,7 +198,7 @@ def check_vscode(shop: Workshop) -> Result:
 def check_wheels(shop: Workshop) -> Result:
     """The packages `setup.bat` downloaded install the app without the network, as opening a round needs."""
     if not any(shop.wheels.glob("*.whl")):
-        return Result(WHEELS_CHECK, FAIL, "run setup.bat, with the network")
+        return Result(WHEELS_CHECK, FAIL, "run .\\setup.bat, with the network")
     python = venv_python(shop.clone / ".venv")
     requirements = shop.clone / "starter" / "requirements.txt"
     try:
@@ -209,7 +209,7 @@ def check_wheels(shop: Workshop) -> Result:
         return Result(WHEELS_CHECK, NOT_CONFIRMED, "pip could not be run")
     if done.returncode != 0:
         log.warning("⚠️ %s", (done.stderr or done.stdout).strip())
-        return Result(WHEELS_CHECK, FAIL, "some are missing: run setup.bat again, with the network")
+        return Result(WHEELS_CHECK, FAIL, "some are missing: run .\\setup.bat again, with the network")
     return Result(WHEELS_CHECK, PASS)
 
 
@@ -221,7 +221,7 @@ def check_commits(shop: Workshop) -> Result:
             make_sandbox(shop.clone, Path(scratch) / "A")
         except WorkshopError as exc:
             log.warning("⚠️ %s", exc)
-            return Result(COMMIT_CHECK, FAIL, "a git hook or signing setting would stop open.bat; "
+            return Result(COMMIT_CHECK, FAIL, "a git hook or signing setting would stop .\\open.bat; "
                           "see docs/prework.md")
     return Result(COMMIT_CHECK, PASS)
 

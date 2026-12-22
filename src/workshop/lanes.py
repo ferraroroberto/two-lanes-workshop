@@ -56,7 +56,7 @@ def require_lane(shop: Workshop, name: str) -> Path:
     lane = shop.lane(name)
     if not (lane / ".git").is_dir():
         raise WorkshopError(f"lane {name.upper()} of {ROUND_TITLES[shop.day]} is not at {lane}. "
-                            f"Run open.bat {shop.day} first.")
+                            f"Run .\\open.bat {shop.day} first.")
     return lane
 
 

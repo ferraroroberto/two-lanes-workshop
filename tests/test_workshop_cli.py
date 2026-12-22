@@ -1,6 +1,7 @@
 """The command line and its wrappers, and what a wrong vault password does."""
 from __future__ import annotations
 
+import ast
 import getpass
 import json
 import re
@@ -71,6 +72,19 @@ def test_every_command_a_participant_types_runs_in_powershell(name: str) -> None
 
     assert re.findall(rf"(?<!\\)\b(?:{wrappers})\.bat", text) == []
     assert re.search(rf"\.\\+(?:{wrappers})\.bat", text)
+
+
+def test_every_command_a_message_names_runs_in_powershell() -> None:
+    bare = re.compile(rf"(?<!\\)\b(?:{'|'.join(path.stem for path in CLONE_ROOT.glob('*.bat'))})\.bat")
+    found = []
+    for source in (CLONE_ROOT / "src" / "workshop").glob("*.py"):
+        tree = ast.parse(source.read_text(encoding="utf-8"))
+        docstrings = {id(node.value) for node in ast.walk(tree) if isinstance(node, ast.Expr)}
+        found += [f"{source.name}:{node.lineno}" for node in ast.walk(tree)
+                  if isinstance(node, ast.Constant) and isinstance(node.value, str)
+                  and id(node) not in docstrings and bare.search(node.value)]
+
+    assert found == []
 
 
 def test_the_readme_quick_start_runs_in_powershell() -> None:
