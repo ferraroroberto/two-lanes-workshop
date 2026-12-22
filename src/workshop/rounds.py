@@ -68,7 +68,8 @@ def open_round(shop: Workshop, day: str, *, open_windows: bool = True, ask: Ask 
         write_settings(shop, name)
     if open_windows:
         open_lanes(shop)
-        log.info("ℹ️ In each window, answer 'Yes, I trust the authors', or the agent stays off.")
+        log.info("ℹ️ In each window, trust the folder, or the agent stays off: press 'Restricted Mode' in the "
+                 "bottom bar, then 'Trust'.")
     return 0
 
 

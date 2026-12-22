@@ -97,6 +97,9 @@ def test_open_day1_makes_two_sandboxes_with_one_commit_that_differ_only_in_permi
     a, b = _settings(day1, "a"), _settings(day1, "b")
     assert a.pop("chat.permissions.default") == "autopilot"
     assert b.pop("chat.permissions.default") == "autoApprove"
+    # VS Code applies that level to Local chats only; a Copilot chat, its default, reads this one.
+    assert a.pop("chat.defaultConfiguration") == {"mode": "autopilot", "approvals": "allowAll"}
+    assert b.pop("chat.defaultConfiguration") == {"mode": "interactive", "approvals": "allowAll"}
     assert a["terminal.integrated.env.windows"]["VIRTUAL_ENV"] == str(day1.lane("a") / ".venv")
     assert b["terminal.integrated.env.windows"]["VIRTUAL_ENV"] == str(day1.lane("b") / ".venv")
     a.pop("terminal.integrated.env.windows"), b.pop("terminal.integrated.env.windows")

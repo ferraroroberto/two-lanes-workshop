@@ -52,8 +52,8 @@ Read it the night before and keep it open on the day. English throughout; the li
 
 ### Setup (slide 10, 15 minutes)
 
-1. `git clone`, then `setup.bat` and `open.bat day1` in the cloned folder.
-2. Each VS Code window asks whether to trust the folder. Until the answer is yes, the agent is off ([workshop lanes](lanes.md#what-the-workspace-cannot-control)). Trusting the parent folder covers both.
+1. `git clone`, then `.\setup.bat` and `.\open.bat day1` in the cloned folder. PowerShell needs the `.\` before every command.
+2. In each VS Code window, press **Restricted Mode** in the bottom bar, then **Trust**. Until then the agent is off, and VS Code may not ask ([workshop lanes](lanes.md#what-the-workspace-cannot-control)).
 3. Everyone picks **Microsoft AI Code Flash 2** in both windows.
 4. `judge.bat 0` shows 3/3 in both lanes. Step 0 needs no password.
 
@@ -169,7 +169,7 @@ Identical for steps 4 to 7, on the aged apps. Each step has four slides: the cha
 | No network | Pre-work covers the clone and the packages, and opening a round needs no network. The agents still need the network to reach the model, so confirm it with the venue beforehand. |
 | Someone is out of premium requests | Pair them with a neighbour. |
 | You are running late | Cut the debriefs to one volunteer, then shorten Your repo. The buffer is for overruns. Never cut a step or move minute 10. |
-| The agent is off | The folder is not trusted yet: trust it and open a new chat. |
+| The agent is off | The folder is not trusted yet: press **Restricted Mode** in the bottom bar, then **Trust**, and open a new chat. |
 | Lane B never asks a question | Check that `chat.autoReply` is off in that person's user settings. Otherwise it is data: the card stays face down, and lane B guesses like lane A. |
 | Lane A asks for approval at every command | A user- or machine-level setting has switched auto-approval off, in both lanes. They approve by hand and carry on. |
 | `open.bat day1` stops on a commit | A global git hook rejected the sandbox's first commit; the message on screen is the hook's. Nothing was left on disk, so `open.bat day1` can simply be run again. |

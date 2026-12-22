@@ -57,3 +57,32 @@ def test_every_command_a_wrapper_names_is_registered() -> None:
         with pytest.raises(SystemExit) as stop:
             cli.build_parser().parse_args([command[1], "--help"])
         assert stop.value.code == 0
+
+
+#: What a participant types from. PowerShell runs nothing from the current folder without `.\\`.
+TYPED_FROM = ("docs/prework.md", "docs/prework-email.md", "steps/rounds/day1.md", "steps/rounds/day180.md",
+              "deck/slides.json", "deck/slides_en.js", "deck/slides_es.js")
+
+
+@pytest.mark.parametrize("name", TYPED_FROM)
+def test_every_command_a_participant_types_runs_in_powershell(name: str) -> None:
+    text = (CLONE_ROOT / name).read_text(encoding="utf-8")
+    wrappers = "|".join(path.stem for path in CLONE_ROOT.glob("*.bat"))
+
+    assert re.findall(rf"(?<!\\)\b(?:{wrappers})\.bat", text) == []
+    assert re.search(rf"\.\\+(?:{wrappers})\.bat", text)
+
+
+def test_the_readme_quick_start_runs_in_powershell() -> None:
+    readme = (CLONE_ROOT / "README.md").read_text(encoding="utf-8")
+    quick_start = readme.split("## Participant quick start")[1].split("```")[1]
+
+    assert ".\\setup.bat" in quick_start and ".\\open.bat day1" in quick_start
+
+
+@pytest.mark.parametrize("name", ["docs/prework.md", "docs/facilitator-guide.md", "docs/lanes.md",
+                                  "deck/slides.json", "src/workshop/rounds.py"])
+def test_the_guides_say_how_to_trust_a_folder_that_does_not_ask(name: str) -> None:
+    text = (CLONE_ROOT / name).read_text(encoding="utf-8")
+
+    assert "Restricted Mode" in text and "Trust" in text

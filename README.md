@@ -29,8 +29,8 @@ Needs Windows, Git, Python 3.11 or newer and VS Code with GitHub Copilot.
 ```
 git clone https://github.com/ferraroroberto/two-lanes-workshop
 cd two-lanes-workshop
-setup.bat
-open.bat day1
+.\setup.bat
+.\open.bat day1
 ```
 
 `setup.bat` is the one-time install: the virtual environment and the app's packages, downloaded once so that no round needs the network. `open.bat day1` makes Day 1's two sandboxes outside the clone, under your user folder, and opens one VS Code window for each.
