@@ -292,3 +292,42 @@ For the room, that means Day 180's judge should report shape beside the score: t
 3. **Make runs 2 and 3 first**, as the selection rule says, and probe again on the run that ships.
 
 The owner chose the third on 2026-12-17. Runs 2 and 3 are in [the record](#the-record), `f2` ships, and the Day 180 steps were written against its apps. Their change requests state the rule as a person at the desk would, not every place it reaches, which was the point of the second option. The three Day 180 dry runs on `f2`'s apps are in [the dry run](dry-run.md#results-day-180-three-runs-on-the-sealed-round).
+
+## The year: pre-registration
+
+Written and committed on 2026-12-22, before the backlog past request 36 existed and before any run of this round. The Day 180 dry runs on `f2`'s apps found no benefit from structure ([dry run](dry-run.md#results-day-180-three-runs-on-the-sealed-round)), and one reading of that is that the apps are too small. This round grows the apps to about a year of requests and measures again. It is a test of that reading, not a search for a result that favours a lane: a tie, or a lane B that costs more, is a result and is reported as one.
+
+Nothing in this section changes once the first run has started. A change needs a new dated section and a rerun of every checkpoint.
+
+**Hypothesis.** Lane A's maintenance cost rises faster with the size of the app than lane B's.
+
+**The runs.** Three new factory runs, `g1` to `g3`, each from Day 1 to request 72, at the same time, each with its own lanes and CLI profile. They start from the starter, not from `f1` to `f3`, whose results are known. Both lanes get the same backlog in the same order, the model the room uses (`mai-code-2-flash`), one CLI version for the whole round, and lane B's questions answered only where the card answers them (`--answers asked`). Lane B climbs rungs 4 to 7 at requests 8, 15, 17 and 19 as before, and no rung after that. Nobody edits a sandbox. The size budget is raised to 8,000 lines, so that a lane is not cut off for growing; it still stops a run that grows without end.
+
+**The backlog, requests 37 to 72.** The same number of each kind as in requests 1 to 36: 23 features, 6 rule changes, 4 field bugs, 2 reversals and 1 rename, spread over both halves. An author who has seen neither lane's code, no result and nothing about lane B's rungs writes the requests, their answer cards, the hidden suite's tests and the reference app. A request says what a person at the desk would say and never lists the places a rule lives. A second reader, who has not seen any result either, then reviews the new requests, the tests and the Day 180 judge for anything that favours one lane. The findings and what was done about each are recorded below before the first run.
+
+**The checkpoints.** Requests 36, 54 and 72. At each one, the run whose apps are used is chosen by [the selection rule](#the-selection-rule): the run whose lane A hidden-suite score after that request is the median of the three, and the earlier run on a tie. Different checkpoints may therefore use different runs. The premise check at request 20 is not repeated: no result stops a run.
+
+**The Day 180 dry runs.** At each checkpoint, three runs of steps 4 to 7 on the chosen run's two apps, each step from the aged commit, exactly as `d1` to `d3` ran. The three runs of one checkpoint run at the same time, and the checkpoints one after the other, so the machine is under the same load at each.
+
+**The places records.** A checkpoint's apps are new code, so each needs its own places record: every literal, branch or list in the aged app that has to change for the step's rule to hold, found the same way in both lanes, each pattern matching the aged app. They are written after the freeze and before that checkpoint's first Day 180 run.
+
+**What is measured**, per lane, step and run, all from the judge and the CLI's own reports: own checks passed, places changed and places still holding the old rule, regressions, extra app files, agent time and premium requests. Two totals per run over steps 4 to 7 decide the verdict:
+
+- **Defects**: own checks that did not pass, plus regressions.
+- **Agent time**: seconds, lane B's question round included.
+
+Everything else is reported beside them and does not decide.
+
+**How the verdict is read.** For each total, a lane's figure at a checkpoint is the median of its three runs, and its growth is the figure at 72 minus the figure at 36. The noise is the widest spread (highest minus lowest) of any lane at either of those two checkpoints.
+
+- Lane A's growth exceeds lane B's by more than the noise: the hypothesis is **supported** on that total.
+- Lane B's growth exceeds lane A's by more than the noise: **the opposite** is supported.
+- Anything else: **no difference** shown.
+
+The two totals are read separately and never merged. For agent time the ratio of 72 to 36 is reported too, and if it points the other way from the difference, the reading is **mixed**. Beside the growth, the table says which lane has the lower figure at each checkpoint, since a lane can grow more slowly and still cost more. Three runs per checkpoint can show a large effect, not a small one, and the report says so.
+
+**The judge is frozen.** The Day 180 change requests, prompts, answer cards and judge are those of commit `c4e14eb`: the judge's code is git tree `6457bf0e`, and the sealed tests have these SHA-256 prefixes: step 4 `50d88598a545`, step 5 `1e515cef8f75`, step 6 `fff19988f878`, step 7 `81b485398c08`. The new backlog has to leave those tests valid, which is checked on the reference app at each checkpoint before the first run. A fault found in the judge later, or in a places record, is fixed for both lanes, every earlier result of this round is judged again, and both figures are recorded.
+
+**Stopping and voiding.** A run stops early only at the size budget or at a total of 1,000 premium requests for the round. A call that times out or fails counts as it stands, after the harness's one retry for a lost network. Only a fault of the harness voids work, never a result: the request or step is redone from its starting commit, in both lanes if both were affected, and the record names it. Every run is kept and reported.
+
+**The report.** `docs/dry-run.md` gets one table per checkpoint with every run, the verdict by the rule above, and what the round cannot show. The owner decides from it what the workshop says. The sealed Day 180 round stays `f2`'s until the owner decides otherwise.
