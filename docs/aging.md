@@ -385,9 +385,9 @@ The two totals are read separately and never merged. For agent time the ratio of
 
 **The report.** `docs/dry-run.md` gets one table per checkpoint with every run, the verdict by the rule above, and what the round cannot show. The owner decides from it what the workshop says. The sealed Day 180 round stays `f2`'s until the owner decides otherwise.
 
-### The bias review, 2026-12-22
+### The bias review
 
-A second reader, who had seen no result, read the 72 requests with their cards, the hidden suite and the Day 180 judge before any run. The author's and the reviewer's file accesses were checked afterwards: neither opened a lane's code or a result. The reviewer's verdict: the requests are balanced, the hidden suite is not.
+On 2026-12-22, before any run, a second reader who had seen no result read the 72 requests with their cards, the hidden suite and the Day 180 judge. The author's and the reviewer's file accesses were checked afterwards: neither opened a lane's code or a result. The reviewer's verdict: the requests are balanced, the hidden suite is not.
 
 | | 1–36 | 37–72 |
 |---|---|---|
@@ -406,9 +406,9 @@ What was found, and what was done before the first run:
 4. **The size budget** of 4,000 lines could have ended a run for growing. The pre-registration had already raised it to 8,000.
 5. **Two page tests** asked for more than the request states: a date format and the case of a word. Both now accept what the request allows.
 
-### Added before the first run, 2026-12-22
+### Added before the first run
 
-These points from the review add to the pre-registration or make it exact. They were committed before the first run started.
+These points from the review add to the pre-registration or make it exact. They were committed on 2026-12-22, before the first run started.
 
 - **Defects are also given for the stated rules alone.** 14 of the 35 own checks of steps 4 to 7 test open rules, the same at every checkpoint, so they move a lane's level more than its growth. If the two counts lead to different readings, the report gives both and claims neither.
 - **Agent time** is the sum of the agent calls' own seconds, so the second model that picks card lines for lane B is not charged to lane B.
