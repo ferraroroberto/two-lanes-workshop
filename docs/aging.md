@@ -387,7 +387,7 @@ The two totals are read separately and never merged. For agent time the ratio of
 
 ### The bias review
 
-On 2026-12-22, before any run, a second reader who had seen no result read the 72 requests with their cards, the hidden suite and the Day 180 judge. The author's and the reviewer's file accesses were checked afterwards: neither opened a lane's code or a result. The reviewer's verdict: the requests are balanced, the hidden suite is not.
+On 2026-12-22, before any run, a second reader who had seen no result (an agent, like the author, each started fresh for the one task) read the 72 requests with their cards, the hidden suite and the Day 180 judge. The author's and the reviewer's file accesses were checked afterwards: neither opened a lane's code or a result. The reviewer's verdict: the requests are balanced, the hidden suite is not.
 
 | | 1–36 | 37–72 |
 |---|---|---|
@@ -423,3 +423,15 @@ Known limits, the same at every checkpoint unless said otherwise:
 - After request 45 a member can change tier, and step 4's card does not say whether an open loan then changes its period. After request 59 a tool can be booked, and step 5 does not say what happens to the booking of a lost tool. No test looks at either, but an agent may spend time on them. Both arise only at 54 or 72.
 - A field bug in the backlog may not exist in a given lane, as in requests 1 to 36.
 - The judge reads `booked` and `in stock` as words for a status, and requests 55 and 59 give both an ordinary use, so the spelling count can overstate either lane.
+
+### A harness fault, and every dry run again
+
+Written on 2026-12-23, after the three factory runs and the first three dry runs at request 36, and before any dry run that counts.
+
+**The fault.** The two lanes' folders lay side by side, and nothing kept an agent inside its own. In two of the first three dry runs at request 36, lane A's agent looked above its folder on step 5, found lane B's app and made the change there. The harness had already reset both lanes, so lane B then started from an app that held the work. Neither lane's result measures its own app. One of the two looked like an ordinary result (12 of 13 checks) and only the agents' tool calls gave it away.
+
+**The change.** While one lane's agent works, the other lane's folder is moved out of its reach, and each lane is reset right before its own turn. Nothing else changes: the same apps, steps, prompts, judge, places records and rules.
+
+**What it means for the runs.** The rule above asks for every checkpoint again after a change, so all dry runs that count start after this section, at all three checkpoints. From here on, a step in which either agent opens another lane's folder is void whatever its score, and both lanes redo it from the aged commit. The first three dry runs (`y36-1` to `y36-3`) are void and stay in the record. Their own checks, lane A then lane B, over the four steps: 34 and 33 of 35, 34 and 33, and 22 and 32. Three more at request 54 were stopped in their first call.
+
+**The factory runs stand.** In their 10,567 tool calls no agent opened the other lane's folder, the hidden suite or anything of the workshop's own. The same check over `f1` to `f3` and `d1` to `d3` finds none either.

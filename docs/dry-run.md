@@ -56,7 +56,7 @@ Every call also passes `--output-format json`, which keeps the event stream and 
 
 The run opens the sealed round once, with the `DAY180` password, as `open.bat day180` does, and records each lane's commit tagged `day-180`. Then, for each step:
 
-1. **Both lanes go back to the aged commit**, as the room's `reset.bat` does, and `run.json` records that each lane's head is that commit before the step starts (`from_aged`).
+1. **Each lane goes back to the aged commit** right before its own turn, as the room's `reset.bat` does, and `run.json` records that it stands there with nothing else in it (`from_aged`). While one lane's agent works, the other lane's folder is moved into the run's `-keep` folder, because an agent may look above its own folder and work on whatever app it finds.
 2. **Lane A** gets `prompt-a.es.md` in a new session with `--yolo --autopilot`: a new chat per step, as in the room.
 3. **Lane B** gets `prompt-b.es.md` in a new session, then the person's reply to its question round, read off the step's answer card as on Day 1. It gets no rung: it climbed them all in the factory.
 4. **The judge** runs `judge N`. `run.json` keeps each lane's maintenance figures beside the score line: the step's own checks, the places still holding the old rule, the old rule found elsewhere, the extra files and the regressions by name.

@@ -1,7 +1,8 @@
 """The Day 180 dry run: both workshop lanes through steps 4 to 7 on the sealed aged round.
 
 As in the room, each step starts from the aged commit, tagged `day-180`, in both lanes, never
-from the step before. Lane A gets the step's prompt in a new chat, on autopilot. Lane B gets its
+from the step before. A lane is reset right before its own turn, and the other lane is off the disk
+meanwhile: with no folder open around it, an agent that looks above its own finds the other app. Lane A gets the step's prompt in a new chat, on autopilot. Lane B gets its
 prompt in a new chat, then the person's reply to its question round from the step's answer card.
 The judge then scores both lanes with the step's pack, maintenance checks included
 (docs/dry-run.md).
@@ -11,6 +12,8 @@ from __future__ import annotations
 import logging
 import time
 import uuid
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import asdict, replace
 from pathlib import Path
 from typing import Optional
@@ -37,13 +40,16 @@ from src.workshop.shop import (
     EXIT_NOT_CONFIRMED,
     LANES,
     WorkshopError,
+    run,
 )
 from src.workshop.vault import store_key
+from src.workshop.writes import make_folder, move_folder
 
 log = logging.getLogger("workshop")
 
 ROUND = "day180"
 STEPS = list(range(DAY180_FIRST_STEP, LAST_STEP + 1))
+MOVE_TRIES, MOVE_WAIT_S = 10, 3.0
 
 
 def parse_day180_steps(text: Optional[str]) -> list[int]:
@@ -78,6 +84,28 @@ def back_to_aged(lane: Path, commit: str) -> None:
     git(lane, "clean", "-q", "-fd")
 
 
+def end_strays(lane: Path) -> None:
+    """End what the agent left running from its lane, such as the app: it would hold the folder in place."""
+    where = str(lane).replace("'", "''")
+    script = (f"$lane = '{where}'; Get-CimInstance Win32_Process | Where-Object {{ $_.ProcessId -ne $PID -and "
+              "(\"$($_.ExecutablePath) $($_.CommandLine)\").Contains($lane) } | "
+              "ForEach-Object { taskkill /PID $_.ProcessId /T /F }")
+    run(["powershell", "-NoProfile", "-Command", script], timeout=120)
+
+
+def move_when_free(source: Path, target: Path) -> None:
+    """Move a lane's folder, waiting a little for a process that has just ended to let go of it."""
+    for left in range(MOVE_TRIES, 0, -1):
+        try:
+            move_folder(source, target)
+            return
+        except PermissionError as exc:
+            if left == 1:
+                raise WorkshopError(f"{source} is still in use, so the lanes cannot be kept apart. End what "
+                                    "uses it and resume the run.") from exc
+            time.sleep(MOVE_WAIT_S)
+
+
 class Day180Run(DryRun):
     """One Day 180 run: the sealed round opened once, then every step from the aged commit."""
 
@@ -102,22 +130,43 @@ class Day180Run(DryRun):
     def aged(self, name: str) -> str:
         return git(self.shop.lane(name), "rev-parse", f"{AGED_TAG}^{{commit}}").strip()
 
+    def aside(self, name: str) -> Path:
+        return self.shop.keep / "aside" / self.shop.lane(name).name
+
+    def bring_back(self) -> None:
+        for name in LANES:
+            if self.aside(name).exists():
+                move_when_free(self.aside(name), self.shop.lane(name))
+
+    @contextmanager
+    def alone(self, name: str, step: dict) -> Iterator[None]:
+        """The lane at its aged commit, with the other lane's folder out of its agent's sight."""
+        self.bring_back()
+        back_to_aged(self.shop.lane(name), step["start"][name])
+        step.setdefault("from_aged", {})[name] = (
+            self.head(name) == step["start"][name] and not git(self.shop.lane(name), "status", "--porcelain").strip())
+        self.save()
+        for other in LANES:
+            if other != name:
+                end_strays(self.shop.lane(other))
+                make_folder(self.aside(other).parent)
+                move_when_free(self.shop.lane(other), self.aside(other))
+        try:
+            yield
+        finally:
+            self.bring_back()
+
     def step(self, number: int) -> None:
         step = self.record["steps"].setdefault(str(number), {})
         if step.get("done"):
             log.info("ℹ️ step %s is already recorded; skipped", number)
             return
         step["start"] = dict(self.record["aged"])
-        for name in LANES:
+        for name, work in (("a", self.lane_a), ("b", self.lane_b)):
             if not step.get(name, {}).get("done"):
-                # The room resets both lanes before each step: the step stands on the aged app alone.
-                back_to_aged(self.shop.lane(name), step["start"][name])
-                step.setdefault("from_aged", {})[name] = self.head(name) == step["start"][name]
-        self.save()
-        if not step.get("a", {}).get("done"):
-            self.lane_a(number, step)
-        if not step.get("b", {}).get("done"):
-            self.lane_b(number, step)
+                with self.alone(name, step):
+                    work(number, step)
+        self.bring_back()
         if not step.get("judge", {}).get("done"):
             self.judge(number, step)
             self.keep_maintenance(number, step)

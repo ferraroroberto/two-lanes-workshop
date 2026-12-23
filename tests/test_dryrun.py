@@ -435,10 +435,12 @@ def test_each_day180_step_starts_from_the_aged_commit_in_both_lanes(isolated: Pa
                         lambda: {**{f"STEP_{n}": f"pw-{n}" for n in range(1, 8)}, "DAY180": "pw-round"})
     monkeypatch.setattr(run, "judge", _fake_day180_judge)
     seen: dict[str, list[str]] = {}
+    beside: dict[str, list[str]] = {}
 
     class Watching(FakeAgent):
         def __call__(self, prompt: Prompt, *, name: str, lane: Path, **rest) -> Call:
             seen[name] = sorted(path.name for path in lane.iterdir() if path.suffix == ".txt")
+            beside[name] = sorted(path.name for path in lane.parent.iterdir())
             return super().__call__(prompt, name=name, lane=lane, **rest)
 
     agent = Watching()
@@ -451,6 +453,9 @@ def test_each_day180_step_starts_from_the_aged_commit_in_both_lanes(isolated: Pa
     record = load_json(isolated / "runs" / "d" / "run.json")
     # Step 5 sees nothing step 4 left: each lane was put back at the aged commit first.
     assert seen["a-05"] == [] and seen["b-05.questions"] == []
+    # An agent that looks above its own folder finds no other lane there.
+    assert beside["a-04"] == beside["a-05"] == ["A"] and beside["b-04"] == beside["b-05.questions"] == ["B"]
+    assert sorted(path.name for path in (isolated / "lanes" / "d" / "day180").iterdir()) == ["A", "B"]
     for number in ("4", "5"):
         step = record["steps"][number]
         assert step["from_aged"] == {"a": True, "b": True}
