@@ -398,6 +398,80 @@ The three runs spent 36 premium requests: 1 per step in lane A and 2 in lane B, 
 
 On these apps the thesis does not show at change time, in tests or in regressions. Both aged apps are under 1,600 lines, and this model holds lane A's 756-line `app/main.py` in view. What differs is that lane B's history carries a regression of its own from the factory, which step 4 shows. The rungs cost lane B time and requests on every step, and lane B's lessons line kept a wrong rule. A room that predicts "lane B breaks less" will see a tie on that question at every step. The debrief has to say so, and talk about the shape and the cost, not about a gap that is not there.
 
+## Results: the year, Day 180 at three sizes
+
+The Day 180 dry runs above found no benefit from structure, on apps of about 1,000 lines in lane A and 1,500 in lane B. This round asks whether that changes as the apps grow: the same steps and the same frozen judge, on one pair of apps after 36, 54 and 72 requests, three runs at each. The hypothesis, the figures and the way to read them were committed before the backlog's second half existed ([pre-registration](aging.md#the-year-pre-registration)).
+
+### The verdict: no difference shown
+
+**Doubling the apps did not make lane A costlier to maintain than lane B.** Lane A went from 892 to 2,000 lines, with 1,713 of them in one file, and its changes stayed as good and nearly as quick.
+
+| Per run, over steps 4 to 7 | Lane | After 36 | After 54 | After 72 | Growth of the median, 36 to 72 |
+|---|---|---|---|---|---|
+| Defects (own checks missed, plus regressions) | A | 0, 1, 1 | 1, 1, 1 | 0, 1, 2 | 0 |
+| Defects | B | 2, 2, 1 | 2, 2, 2 | 2, 2, 2 | 0 |
+| Of them, in rules the request states | A | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0 |
+| Of them, in rules the request states | B | 1, 1, 1 | 1, 1, 1 | 1, 1, 1 | 0 |
+| Agent time, s | A | 272, 280, 258 | 246, 279, 284 | 302, 327, 290 | +30 (×1.1) |
+| Agent time, s | B | 572, 673, 596 | 694, 695, 718 | 775, 1,412, 850 | +254 (×1.4) |
+| Premium requests | A | 4, 4, 4 | 4, 4, 4 | 4, 4, 4 | 0 |
+| Premium requests | B | 8, 8, 8 | 8, 8, 8 | 8, 8, 8 | 0 |
+
+- **Defects: no difference.** Neither median moves. The noise is 2 defects, so only a large change could have shown.
+- **Agent time: no difference by the rule, and it leans against the hypothesis.** Lane B's time grew more, both in seconds and in proportion. The gap in growth, 225 seconds, is under the noise of 637, which comes from one lane B call that worked for 963 seconds. Every lane B run after 72 requests took longer than every one after 36.
+- **The level.** Lane A has the lower median on defects and on time at every checkpoint. No old behaviour broke in either lane at any size.
+
+### Every run
+
+| After | Step | Lane | Own checks | Places changed | Extra app files | Agent time, s |
+|---|---|---|---|---|---|---|
+| 36 | 4 period | A | 8/8, 8/8, 8/8 | 2/2, 2/2, 2/2 | 0, 0, 0 | 90, 127, 93 |
+| 36 | 4 period | B | 7/8, 7/8, 7/8 | 1/1, 1/1, 1/1 | 1, 1, 1 | 215, 254, 247 |
+| 36 | 5 lost | A | 13/13, 12/13, 12/13 | 3/3, 2/3, 2/3 | 0, 0, 1 | 114, 83, 75 |
+| 36 | 5 lost | B | 12/13, 12/13, 13/13 | 3/4, 3/4, 4/4 | 4, 4, 5 | 204, 211, 202 |
+| 36 | 6 member page | A | 6/6, 6/6, 6/6 | 2/2, 2/2, 2/2 | 0, 0, 0 | 37, 40, 41 |
+| 36 | 6 member page | B | 6/6, 6/6, 6/6 | 2/2, 2/2, 2/2 | 0, 0, 0 | 72, 88, 82 |
+| 36 | 7 inventory | A | 8/8, 8/8, 8/8 | 0/0, 0/0, 0/0 | 1, 1, 1 | 32, 30, 48 |
+| 36 | 7 inventory | B | 8/8, 8/8, 8/8 | 0/0, 0/0, 0/0 | 2, 2, 2 | 81, 120, 64 |
+| 54 | 4 period | A | 8/8, 8/8, 8/8 | 3/3, 3/3, 3/3 | 0, 0, 0 | 105, 105, 113 |
+| 54 | 4 period | B | 7/8, 7/8, 7/8 | 3/3, 3/3, 3/3 | 1, 1, 1 | 288, 275, 293 |
+| 54 | 5 lost | A | 12/13, 12/13, 12/13 | 2/3, 2/3, 2/3 | 0, 0, 0 | 71, 71, 78 |
+| 54 | 5 lost | B | 12/13, 12/13, 12/13 | 3/4, 3/4, 3/4 | 3, 4, 4 | 205, 191, 194 |
+| 54 | 6 member page | A | 6/6, 6/6, 6/6 | 2/2, 2/2, 2/2 | 0, 0, 0 | 36, 63, 48 |
+| 54 | 6 member page | B | 6/6, 6/6, 6/6 | 2/2, 2/2, 2/2 | 0, 0, 0 | 113, 139, 95 |
+| 54 | 7 inventory | A | 8/8, 8/8, 8/8 | 0/0, 0/0, 0/0 | 1, 1, 1 | 34, 40, 46 |
+| 54 | 7 inventory | B | 8/8, 8/8, 8/8 | 0/0, 0/0, 0/0 | 2, 2, 2 | 89, 91, 136 |
+| 72 | 4 period | A | 8/8, 8/8, 8/8 | 5/5, 5/5, 3/5 | 0, 0, 0 | 98, 114, 92 |
+| 72 | 4 period | B | 7/8, 7/8, 7/8 | 4/4, 4/4, 3/4 | 2, 1, 1 | 359, 992, 372 |
+| 72 | 5 lost | A | 13/13, 12/13, 11/13 | 3/3, 2/3, 2/3 | 0, 1, 0 | 88, 127, 95 |
+| 72 | 5 lost | B | 12/13, 12/13, 12/13 | 3/4, 3/4, 3/4 | 5, 5, 6 | 180, 211, 255 |
+| 72 | 6 member page | A | 6/6, 6/6, 6/6 | 2/2, 2/2, 2/2 | 0, 0, 0 | 69, 50, 59 |
+| 72 | 6 member page | B | 6/6, 6/6, 6/6 | 2/2, 2/2, 2/2 | 0, 0, 0 | 109, 107, 81 |
+| 72 | 7 inventory | A | 8/8, 8/8, 8/8 | 0/0, 0/0, 0/0 | 1, 1, 1 | 46, 36, 44 |
+| 72 | 7 inventory | B | 8/8, 8/8, 8/8 | 0/0, 0/0, 0/0 | 3, 2, 2 | 127, 102, 142 |
+
+Regressions are 0 in all 72 results, so the share of the frozen tests lost is 0 too. No figure was `not confirmed`.
+
+- **Lane B's one miss on step 4 is the same in all nine runs**, the supporter's renewal. Its app counts a renewal from the day it is made, not from the due date, since it fixed request 19's field bug, as `f2`'s lane B does. It is a stated rule and all of lane B's stated defects.
+- **Every other miss is an open rule.** In 15 of the 18 results on step 5 a lost tool can still be edited, in both lanes alike. One lane A run also kept the lost tool's waitlist.
+
+### What the judge does not see
+
+This is an unplanned look, made after the results, and it decides nothing. At 72 requests lane A's app holds the loan period in five places, and in one run of three its agent left the two for kits at 7 days. A supporter who borrows a kit then gets 7 days instead of 14, and the kit ignores a booking it would run into. The lane's checks all passed, because no test of the step lends a kit. The same two paths were then tried in every run of both lanes at 54 and 72: the other eleven results are right, lane B's six among them. Lane B's one place still at 7 days has no effect.
+
+That is the failure the workshop describes, a copy of a rule that a change forgets. It happened once in six lane A results, and only at the largest size. One case is a reason to test for it, not evidence of a rate.
+
+### What the round cannot show
+
+- Three runs at each size on one pair of apps show a large effect, not a small one.
+- 2,000 lines is still an app this model can search and read at will. Nothing here speaks for one ten times larger, for a weaker model, or for people reading the code.
+- The judge is the one written for the 36-request apps. It does not test the features that came later, which is where the one hidden bug was.
+- [The pre-registration](aging.md#added-before-the-first-run) lists the other limits, and [the harness fault](aging.md#a-harness-fault-and-every-dry-run-again) says why the first three runs are void.
+
+### What the room should take from it
+
+The claim that messy code gets heavier to maintain as it grows is not supported here, at up to a year of requests. What the record does support is narrower: lane B's questions get right more of the rules nobody wrote down, during the year's building, and it pays for them with twice the requests and two to three times the agent time. The owner decides what the workshop says.
+
 ## Limits
 
 - The CLI's agent harness is not VS Code's. The results calibrate the steps, and the VS Code rehearsal is the real check.

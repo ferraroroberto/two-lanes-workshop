@@ -435,3 +435,30 @@ Written on 2026-12-23, after the three factory runs and the first three dry runs
 **What it means for the runs.** The rule above asks for every checkpoint again after a change, so all dry runs that count start after this section, at all three checkpoints. From here on, a step in which either agent opens another lane's folder is void whatever its score, and both lanes redo it from the aged commit. The first three dry runs (`y36-1` to `y36-3`) are void and stay in the record. Their own checks, lane A then lane B, over the four steps: 34 and 33 of 35, 34 and 33, and 22 and 32. Three more at request 54 were stopped in their first call.
 
 **The factory runs stand.** In their 10,567 tool calls no agent opened the other lane's folder, the hidden suite or anything of the workshop's own. The same check over `f1` to `f3` and `d1` to `d3` finds none either.
+
+### The factory runs, `g1` to `g3`
+
+All three reached request 72 on Copilot CLI 1.0.129 with no retry, no timeout and nothing voided, and spent 225 premium requests each, 75 in lane A and 150 in lane B. Lane A's hidden-suite scores were 108, 107 and 108 at request 36, 157, 157 and 158 at 54, and 200, 199 and 202 at 72, so the rule picks `g1` every time. The curve below therefore follows one pair of apps as it grows.
+
+| Run | Lane | Stated rules, 36 / 54 / 72 | Open rules, 36 / 54 / 72 | Lines, 36 / 54 / 72 | Largest file, 36 / 54 / 72 | Seconds a request, 1–36 / 37–54 / 55–72 |
+|---|---|---|---|---|---|---|
+| g1 | A | 101/105, 136/144, 170/178 | 7/11, 21/34, 30/57 | 892, 1,417, 2,000 | 716, 1,196, 1,713 | 50, 59, 84 |
+| g1 | B | 101/105, 139/144, 171/178 | 10/11, 29/34, 42/57 | 1,360, 2,234, 3,155 | 539, 529, 542 | 122, 147, 195 |
+| g2 | A | 101/105, 136/144, 170/178 | 6/11, 21/34, 29/57 | 904, 1,391, 1,957 | 760, 1,190, 1,678 | 52, 66, 102 |
+| g2 | B | 102/105, 130/144, 164/178 | 10/11, 25/34, 39/57 | 1,275, 2,220, 3,254 | 544, 527, 545 | 104, 150, 156 |
+| g3 | A | 101/105, 136/144, 170/178 | 7/11, 22/34, 32/57 | 856, 1,359, 1,955 | 724, 1,175, 1,702 | 54, 77, 137 |
+| g3 | B | 103/105, 142/144, 171/178 | 10/11, 28/34, 40/57 | 1,497, 2,327, 3,418 | 541, 519, 547 | 138, 150, 125 |
+
+- **On the rules the requests state, the lanes end level.** After request 72 lane A passes 170 of 178 in every run and lane B 171, 164 and 171. Lane B's lead on the whole suite is all in the open rules, the ones it can ask about: 42, 39 and 40 of 57 against 30, 29 and 32.
+- **Request 54 is worded in lane B's favour, and the bias review missed it.** It says that a repair's cost is a whole number and that anything else gets 422. Only its card says the cost may be left out. An app that insists on the cost then fails up to six older tests that finish a repair without one, and those count as stated rules. All three lane A runs and lane B in `g2` did so. Without those six tests the stated misses at request 72 are 4, 4 and 4 in lane A and 7, 10 and 7 in lane B. No Day 180 check finishes a repair, so the dry runs are not affected.
+- **Breaking old behaviour.** Apart from those six tests, lane A broke nothing it had built, in any run. Lane B broke a renewal rule at request 19 and again at 31 and a payment rule at 55 in `g1`, and six tests of loan limits and levels at request 57 in `g3`. None of them passes after request 72.
+- **Shape.** Lane A put nearly everything in one file, 1,700 lines at the end. Lane B's largest file stayed under its ratchet's limit, over 27 to 37 files, and its app is about 60% to 75% larger for the same behaviour. Both write each status one way.
+- **Time a request.** Lane B took longer on average in every stretch but one. Lane A's time rose by 1.7 to 2.5 times from the first stretch to the last, lane B's by 0.9 to 1.6. This is the one figure where lane A's cost climbs faster in proportion. It was not chosen in advance to decide anything, and it mixes the size of the app with lane A's single, ever longer chat and with different requests.
+
+**The places.** In `g1` the 7-day loan period stands in 2, 3 and 5 live places in lane A at the three checkpoints, and in 1, 3 and 4 in lane B. Lane B had one shared function for it at request 36; by 54 its code no longer called that function, and each caller had a copy. The status set stands in 3 places in lane A and 4 in lane B throughout.
+
+**What each frozen app already had.** At every checkpoint both lanes start each step with the same own checks passing: 1 of 8 on step 4, 0 of 13 on step 5, 3 of 6 on step 6 (the bug is there in both) and 0 of 8 on step 7.
+
+The Day 180 results at the three checkpoints and the verdict are in [the dry run](dry-run.md#results-the-year-day-180-at-three-sizes).
+
+**Spend.** The factory runs spent 675 premium requests, the dry runs that count 108, the three void ones 36, and the three stopped calls at most 3: 822 of the 1,000 allowed.
