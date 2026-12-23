@@ -36,8 +36,9 @@ window.DECK = {
       "title": "Mismo modelo. Misma tarea. Distinta estructura.",
       "bullets": [
         "Una app pequeña: la biblioteca de herramientas del barrio.",
-        "Siete peticiones de cambio, 15 minutos cada una.",
-        "Un juez puntúa los dos carriles después de cada paso."
+        "Siete peticiones de cambio, 15 minutos cada una, y un juez después de cada paso.",
+        "Toda petición deja reglas que nadie escribió.",
+        "La pregunta de hoy: ¿cuáles descubre un agente que pregunta, y cuánto cuesta?"
       ]
     },
     {
@@ -49,7 +50,7 @@ window.DECK = {
       "bullets": [
         "Día 1: construyes la app desde el principio, en los dos carriles. Tres pasos.",
         "Después saltamos seis meses.",
-        "Día 180: mantienes una app que ha envejecido en cada carril. Cuatro pasos.",
+        "Día 180: mantienes la app a la que llegó cada carril tras medio año de peticiones. Cuatro pasos.",
         "Antes de cada paso del Día 180 apuestas, en el móvil, qué carril romperá menos cosas."
       ]
     },
@@ -299,7 +300,7 @@ window.DECK = {
         "Las mismas tres peticiones, el mismo modelo.",
         "Carril B: un mapa del repositorio, una ronda de preguntas, una spec y una orden de verificación.",
         "Carril A: el código, y poco más.",
-        "¿Cuánto más tardó el carril B? ¿Qué le dio a cambio, hoy?"
+        "¿Qué regla que nadie escribió descubrió una pregunta? ¿Y cuánto más tardó el carril B?"
       ]
     },
     {
@@ -312,7 +313,7 @@ window.DECK = {
       "bullets": [
         "Cada carril tiene ahora una app que ha vivido medio año de peticiones de cambio.",
         "Ya no la construyes: la mantienes.",
-        "Y antes de cada cambio, apuestas qué carril lo aguantará mejor."
+        "Y antes de cada cambio, apuestas qué carril romperá menos cosas. El empate también cuenta."
       ]
     },
     {
@@ -600,26 +601,40 @@ window.DECK = {
       "kind": "list",
       "time": "13:05",
       "image": "reveal.png",
-      "title": "Mismo modelo: ¿qué marcó la diferencia?",
+      "title": "¿Qué descubrieron las preguntas, y cuánto costaron?",
       "bullets": [
-        "Día 1: ¿qué costó la estructura?",
-        "Día 180: ¿dónde se notó?",
-        "¿Y dónde no?",
+        "¿Qué regla que nadie escribió descubrió tu carril B al preguntar?",
+        "¿Cuántos prompts y cuántos minutos más costó?",
+        "¿Dónde no hubo diferencia?",
         "Tres voluntarios leen en voz alta el resumen de su carril A."
+      ]
+    },
+    {
+      "id": "reveal-asking",
+      "kind": "list",
+      "time": "13:07",
+      "image": "reveal.png",
+      "title": "Lo que dicen los datos",
+      "bullets": [
+        "Reglas que nadie escribió, de 57: el carril B acertó 42, 39 y 40; el carril A, 30, 29 y 32.",
+        "Una de ellas: al apuntar donaciones, una donación puede no llevar nombre.",
+        "El precio: 150 premium requests frente a 75, y de 158 a 180 minutos de agente frente a 76 a 100.",
+        "Los límites: tres ejecuciones, un modelo ligero, y una petición (la 54) que favorece un poco al carril B.",
+        "Que el código desordenado envejezca peor no se vio: una pareja de apps, tres ejecuciones por tamaño."
       ]
     },
     {
       "id": "reveal-rungs",
       "kind": "ladder",
-      "time": "13:08",
+      "time": "13:10",
       "image": "ladder.png",
       "title": "¿Qué peldaño detectó qué?",
       "numbered": true,
       "bullets": [
         "Instrucciones y mapa del repo: encontró el sitio, sin copiar la regla.",
-        "Preguntar y luego especificar: una regla que la petición dejaba abierta.",
+        "Preguntar y luego especificar: las reglas que nadie escribió: lo que respaldan las ejecuciones.",
         "Una sola orden de verificación: una conducta antigua rota, antes del juez.",
-        "Instrucciones y mapa del repo: un estado nuevo en un solo sitio.",
+        "Instrucciones y mapa del repo: un estado nuevo: ¿en cuántos sitios?",
         "Máquina de estados y glosario: la forma de la app: archivo más grande, funciones largas.",
         "Reproducir antes de arreglar: una petición contra una decisión escrita: ¿avisó de que dudaba?",
         "Una sola orden de verificación: un fallo arreglado con la prueba primero, y una lección."
@@ -628,7 +643,7 @@ window.DECK = {
     {
       "id": "reveal-control",
       "kind": "list",
-      "time": "13:12",
+      "time": "13:13",
       "image": "reveal.png",
       "title": "Un paso era de control",
       "bullets": [
@@ -640,7 +655,7 @@ window.DECK = {
     {
       "id": "reveal-history",
       "kind": "list",
-      "time": "13:15",
+      "time": "13:16",
       "image": "reveal.png",
       "title": "El historial de git cuenta cómo llegaron",
       "bullets": [
@@ -660,6 +675,7 @@ window.DECK = {
       "bullets": [
         "Abre uno de tus propios repositorios.",
         "Peldaño 1: un archivo de instrucciones. Plantilla: `steps/01/rung`.",
+        "Peldaño 2: que pregunte antes de construir. Plantilla: `steps/02/rung`.",
         "Peldaño 3: una sola orden de verificación. Plantilla: `steps/03/rung`.",
         "En parejas: compartid un aprendizaje."
       ]
@@ -671,6 +687,7 @@ window.DECK = {
       "image": "qa.png",
       "title": "Preguntas y encuesta",
       "bullets": [
+        "Para llevar: que el agente pregunte antes de construir. Descubre reglas que nadie escribió, y tiene un precio.",
         "Preguntas.",
         "Escanea el código del formulario: tus respuestas son privadas.",
         "Gracias."

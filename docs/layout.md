@@ -41,7 +41,7 @@ two-lanes-workshop/
 - Facilitator tooling that participants never run: `scripts/`, run from the root as `python -m scripts.<name>`.
 - Tests: `tests/`, mirroring what they test, with their sample data under `tests/fixtures/`. The starter's own tests stay inside the starter, because they travel with it into both workshop lanes.
 - Anything a workshop lane receives: `starter/` or a step's `rung/` folder, never `src/`.
-- Which rung lane B meets at which step, and where each is expected to pay: [rung-map.md](rung-map.md).
+- Which rung lane B meets at which step, and where the design expected each to pay: [rung-map.md](rung-map.md).
 - The rounds live under the participant's user folder, outside the clone, one folder per opened round with a sandbox per workshop lane, each with its own `.venv`. The typed passwords and the downloaded packages live in a per-user application folder that is not a parent of any sandbox ([lanes.md](lanes.md)).
 
 ## Declared exceptions

@@ -2,7 +2,7 @@
 
 How the Day 180 apps are made, and the record of the runs that made them. Day 180 needs the same tool library after about half a year of change requests, once in each workshop lane. Those apps are produced, not hand-written. A real agent works a backlog of change requests through each lane, 36 for the shipped round and 72 for [the year](#the-year-pre-registration), with the same model and the same requests. Lane A gets plain prompts, and lane B climbs the rungs where the [rung map](rung-map.md) places them. Nobody codes lane A badly on purpose: lane A may still be asked for clean code, and no request is tuned so that lane A fails.
 
-Each request is one commit in each sandbox, titled with the request's title, so the mess in either app can be traced in `git log`.
+Each request is one commit in each sandbox, titled with the request's title, so how either app grew can be traced in `git log`.
 
 ## The backlog
 
@@ -332,7 +332,7 @@ Three things limit how far this goes:
 - **One model, one run.** Both lanes used `mai-code-2-flash` on `f1` only. Runs 2 and 3 have not been made.
 - **These are drafts.** The real Day 180 steps, including the field bug and the control, are not written yet.
 
-**A proposed rewording of the workshop's claim.** The workshop should not promise that structure makes the next change pass where lane A's fails. At this size it does not. A claim the record supports:
+**A proposed rewording of the workshop's claim.** The workshop does not use it: [the year](dry-run.md#results-the-year-day-180-at-three-sizes) did not support its last two sentences either, and the message is [what asking caught, and what it cost](dry-run.md#what-asking-caught-and-what-it-cost). As proposed after the probe: the workshop should not promise that structure makes the next change pass where lane A's fails. At this size it does not. A claim this probe supports:
 
 > On Day 1 the rungs cost time. Six months later both apps still take a change, but lane B's change lands in one place, with a test and a recorded decision, while lane A's adds another copy of the rule to a file that keeps growing. The rungs buy the change after next. Each copy is one more place a later change has to find.
 

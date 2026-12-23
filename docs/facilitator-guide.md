@@ -2,6 +2,7 @@
 
 Read it the night before and keep it open on the day. English throughout; the lines marked **ES** are said aloud in Spanish.
 
+- [The message](#the-message)
 - [Run of show](#run-of-show)
 - [What to say](#what-to-say)
 - [The Day 1 step loop](#the-day-1-step-loop)
@@ -12,21 +13,31 @@ Read it the night before and keep it open on the day. English throughout; the li
 - [The deck](#the-deck)
 - [Vault](#vault)
 
+## The message
+
+**Asking questions catches rules nobody wrote down, and here is what it costs.** Everything said in the room serves that sentence. The numbers come from [the recorded runs](dry-run.md#what-asking-caught-and-what-it-cost), never from memory:
+
+- **What it caught.** Three runs of 75 changes each. Lane B, which asks, got 42, 39 and 40 of 57 unwritten rules right; lane A got 30, 29 and 32. On the rules the requests state, asking gained nothing: 171, 164 and 171 of 178, against 170 in every lane A run.
+- **What it cost.** 150 premium requests against 75 in each run, and 158 to 180 minutes of agent time against 76 to 100: one more request and about one more minute per change.
+- **The limits, said with it every time.** Three runs, one light model, one backlog. One request (54) slightly favours lane B, on the stated rules only. A question helps only when a person who knows answers it.
+
+**Never say that messy code gets heavier to maintain, or that lane A ages worse.** It was measured, on one app pair with three runs at each size up to about 2,000 lines, and [no difference was shown](dry-run.md#the-verdict-no-difference-shown). If someone says it from the floor, answer that it may be true of larger apps, and that this workshop has no evidence for it.
+
 ## Run of show
 
-10:00 to 14:00, with a 30-minute break. Both decks carry the same times in the corner of each slide. The day has two rounds: Day 1, where both lanes build the app from the start, and Day 180, where they maintain the app as it aged in each lane ([rung map](rung-map.md)).
+10:00 to 14:00, with a 30-minute break. Both decks carry the same times in the corner of each slide. The day has two rounds: Day 1, where both lanes build the app from the start, and Day 180, where they maintain the app that each lane reached after half a year of change requests ([rung map](rung-map.md)).
 
 | Time | Slides | Block | What happens | You do |
 |---|---|---|---|---|
-| 10:00–10:20 | 1–9 | Opening | "The model isn't smart enough" against structure. The two rounds. The ladder. The rules of the two lanes. The scoreboard QR on the stage. | Everyone joins the scoreboard with a nickname. |
+| 10:00–10:20 | 1–9 | Opening | "The model isn't smart enough", or did nobody tell it the rule? The two rounds. The ladder. The rules of the two lanes. The scoreboard QR on the stage. | Everyone joins the scoreboard with a nickname. |
 | 10:20–10:35 | 10 | Setup, live | `git clone` → `.\setup.bat` → `.\open.bat day1` → two VS Code windows → pick the model in both → `.\judge.bat 0` shows the starter passing 3/3 in both lanes. | Walk the room. Pre-work means this confirms the install rather than doing it. |
 | 10:35–11:20 | 11–19 | Day 1, steps 1–3 | Borrow and return → waitlist → overdue and fees: three rounds of the [Day 1 step loop](#the-day-1-step-loop). | Password slide at minute 10 of each step; one debrief question per step. |
 | 11:20–11:35 | 20–23 | Day 1 debrief and fast-forward | "Lane B did paperwork." Then six months pass: where the aged apps came from, and the Day 180 password. | Show an aged app's `git log`. Everyone runs `.\open.bat day180` before the break. |
 | 11:35–12:05 | 24 | Break | `.\open.bat day180` finishes installing. The scoreboard stays on the stage. | Help anyone whose Day 180 did not open. |
 | 12:05–13:05 | 25–40 | Day 180, steps 4–7 | Four rounds of the [Day 180 step loop](#the-day-180-step-loop), each with a prediction first. | Prediction slide before anyone pastes; password slide at minute 10; the room's prediction is revealed in the debrief. |
-| 13:05–13:20 | 41–44 | Reveal | Which rung caught what, the control step, and the aged apps' git history. | Three volunteers read their lane A summary aloud. Say which step was the control only now. |
-| 13:20–13:45 | 45 | Your repo | Each person opens one of their own repos and applies rungs 1 and 3 (an instruction file and one gate command), adapted from the templates. Pairs share one learning. | Send the cheat sheet as the take-home. It is not in this repo. |
-| 13:45–14:00 | 46 | Feedback and buffer | A private feedback form on facilitation-suite (5 minutes), then a 10-minute buffer for overruns. | Close on time. |
+| 13:05–13:20 | 41–45 | Reveal | What the questions caught and what they cost, which rung caught what, the control step, and the aged apps' git history. | Three volunteers read their lane A summary aloud. Say which step was the control only now. |
+| 13:20–13:45 | 46 | Your repo | Each person opens one of their own repos and applies rungs 1, 2 and 3 (an instruction file, the question round and one gate command), adapted from the templates. Pairs share one learning. | Send the cheat sheet as the take-home. It is not in this repo. |
+| 13:45–14:00 | 47 | Feedback and buffer | A private feedback form on facilitation-suite (5 minutes), then a 10-minute buffer for overruns. | Close on time. |
 
 **Timings.** Every step is 15 minutes in both rounds: 3 × 15 on Day 1 and 4 × 15 on Day 180, so the blocks add up to the clock above and the last block keeps its 10-minute buffer. In the three Day 180 dry runs on the sealed round the longest step took 4.4 minutes of agent time, lane B's question round included (lane B's step 4), and lane A's longest took 1.5 ([Day 180 dry runs](dry-run.md#results-day-180-three-runs-on-the-sealed-round)), so every step fits the 7-minute stop with the minute-10 judge and the debrief after it. Lane B takes two to three times as long as lane A on every step, so expect it to finish later and say so in the debrief.
 
@@ -39,12 +50,12 @@ Read it the night before and keep it open on the day. English throughout; the li
 ### Opening (slides 1–9, 20 minutes)
 
 - Start from the room's own complaint: "give me a smarter model, give me more tokens".
-- State the claim as a question the room will answer, not as a result you already have.
+- Then ask the workshop's question, on the premise slide: which rules did nobody write down, does asking catch them, and what does it cost? Leave it as a question; the recorded numbers wait for slide 42.
 - Say the shape of the day once, on the rounds slide: build it today, then jump six months and maintain it.
 - Lane A is not a straw man: everyone starts there, and "please write clean code" is allowed.
 - On the scoreboard slide, wait until the stage shows people joining before moving on.
 
-**ES:** «Cada vez que algo no sale, pedimos un modelo más listo. Hoy lo vamos a comprobar: mismo modelo, misma tarea, distinta estructura. Vais a tener dos sesiones de Copilot a la vez, en vuestro portátil.»
+**ES:** «Cada vez que algo no sale, pedimos un modelo más listo. Pero ¿y si la regla que falta no la escribió nadie? Hoy vamos a ver qué descubre un agente que pregunta, y cuánto cuesta. Vais a tener dos sesiones de Copilot a la vez, en vuestro portátil.»
 
 **ES:** «Hoy hay dos rondas: primero construimos la app, y luego saltamos seis meses y la mantenemos.»
 
@@ -61,12 +72,12 @@ Read it the night before and keep it open on the day. English throughout; the li
 
 ### Day 1 debrief and the fast-forward (slides 20–23, 15 minutes)
 
-1. **The debrief (slide 20, 5 minutes).** Ask what lane B read and wrote before its first line, and how much longer it took. Let people say "paperwork". Do not defend it: the next round is where it is meant to pay.
-2. **Six months (slide 21, 1 minute).** Say that the room now holds two apps that lived through half a year of change requests, and that it will maintain them, not build them.
+1. **The debrief (slide 20, 5 minutes).** Ask what lane B read and wrote before its first line, and how much longer it took. Let people say "paperwork", and do not defend it or promise that the next round pays it back. Then ask what its questions caught: read the open-rule count from the judge's summary, and which answer from the card surprised them. Those two, the catch and the cost, are the day's message.
+2. **Six months (slide 21, 1 minute).** Say that the room now holds two apps that lived through half a year of change requests, and that it will maintain them, not build them. The drawing shows lane A's workshop in a mess: say that it is a joke, not a result.
 3. **Where the aged apps came from (slide 22, 2 minutes).** Say four things, in this order, so nobody reads lane A as a straw man:
    - A real agent made them, with the same model and the same change requests in each lane (the factory, [aging](aging.md)).
    - Lane A had plain prompts. Lane B climbed each rung at the request where the [rung map](rung-map.md) puts it.
-   - Nobody wrote lane A badly on purpose, and no request was tuned so that lane A fails.
+   - Nobody wrote lane A badly on purpose, and no request was tuned so that lane A fails. Do not say that it aged worse: the runs do not show it.
    - Every request is one commit, so the history is real. Run `git log --oneline` in an aged app on the projector, from your own laptop with Day 180 already open.
 4. **The Day 180 password (slide 23, 7 minutes).** Everyone runs `.\open.bat day180`, types the password and trusts both folders. The installs finish during the break, so a wrong password or a sandbox that will not start shows up while there is time to fix it.
 
@@ -80,25 +91,30 @@ Leave the scoreboard on the stage.
 
 **ES:** «Volvemos a las 12:05. Si vuestro Día 180 no se ha abierto, decidlo ahora.»
 
-### Reveal (slides 41–44, 15 minutes)
+### Reveal (slides 41–45, 15 minutes)
 
-- Start from the question slide, and take Day 1's cost before Day 180's gain.
-- On slide 42, go through the rungs the judge's numbers showed in this room. Do not claim a rung caught something the numbers do not show.
-- On slide 43, say which Day 180 step was the control, what each lane did there and whether lane B tied. The facilitator's sealed material names it; no public file does. Do it only now, after the room has predicted every step.
-- On slide 44, run `git log --oneline` in lane B's aged app and find where a rung arrived; the rung schedule is in [aging](aging.md#the-backlog).
-- **If the two lanes score alike, say so.** The [Day 180 dry runs](dry-run.md#results-day-180-three-runs-on-the-sealed-round) broke no old behaviour in either lane at any step, so a room that predicted "lane B breaks fewer" is likely to see a tie on that question, with lane A level or ahead on the step's own checks and lane B slower. What differed was shape: where a rule is written, how many places a change had to reach, how many files it touched. Then compare what the score does not carry: the questions lane B asked, the files each lane left behind, and what each person would trust. Talk about the shape and the cost, not about a gap that is not there.
+- Start from the question slide: what did the questions catch in this room, and what did they cost? Take both from the judge's open-rule counts and the prompts each lane took.
+- On slide 42, set the room beside the recorded runs. Read the catch, the cost and the limits together, all from [the message](#the-message). One rule to tell as a story: the request asked for a way to write down donations, and nobody wrote down that a donation may have no name. Lane B asked in all three runs and got it right; lane A never did.
+- On slide 43, go through the rungs the judge's numbers showed in this room. Do not claim a rung caught something the numbers do not show.
+- On slide 44, say which Day 180 step was the control, what each lane did there and whether lane B tied. The facilitator's sealed material names it; no public file does. Do it only now, after the room has predicted every step.
+- On slide 45, run `git log --oneline` in lane B's aged app and find where a rung arrived; the rung schedule is in [aging](aging.md#the-backlog).
+- **If the two lanes score alike, say so.** The [Day 180 dry runs](dry-run.md#results-day-180-three-runs-on-the-sealed-round) broke no old behaviour in either lane at any step, so a room that predicted "lane B breaks fewer" is likely to see a tie on that question, with lane A level or ahead on the step's own checks and lane B slower. What differed was shape: where a rule is written, how many places a change had to reach, how many files it touched. Then compare what the score does not carry: the questions lane B asked, the files each lane left behind, and what each person would trust. Talk about the questions and the cost, not about a gap that is not there. A different shape is something to look at, not proof that the next change is harder.
 
-**ES:** «Mismo modelo en las dos ventanas. ¿Qué ha marcado la diferencia? ¿Y dónde no la ha habido?»
+**ES:** «Mismo modelo en las dos ventanas. ¿Qué regla que nadie había escrito descubrió una pregunta? ¿Y cuánto costó?»
 
-### Your repo (slide 45, 25 minutes)
+**ES:** «Preguntar cuesta el doble de peticiones y un minuto más por cambio. ¿Cuándo os compensa?»
 
-Open `steps/01/rung` and `steps/03/rung` on the projector as the templates. One instruction file and one gate command is enough to count as done.
+### Your repo (slide 46, 25 minutes)
 
-**ES:** «Abrid un repositorio vuestro. Dos cosas: un archivo de instrucciones y una sola orden que diga si está bien. Luego, en parejas, contad una cosa que hayáis aprendido.»
+Open `steps/01/rung`, `steps/02/rung` and `steps/03/rung` on the projector as the templates. An instruction file that tells the agent to ask before it builds, and one gate command, is enough to count as done. The question round is the part the evidence supports, so nobody leaves without it.
 
-### Close (slide 46)
+**ES:** «Abrid un repositorio vuestro. Dos cosas: un archivo de instrucciones que le diga al agente que pregunte antes de construir, y una sola orden que diga si está bien. Luego, en parejas, contad una cosa que hayáis aprendido.»
 
-Put the feedback form on the stage and say that the answers are private.
+### Close (slide 47)
+
+Say the message once more, then put the feedback form on the stage and say that the answers are private.
+
+**ES:** «Si os lleváis una sola cosa: antes de construir, que el agente pregunte. Descubre reglas que nadie escribió, y ya sabéis lo que cuesta.»
 
 **ES:** «Unas preguntas rápidas; las respuestas solo las veo yo. Gracias.»
 
@@ -119,7 +135,7 @@ Identical for steps 1 to 3. Each step has three slides: the change request, the 
 
 **The answer cards.** The change request states the step's endpoints and main rules, and leaves out the contract's "Settled" answers: the edge cases, and what happens when two rules meet. Those, with the step's rules, are on the step's answer card, `answer-card.es.md` in the step's folder under `steps/` (English in `answer-card.en.md`). Each person has the step cards printed, face down, and turns over the step's card when lane B asks its questions. They answer only what was asked, in their own words, as whoever asked for the change would. The card never goes into lane A: lane A gets the change request verbatim and settles the edge cases silently. A lane B that asks nothing gets no card either, and that is data for the debrief.
 
-**The rules line.** From step 2 the judge's summary opens with two counts per lane: the rules the request states, and the rules it leaves to a question ([judge](judge.md#the-summary)). Read it out at the debrief. Lane A usually passes every stated rule, so the stated count shows it did what was asked; the open count shows where it guessed, and the step's card shows what it should have asked.
+**The rules line.** From step 2 the judge's summary opens with two counts per lane: the rules the request states, and the rules it leaves to a question ([judge](judge.md#the-summary)). Read it out at the debrief. Lane A usually passes every stated rule, so the stated count shows it did what was asked; the open count shows where it guessed, and the step's card shows what it should have asked. This line is the workshop's message in numbers, so read it before the totals, and read the minutes and prompts beside it.
 
 **ES:** «Minuto diez: parad y juzgad, esté como esté.»
 

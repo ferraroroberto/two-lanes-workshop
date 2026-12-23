@@ -59,16 +59,16 @@
       "id": "premise", "kind": "list", "time": "10:00", "image": "premise.png",
       "title": {"es": "Mismo modelo. Misma tarea. Distinta estructura.", "en": "Same model. Same task. Different structure."},
       "bullets": {
-        "es": ["Una app pequeña: la biblioteca de herramientas del barrio.", "Siete peticiones de cambio, 15 minutos cada una.", "Un juez puntúa los dos carriles después de cada paso."],
-        "en": ["One small app: a community tool library.", "Seven change requests, 15 minutes each.", "A judge scores both lanes after every step."]
+        "es": ["Una app pequeña: la biblioteca de herramientas del barrio.", "Siete peticiones de cambio, 15 minutos cada una, y un juez después de cada paso.", "Toda petición deja reglas que nadie escribió.", "La pregunta de hoy: ¿cuáles descubre un agente que pregunta, y cuánto cuesta?"],
+        "en": ["One small app: a community tool library.", "Seven change requests, 15 minutes each, and a judge after every step.", "Every request leaves rules that nobody wrote down.", "Today's question: which of them does an agent catch by asking, and what does it cost?"]
       }
     },
     {
       "id": "rounds", "kind": "list", "time": "10:00", "image": "rounds.png",
       "title": {"es": "Dos rondas: Día 1 y Día 180", "en": "Two rounds: Day 1 and Day 180"},
       "bullets": {
-        "es": ["Día 1: construyes la app desde el principio, en los dos carriles. Tres pasos.", "Después saltamos seis meses.", "Día 180: mantienes una app que ha envejecido en cada carril. Cuatro pasos.", "Antes de cada paso del Día 180 apuestas, en el móvil, qué carril romperá menos cosas."],
-        "en": ["Day 1: you build the app from the start, in both lanes. Three steps.", "Then we jump six months ahead.", "Day 180: you maintain an app that has aged in each lane. Four steps.", "Before every Day 180 step you predict on your phone which lane will break fewer things."]
+        "es": ["Día 1: construyes la app desde el principio, en los dos carriles. Tres pasos.", "Después saltamos seis meses.", "Día 180: mantienes la app a la que llegó cada carril tras medio año de peticiones. Cuatro pasos.", "Antes de cada paso del Día 180 apuestas, en el móvil, qué carril romperá menos cosas."],
+        "en": ["Day 1: you build the app from the start, in both lanes. Three steps.", "Then we jump six months ahead.", "Day 180: you maintain the app each lane reached after half a year of requests. Four steps.", "Before every Day 180 step you predict on your phone which lane will break fewer things."]
       }
     },
     {
@@ -121,16 +121,16 @@
       "id": "day1-debrief", "kind": "list", "time": "11:20", "image": "debrief.png",
       "title": {"es": "El carril B hizo papeleo", "en": "Lane B did paperwork"},
       "bullets": {
-        "es": ["Las mismas tres peticiones, el mismo modelo.", "Carril B: un mapa del repositorio, una ronda de preguntas, una spec y una orden de verificación.", "Carril A: el código, y poco más.", "¿Cuánto más tardó el carril B? ¿Qué le dio a cambio, hoy?"],
-        "en": ["The same three requests, the same model.", "Lane B: a map of the repo, a question round, a spec and a gate command.", "Lane A: the code, and little else.", "How much longer did lane B take? What did it get in return, today?"]
+        "es": ["Las mismas tres peticiones, el mismo modelo.", "Carril B: un mapa del repositorio, una ronda de preguntas, una spec y una orden de verificación.", "Carril A: el código, y poco más.", "¿Qué regla que nadie escribió descubrió una pregunta? ¿Y cuánto más tardó el carril B?"],
+        "en": ["The same three requests, the same model.", "Lane B: a map of the repo, a question round, a spec and a gate command.", "Lane A: the code, and little else.", "Which rule that nobody wrote down did a question catch? And how much longer did lane B take?"]
       }
     },
     {
       "id": "fast-forward", "kind": "list", "time": "11:25", "image": "fast-forward.png", "wide": true,
       "title": {"es": "Han pasado seis meses", "en": "Six months later"},
       "bullets": {
-        "es": ["Cada carril tiene ahora una app que ha vivido medio año de peticiones de cambio.", "Ya no la construyes: la mantienes.", "Y antes de cada cambio, apuestas qué carril lo aguantará mejor."],
-        "en": ["Each lane now has an app that has lived through half a year of change requests.", "You no longer build it: you maintain it.", "And before every change, you predict which lane will take it better."]
+        "es": ["Cada carril tiene ahora una app que ha vivido medio año de peticiones de cambio.", "Ya no la construyes: la mantienes.", "Y antes de cada cambio, apuestas qué carril romperá menos cosas. El empate también cuenta."],
+        "en": ["Each lane now has an app that has lived through half a year of change requests.", "You no longer build it: you maintain it.", "And before every change, you predict which lane will break fewer things. A tie counts too."]
       }
     },
     {
@@ -160,30 +160,38 @@
     {"kind": "steps", "round": "day180", "first": 4, "last": 7, "time": "12:05"},
     {
       "id": "reveal", "kind": "list", "time": "13:05", "image": "reveal.png",
-      "title": {"es": "Mismo modelo: ¿qué marcó la diferencia?", "en": "Same model: what made the difference?"},
+      "title": {"es": "¿Qué descubrieron las preguntas, y cuánto costaron?", "en": "What did the questions catch, and what did they cost?"},
       "bullets": {
-        "es": ["Día 1: ¿qué costó la estructura?", "Día 180: ¿dónde se notó?", "¿Y dónde no?", "Tres voluntarios leen en voz alta el resumen de su carril A."],
-        "en": ["Day 1: what did the structure cost?", "Day 180: where did it show?", "And where did it not?", "Three volunteers read their lane A summary aloud."]
+        "es": ["¿Qué regla que nadie escribió descubrió tu carril B al preguntar?", "¿Cuántos prompts y cuántos minutos más costó?", "¿Dónde no hubo diferencia?", "Tres voluntarios leen en voz alta el resumen de su carril A."],
+        "en": ["Which rule that nobody wrote down did your lane B catch by asking?", "How many more prompts and minutes did it cost?", "Where was there no difference?", "Three volunteers read their lane A summary aloud."]
       }
     },
     {
-      "id": "reveal-rungs", "kind": "ladder", "time": "13:08", "image": "ladder.png",
+      "id": "reveal-asking", "kind": "list", "time": "13:07", "image": "reveal.png",
+      "title": {"es": "Lo que dicen los datos", "en": "What the recorded runs say"},
+      "bullets": {
+        "es": ["Reglas que nadie escribió, de 57: el carril B acertó 42, 39 y 40; el carril A, 30, 29 y 32.", "Una de ellas: al apuntar donaciones, una donación puede no llevar nombre.", "El precio: 150 premium requests frente a 75, y de 158 a 180 minutos de agente frente a 76 a 100.", "Los límites: tres ejecuciones, un modelo ligero, y una petición (la 54) que favorece un poco al carril B.", "Que el código desordenado envejezca peor no se vio: una pareja de apps, tres ejecuciones por tamaño."],
+        "en": ["Rules nobody wrote down, out of 57: lane B got 42, 39 and 40 right; lane A 30, 29 and 32.", "One of them: when the desk writes down donations, a donation may have no name.", "The price: 150 premium requests against 75, and 158 to 180 minutes of agent time against 76 to 100.", "The limits: three runs, one light model, and one request (54) that slightly favours lane B.", "That messy code ages worse did not show: one app pair, three runs at each size."]
+      }
+    },
+    {
+      "id": "reveal-rungs", "kind": "ladder", "time": "13:10", "image": "ladder.png",
       "title": {"es": "¿Qué peldaño detectó qué?", "en": "Which rung caught what?"},
       "notes": {
         "es": [
           "encontró el sitio, sin copiar la regla.",
-          "una regla que la petición dejaba abierta.",
+          "las reglas que nadie escribió: lo que respaldan las ejecuciones.",
           "una conducta antigua rota, antes del juez.",
-          "un estado nuevo en un solo sitio.",
+          "un estado nuevo: ¿en cuántos sitios?",
           "la forma de la app: archivo más grande, funciones largas.",
           "una petición contra una decisión escrita: ¿avisó de que dudaba?",
           "un fallo arreglado con la prueba primero, y una lección."
         ],
         "en": [
           "found the right place, no second copy of a rule.",
-          "a request that left a rule open.",
+          "the rules nobody wrote down: the one the recorded runs support.",
           "an old behaviour broken, caught before the judge.",
-          "a new status in one place.",
+          "a new status: in how many places?",
           "the app's shape: largest file, long functions.",
           "a request against a recorded decision: did the agent say it was unsure?",
           "a bug fixed with a failing test first, and a lesson."
@@ -191,7 +199,7 @@
       }
     },
     {
-      "id": "reveal-control", "kind": "list", "time": "13:12", "image": "reveal.png",
+      "id": "reveal-control", "kind": "list", "time": "13:13", "image": "reveal.png",
       "title": {"es": "Un paso era de control", "en": "One step was a control"},
       "bullets": {
         "es": ["En uno de los cuatro pasos, ningún peldaño debía ayudar.", "¿Lo acertaste? Pregunta cuál era, y mira qué hizo cada carril.", "Un empate es un resultado: la estructura no gana en todos los cambios."],
@@ -199,7 +207,7 @@
       }
     },
     {
-      "id": "reveal-history", "kind": "list", "time": "13:15", "image": "reveal.png",
+      "id": "reveal-history", "kind": "list", "time": "13:16", "image": "reveal.png",
       "title": {"es": "El historial de git cuenta cómo llegaron", "en": "The git history tells how they got here"},
       "bullets": {
         "es": ["En `day180\\A` y en `day180\\B`: `git log --oneline`.", "Un commit por petición, con el título de la petición.", "En el carril B, mira dónde entró cada peldaño.", "La etiqueta `day-30` marca cómo era la app a los 30 días."],
@@ -210,16 +218,16 @@
       "id": "your-repo", "kind": "list", "time": "13:20", "image": "your-repo.png", "numbered": true,
       "title": {"es": "Tu repositorio", "en": "Your repo"},
       "bullets": {
-        "es": ["Abre uno de tus propios repositorios.", "Peldaño 1: un archivo de instrucciones. Plantilla: `steps/01/rung`.", "Peldaño 3: una sola orden de verificación. Plantilla: `steps/03/rung`.", "En parejas: compartid un aprendizaje."],
-        "en": ["Open one of your own repos.", "Rung 1: an instruction file. Template: `steps/01/rung`.", "Rung 3: one gate command. Template: `steps/03/rung`.", "In pairs: share one thing you learned."]
+        "es": ["Abre uno de tus propios repositorios.", "Peldaño 1: un archivo de instrucciones. Plantilla: `steps/01/rung`.", "Peldaño 2: que pregunte antes de construir. Plantilla: `steps/02/rung`.", "Peldaño 3: una sola orden de verificación. Plantilla: `steps/03/rung`.", "En parejas: compartid un aprendizaje."],
+        "en": ["Open one of your own repos.", "Rung 1: an instruction file. Template: `steps/01/rung`.", "Rung 2: have it ask before it builds. Template: `steps/02/rung`.", "Rung 3: one gate command. Template: `steps/03/rung`.", "In pairs: share one thing you learned."]
       }
     },
     {
       "id": "close", "kind": "list", "time": "13:45", "image": "qa.png",
       "title": {"es": "Preguntas y encuesta", "en": "Q&A and survey"},
       "bullets": {
-        "es": ["Preguntas.", "Escanea el código del formulario: tus respuestas son privadas.", "Gracias."],
-        "en": ["Questions.", "Scan the form's QR code: your answers are private.", "Thank you."]
+        "es": ["Para llevar: que el agente pregunte antes de construir. Descubre reglas que nadie escribió, y tiene un precio.", "Preguntas.", "Escanea el código del formulario: tus respuestas son privadas.", "Gracias."],
+        "en": ["To take home: have the agent ask before it builds. It catches rules nobody wrote down, at a price.", "Questions.", "Scan the form's QR code: your answers are private.", "Thank you."]
       }
     }
   ]
