@@ -12,7 +12,7 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
-STARTER_APP = Path(__file__).resolve().parents[2] / "starter" / "app"
+STARTER_APP = Path(__file__).resolve().parents[3] / "starter" / "app"
 
 # security-contract-exempt: redirect: no code path fetches a URL that a request, a payload or a stored setting names; the lane client only calls the loopback app it started, and the answer picker calls one endpoint fixed by the facilitator's environment.
 # security-contract-exempt: replay: the starter serves no webhook or other state-changing route, so there is no signed delivery to replay.

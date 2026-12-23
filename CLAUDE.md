@@ -22,18 +22,18 @@ A hands-on workshop run from a participant's clone: a starter app, per-step mate
 
 Each `.fleet.toml` ratchet table is one stage; a count may only go down against its `.ratchets/` baseline. Exit 3 is "not confirmed", a failure. Read a ratchet's doc before changing what it measures or clearing a hit, and never raise a baseline to get green without saying so.
 
-- `docs/static-ratchet.md`
-- `docs/comment-ratchet.md`
-- `docs/docs-ratchet.md`
-- `docs/structure-ratchet.md`
-- `docs/instruction-ratchet.md`
-- `docs/doc-refs-ratchet.md`
-- `docs/dead-code-ratchet.md`
-- `docs/conventions-ratchet.md`
-- `docs/runtime-write-ratchet.md`
-- `docs/request-budget-ratchet.md`
-- `docs/personal-data-ratchet.md`
-- `docs/glossary-ratchet.md`
+- `docs/ratchets/code/static-ratchet.md`
+- `docs/ratchets/code/comment-ratchet.md`
+- `docs/ratchets/writing/docs-ratchet.md`
+- `docs/ratchets/code/structure-ratchet.md`
+- `docs/ratchets/writing/instruction-ratchet.md`
+- `docs/ratchets/writing/doc-refs-ratchet.md`
+- `docs/ratchets/code/dead-code-ratchet.md`
+- `docs/ratchets/code/conventions-ratchet.md`
+- `docs/ratchets/safety/runtime-write-ratchet.md`
+- `docs/ratchets/web/request-budget-ratchet.md`
+- `docs/ratchets/safety/personal-data-ratchet.md`
+- `docs/ratchets/writing/glossary-ratchet.md`
 
 `fleet_ratchets.run_ratchets` runs these, then `pytest`; the gate adds the starter's own tests (`starter/tests`), the deck freshness check, the vault check and `ruff`. A change that makes the workshop prove more about itself adds a test or a gate stage.
 
