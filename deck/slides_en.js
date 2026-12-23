@@ -36,8 +36,9 @@ window.DECK = {
       "title": "Same model. Same task. Different structure.",
       "bullets": [
         "One small app: a community tool library.",
-        "Seven change requests, 15 minutes each.",
-        "A judge scores both lanes after every step."
+        "Seven change requests, 15 minutes each, and a judge after every step.",
+        "Every request leaves rules that nobody wrote down.",
+        "Today's question: which of them does an agent catch by asking, and what does it cost?"
       ]
     },
     {
@@ -49,7 +50,7 @@ window.DECK = {
       "bullets": [
         "Day 1: you build the app from the start, in both lanes. Three steps.",
         "Then we jump six months ahead.",
-        "Day 180: you maintain an app that has aged in each lane. Four steps.",
+        "Day 180: you maintain the app each lane reached after half a year of requests. Four steps.",
         "Before every Day 180 step you predict on your phone which lane will break fewer things."
       ]
     },
@@ -299,7 +300,7 @@ window.DECK = {
         "The same three requests, the same model.",
         "Lane B: a map of the repo, a question round, a spec and a gate command.",
         "Lane A: the code, and little else.",
-        "How much longer did lane B take? What did it get in return, today?"
+        "Which rule that nobody wrote down did a question catch? And how much longer did lane B take?"
       ]
     },
     {
@@ -312,7 +313,7 @@ window.DECK = {
       "bullets": [
         "Each lane now has an app that has lived through half a year of change requests.",
         "You no longer build it: you maintain it.",
-        "And before every change, you predict which lane will take it better."
+        "And before every change, you predict which lane will break fewer things. A tie counts too."
       ]
     },
     {
@@ -600,26 +601,40 @@ window.DECK = {
       "kind": "list",
       "time": "13:05",
       "image": "reveal.png",
-      "title": "Same model: what made the difference?",
+      "title": "What did the questions catch, and what did they cost?",
       "bullets": [
-        "Day 1: what did the structure cost?",
-        "Day 180: where did it show?",
-        "And where did it not?",
+        "Which rule that nobody wrote down did your lane B catch by asking?",
+        "How many more prompts and minutes did it cost?",
+        "Where was there no difference?",
         "Three volunteers read their lane A summary aloud."
+      ]
+    },
+    {
+      "id": "reveal-asking",
+      "kind": "list",
+      "time": "13:07",
+      "image": "reveal.png",
+      "title": "What the recorded runs say",
+      "bullets": [
+        "Rules nobody wrote down, out of 57: lane B got 42, 39 and 40 right; lane A 30, 29 and 32.",
+        "One of them: when the desk writes down donations, a donation may have no name.",
+        "The price: 150 premium requests against 75, and 158 to 180 minutes of agent time against 76 to 100.",
+        "The limits: three runs, one light model, and one request (54) that slightly favours lane B.",
+        "That messy code ages worse did not show: one app pair, three runs at each size."
       ]
     },
     {
       "id": "reveal-rungs",
       "kind": "ladder",
-      "time": "13:08",
+      "time": "13:10",
       "image": "ladder.png",
       "title": "Which rung caught what?",
       "numbered": true,
       "bullets": [
         "Instructions and a layout map: found the right place, no second copy of a rule.",
-        "Grill, then spec: a request that left a rule open.",
+        "Grill, then spec: the rules nobody wrote down: the one the recorded runs support.",
         "One gate command: an old behaviour broken, caught before the judge.",
-        "Instructions and a layout map: a new status in one place.",
+        "Instructions and a layout map: a new status: in how many places?",
         "State machine and glossary: the app's shape: largest file, long functions.",
         "Reproduce first, then fix: a request against a recorded decision: did the agent say it was unsure?",
         "One gate command: a bug fixed with a failing test first, and a lesson."
@@ -628,7 +643,7 @@ window.DECK = {
     {
       "id": "reveal-control",
       "kind": "list",
-      "time": "13:12",
+      "time": "13:13",
       "image": "reveal.png",
       "title": "One step was a control",
       "bullets": [
@@ -640,7 +655,7 @@ window.DECK = {
     {
       "id": "reveal-history",
       "kind": "list",
-      "time": "13:15",
+      "time": "13:16",
       "image": "reveal.png",
       "title": "The git history tells how they got here",
       "bullets": [
@@ -660,6 +675,7 @@ window.DECK = {
       "bullets": [
         "Open one of your own repos.",
         "Rung 1: an instruction file. Template: `steps/01/rung`.",
+        "Rung 2: have it ask before it builds. Template: `steps/02/rung`.",
         "Rung 3: one gate command. Template: `steps/03/rung`.",
         "In pairs: share one thing you learned."
       ]
@@ -671,6 +687,7 @@ window.DECK = {
       "image": "qa.png",
       "title": "Q&A and survey",
       "bullets": [
+        "To take home: have the agent ask before it builds. It catches rules nobody wrote down, at a price.",
         "Questions.",
         "Scan the form's QR code: your answers are private.",
         "Thank you."

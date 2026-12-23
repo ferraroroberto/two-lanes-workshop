@@ -7,14 +7,20 @@ An in-person, hands-on workshop. Each participant runs two GitHub Copilot sessio
 - **Lane A** vibes: autopilot, one long chat, the request pasted verbatim.
 - **Lane B** adds one piece of structure per step: instructions, a grill round, a gate, a state machine and glossary, a ratchet, decision records, reproduce-then-fix.
 
-A hidden judge scores both lanes after each step, and the room watches the difference on a shared scoreboard.
+A hidden judge scores both lanes after each step, and the room compares them on a shared scoreboard.
+
+## What it shows
+
+**Asking questions catches rules nobody wrote down, and it has a price.** In three recorded runs of 75 changes each, the lane that asks got 42, 39 and 40 of 57 unwritten rules right, against 30, 29 and 32 for the lane that does not. One example: a request asked for a way to write down donations, and nobody said that a donation may have no name. It cost twice the premium requests, 150 against 75 per run, and 158 to 180 minutes of agent time against 76 to 100.
+
+The limits: three runs, one light model, one backlog, and a person who knows the answers. One request (54) slightly favours the asking lane, on the rules that are written down. The workshop does not claim that messy code gets heavier to maintain: on one app pair, with three runs at each size up to about 2,000 lines, no difference was shown. The numbers and their source are in the [dry run](docs/dry-run.md#what-asking-caught-and-what-it-cost).
 
 ## How the day runs
 
 The day has two rounds, each with a lane A and a lane B, so a participant works in four sandboxes: `day1\A`, `day1\B`, `day180\A` and `day180\B`, under `two-lanes` in their user folder. Each sandbox is a self-contained project with its own git history and its own `.venv`, and the agent session is opened inside one sandbox, so it sees only that context.
 
 - **Day 1:** `open.bat day1` makes both sandboxes from the starter and opens their two windows. Both lanes build the tool library from the start.
-- **Day 180:** `open.bat day180` asks for the password on the Day 180 slide and unpacks the apps as they aged in each lane, with their git history. Participants maintain them; `reset.bat a` or `reset.bat b` puts a sandbox back at its aged commit.
+- **Day 180:** `open.bat day180` asks for the password on the Day 180 slide and unpacks the apps as they stand in each lane after half a year of change requests, with their git history. Participants maintain them, and a tie between the lanes is an expected result; `reset.bat a` or `reset.bat b` puts a sandbox back at its aged commit.
 
 A round exists on disk only once it is opened, and each round folder holds its two sandboxes and a short `GUIDE.md` only. Typed passwords and the downloaded packages live in a separate application folder that no sandbox walks up to. The gate's no-spoiler test proves that nothing sealed is reachable from a Day 1 sandbox ([workshop lanes](docs/lanes.md)).
 

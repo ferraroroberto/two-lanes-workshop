@@ -2,6 +2,8 @@
 
 The score line is what `judge.bat N` prints first and copies to the clipboard. Participants paste it into the facilitation-suite score board, whose parser reads this format, so the format is a contract between the two repositories. Change it only together with that parser.
 
+The line does not carry the workshop's message by itself. It counts every test alike, so it cannot say whether a lane missed a rule the request states or one nobody wrote down; the summary under it does ([judge](judge.md#the-summary)). `loc` and `statuses` describe an app's shape. More lines or a larger file is not a worse score, and [the runs](dry-run.md#the-verdict-no-difference-shown) do not show that it makes the next change harder.
+
 ```
 STEP 4  A 9/22 · page 3✗ · 1,180 loc · 6 statuses
         B 22/22 · page ✓ · 540 loc · 1 status

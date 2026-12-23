@@ -1,6 +1,6 @@
 # Dry run
 
-Before anyone runs the workshop, agents run it end to end on the GitHub Copilot CLI, on the same light model in both workshop lanes. The question is whether lane A degrades while lane B holds. The harness is `src/workshop/dryrun/`. It is facilitator tooling that participants never run.
+Before anyone runs the workshop, agents run it end to end on the GitHub Copilot CLI, on the same light model in both workshop lanes. The first question was whether lane A degrades while lane B holds; at the workshop's sizes the runs do not show it. What they do show is [what asking caught, and what it cost](#what-asking-caught-and-what-it-cost), and that is the workshop's message. The harness is `src/workshop/dryrun/`. It is facilitator tooling that participants never run.
 
 ## The model
 
@@ -470,7 +470,52 @@ That is the failure the workshop describes, a copy of a rule that a change forge
 
 ### What the room should take from it
 
-The claim that messy code gets heavier to maintain as it grows is not supported here, at up to a year of requests. What the record does support is narrower: lane B's questions get right more of the rules nobody wrote down, during the year's building, and it pays for them with twice the requests and two to three times the agent time. The owner decides what the workshop says.
+The claim that messy code gets heavier to maintain as it grows is not supported here, at up to a year of requests. What the record does support is narrower: lane B's questions get right more of the rules nobody wrote down, during the year's building, and it pays for them with twice the requests and two to three times the agent time. The workshop's message is that narrower claim, below. A larger round is not needed for it.
+
+## What asking caught, and what it cost
+
+This is the evidence behind the workshop's message, and the only place the other pages take its numbers from. It reads the three factory runs of the year, `g1` to `g3` ([aging](aging.md#the-factory-runs-g1-to-g3)): Day 1's three steps and 72 requests, 75 changes in each lane, on the same model. Nothing was run again for it.
+
+**The message.** A change request always leaves rules that nobody wrote down. An agent that asks before it builds gets more of them right, if a person who knows answers. It costs about twice the premium requests and about one more minute of agent time per change.
+
+### What it caught
+
+After the last request the hidden suite holds 57 tests of [open rules](../GLOSSARY.md), the ones no request states.
+
+| Run | Lane A, open rules | Lane B, open rules | Lane A, stated rules | Lane B, stated rules |
+|---|---|---|---|---|
+| g1 | 30/57 | 42/57 | 170/178 | 171/178 |
+| g2 | 29/57 | 39/57 | 170/178 | 164/178 |
+| g3 | 32/57 | 40/57 | 170/178 | 171/178 |
+
+Lane B is ahead by 12, 10 and 8 open rules, and still misses 15 to 18. On the rules the requests state, asking gained nothing: the lanes end level in two runs, and lane B is behind in one.
+
+Four of the caught rules show it most plainly. In all three runs lane B asked, was given the card's line, and passed the rule's test when the request was built; lane A guessed, and failed it. Lane A still failed 13, 42 and 57 after the last request.
+
+| Request | What it says | The rule nobody wrote down |
+|---|---|---|
+| 13 | A damaged tool can be retired | Whoever was waiting for it leaves the waitlist |
+| 28 | A member can leave the library | They leave every waitlist too |
+| 42 | The desk writes down donations | A donation may have no name |
+| 57 | An expert tool needs a safety briefing | A second briefing keeps the first one's date |
+
+### What it cost
+
+| Run | Premium requests, A / B | Agent time in minutes, A / B | Lane B asked |
+|---|---|---|---|
+| g1 | 75 / 150 | 76 / 180 | 60 of 75 changes |
+| g2 | 75 / 150 | 85 / 158 | 55 of 75 |
+| g3 | 75 / 150 | 100 / 169 | 56 of 75 |
+
+The time is the sum of the agent calls' own seconds in each `run.json`. It is the cost of all of lane B's structure: the questions, the spec, the tests and the gate. The question round alone is a call of about 23 seconds, the median in each run being 22 to 24. The minutes a person spends answering are not in it.
+
+### Limits of this evidence
+
+- **It is about asking, not about aging.** Whether messy code gets heavier to maintain was measured on one app pair, with three runs at each size, up to about 2,000 lines in lane A, and [no difference was shown](#the-verdict-no-difference-shown). In those Day 180 steps lane B caught no more than lane A, and still cost twice the requests.
+- **One request, 54, slightly favours lane B.** Its wording costs a lane up to six stated-rule tests, in all three lane A runs and one of lane B's. It does not touch the open-rule counts. Without it lane A misses 4 stated rules in each run and lane B 7, 10 and 7.
+- **Only lane B could be told.** Lane A never asks, so it passes an open rule only by guessing right. A question helps only when somebody who knows the answer gives it; here a second model picked the card's lines that answered it.
+- **Not every rule lane B got right came from a question.** It built without asking in 15 to 20 of the 75 changes, and sometimes guessed right.
+- **Three runs, one light model, one backlog.** They show a direction, not a rate for another model or another app.
 
 ## Limits
 

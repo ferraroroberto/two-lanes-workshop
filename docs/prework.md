@@ -7,6 +7,8 @@ Do this one week before the workshop, on the laptop you will bring. It takes abo
 
 ## Español
 
+**De qué va el taller.** Una petición de cambio siempre deja reglas que nadie escribió. Verás qué reglas descubre un agente que pregunta antes de construir, y cuánto cuesta. En tres ejecuciones grabadas de 75 cambios cada una, el carril que pregunta acertó 42, 39 y 40 de 57 reglas no escritas, y el que no pregunta 30, 29 y 32. Costó el doble de premium requests (150 frente a 75) y entre 158 y 180 minutos de agente, frente a entre 76 y 100. Son tres ejecuciones con un solo modelo ligero, y una petición (la 54) favorece un poco al carril que pregunta. No demuestran que el código desordenado cueste más de mantener ([datos y límites, en inglés](dry-run.md#what-asking-caught-and-what-it-cost)).
+
 Necesitas Windows, [Git](https://git-scm.com/download/win), [Python](https://www.python.org/downloads/windows/) 3.11 o posterior y [VS Code](https://code.visualstudio.com/) con tu cuenta de GitHub Copilot. Instálalo con tiempo.
 
 ### Pasos
@@ -74,6 +76,8 @@ Después repite `.\selfcheck.bat`. Si `git clone` también falla por el proxy: `
 Si tu proxy lleva usuario y contraseña, no los pegues en el formulario ni en un correo. `selfcheck-result.txt` no los contiene.
 
 ## English
+
+**What the workshop is about.** A change request always leaves rules that nobody wrote down. You will see which of them an agent catches when it asks before it builds, and what that costs. In three recorded runs of 75 changes each, the lane that asks got 42, 39 and 40 of 57 unwritten rules right, and the one that does not got 30, 29 and 32. It cost twice the premium requests (150 against 75) and 158 to 180 minutes of agent time against 76 to 100. That is three runs with one light model, and one request (54) slightly favours the asking lane. They do not show that messy code is harder to maintain ([the numbers and their limits](dry-run.md#what-asking-caught-and-what-it-cost)).
 
 You need Windows, [Git](https://git-scm.com/download/win), [Python](https://www.python.org/downloads/windows/) 3.11 or newer and [VS Code](https://code.visualstudio.com/) with your GitHub Copilot account. Install them early.
 

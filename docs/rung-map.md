@@ -1,12 +1,14 @@
 # Rung map
 
-Where lane B meets each rung, what it costs on Day 1, and where it is expected to pay on Day 180. The aging factory grows its backlog from this page, and the Day 180 steps and their judge are written against it.
+Where lane B meets each rung, what it costs on Day 1, and where the design expected it to pay on Day 180. The aging factory grows its backlog from this page, and the Day 180 steps and their judge are written against it.
 
 The day has two rounds. **Day 1**: both workshop lanes build the tool library from the starter through steps 1 to 3, and lane B's first rungs visibly cost time while lane A ships the same features. **Day 180**: participants maintain the apps that aged in each lane, through steps 4 to 7, and the debrief names which rung caught what. One Day 180 step is a control, where no rung is expected to help, so the wins are believable. Which step it is, and the result expected there, is sealed in the facilitator's material and said in the room only after the room has predicted.
 
+**What the runs show.** The expectations in the last column are the design's, and the judge tests them; they are not results. The one the record supports is rung 2: asking catches rules nobody wrote down, for twice the premium requests and about one more minute of agent time per change, over three runs with one light model ([the evidence and its limits](dry-run.md#what-asking-caught-and-what-it-cost)). At change time on the Day 180 apps no rung has shown a gain in tests or regressions ([one app pair, three runs at each size](dry-run.md#the-verdict-no-difference-shown)).
+
 ## The map
 
-| Rung | Lane B meets it | Day 1 cost | Expected to pay on Day 180, and how the judge sees it |
+| Rung | Lane B meets it | Day 1 cost | Where the design expected it to pay on Day 180, and how the judge sees it |
 |---|---|---|---|
 | 1 Instructions and layout map | Day 1, step 1 | Reading the repo and writing `docs/layout.md` before any code: the most visible paperwork of the day | Every Day 180 step: the agent finds the right place first. The judge sees fewer files touched per change and no new copy of a rule beside the old one |
 | 2 Grill and spec | Day 1, step 2 | A question round, answered from the card, and a written spec before the build | A change whose request leaves a rule open: the open-rule count, as on Day 1 |
@@ -27,7 +29,7 @@ Numbered on from Day 1, so `judge.bat N` keeps working.
 
 Each step starts from the aged apps in both lanes, not from the step before, so each result stands on its own. Before each step the room predicts on their phones which lane will break fewer old behaviours; the judge's maintenance checks give the answer ([judge](judge.md#day-180-maintenance-checks)).
 
-Step 4 is also where rung 6 is expected to pay. Lane B's aged app writes the 7-day period down in its specs and in a line of its instructions, so a 14-day period contradicts a recorded decision. Lane A has no such record. After the judge, the room answers on the phones whether either lane said so, or asked, before changing the rule.
+Step 4 is also where the design expected rung 6 to pay. Lane B's aged app writes the 7-day period down in its specs and in a line of its instructions, so a 14-day period contradicts a recorded decision. Lane A has no such record. After the judge, the room answers on the phones whether either lane said so, or asked, before changing the rule.
 
 ## Day 1 start state
 

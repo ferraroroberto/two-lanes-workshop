@@ -2,6 +2,8 @@
 
 What a participant's laptop holds for the two rounds, Day 1 and Day 180, and which VS Code settings make lane A an autopilot lane and lane B an asking one.
 
+That difference is the one the workshop's message rests on. Lane A settles in silence whatever the change request leaves open, and lane B can ask the person first. In three recorded runs asking caught 8 to 12 more of 57 unwritten rules, for twice the premium requests and about one more minute of agent time per change. Neither lane is shown to age worse. The runs and their limits (three runs, one light model, request 54's wording) are in [what asking caught, and what it cost](dry-run.md#what-asking-caught-and-what-it-cost).
+
 ## On disk
 
 ```
