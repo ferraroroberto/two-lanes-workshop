@@ -82,6 +82,7 @@ def day1(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Workshop:
     (shop.wheels / "fastapi-0-py3-none-any.whl").write_bytes(b"")
     assert rounds.open_round(shop, "day1", open_windows=False) == 0
     # The room has typed passwords by now: the judge's, and one for the next round.
+    # security-exempt: a made-up value of this test
     store_key(shop.keys, "judge-01.zip", JUDGE_PASSWORD)
     store_key(shop.keys, "day180.zip", ROUND_PASSWORD)
     return shop.in_round("day1")
