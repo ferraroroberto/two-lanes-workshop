@@ -8,7 +8,7 @@ Each request is one commit in each sandbox, titled with the request's title, so 
 
 `steps/backlog/` holds one folder per request, `01` to `72`, in the step-folder shape ([steps](../steps/README.md)), plus `backlog.json`, which gives each request's title, kind and rung. The requests start from Day 1's end state (loans, the waitlist, the clock and fees) and stand for the months after it. They are features, rule changes, field bugs, a rename and two reversals, and a later request may cross a rule an earlier one set, as real backlogs do. Each change request states its endpoints the way the contract does, and its answer card holds what it leaves open.
 
-The backlog grows the things the Day 180 steps will change: member tiers with their own rules, a status set that the app spells in several places, a page that shows statuses and due dates, and an inventory with categories, shelves and values. It never gets to those changes first, and `tests/test_backlog.py` checks that.
+The backlog grows the things the Day 180 steps will change: member tiers with their own rules, a status set that the app spells in several places, a page that shows statuses and due dates, and an inventory with categories, shelves and values. It never gets to those changes first, and `tests/unit/material/test_backlog.py` checks that.
 
 | # | Request | Kind | Rung for lane B |
 |---|---|---|---|

@@ -25,7 +25,7 @@ def _tracked_text_files() -> list[Path]:
     fleet = tomllib.loads((CLONE_ROOT / ".fleet.toml").read_text(encoding="utf-8"))
     vendored = {entry["dest"] for entry in fleet.get("vendored", {}).values()}
     names = [name for name in done.stdout.split("\0") if name and name not in vendored]
-    return [CLONE_ROOT / name for name in names if not name.endswith(".zip") and name != "tests/test_public_text.py"]
+    return [CLONE_ROOT / name for name in names if not name.endswith(".zip") and name != "tests/unit/repo/test_public_text.py"]
 
 
 def test_no_tracked_file_names_a_workplace() -> None:

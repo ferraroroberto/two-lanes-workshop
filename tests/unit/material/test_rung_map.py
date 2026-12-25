@@ -48,7 +48,7 @@ def test_lane_b_meets_the_first_rungs_at_the_day1_step_of_the_same_number() -> N
 
 
 def test_every_day180_step_is_briefed_and_the_control_is_left_unnamed() -> None:
-    """The map says a control exists; which step it is stays sealed (tests/test_no_spoilers.py)."""
+    """The map says a control exists; which step it is stays sealed (tests/unit/repo/test_no_spoilers.py)."""
     section = _section("Day 180 steps")
     briefs = {int(step): line for step, line in DAY180_BRIEF.findall(section)}
 
