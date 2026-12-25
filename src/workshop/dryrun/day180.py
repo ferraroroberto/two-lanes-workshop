@@ -90,6 +90,7 @@ def end_strays(lane: Path) -> None:
     script = (f"$lane = '{where}'; Get-CimInstance Win32_Process | Where-Object {{ $_.ProcessId -ne $PID -and "
               "(\"$($_.ExecutablePath) $($_.CommandLine)\").Contains($lane) } | "
               "ForEach-Object { taskkill /PID $_.ProcessId /T /F }")
+    # security-exempt: the only value is this run's own folder, quoted for PowerShell above
     run(["powershell", "-NoProfile", "-Command", script], timeout=120)
 
 
