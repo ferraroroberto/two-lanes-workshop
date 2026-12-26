@@ -148,7 +148,9 @@ def test_the_public_tree_never_names_the_control_step() -> None:
 
     This file is left out: its examples below are made up, and hold the patterns on purpose.
     """
-    named = {name: found for name in public_files() if name != Path(__file__).relative_to(CLONE_ROOT).as_posix()
+    # Resolved like CLONE_ROOT: pytest can be started through a link to the clone.
+    this_file = Path(__file__).resolve().relative_to(CLONE_ROOT).as_posix()
+    named = {name: found for name in public_files() if name != this_file
              if (found := control_named((CLONE_ROOT / name).read_bytes().decode("utf-8", errors="ignore")))}
     assert named == {}
 
