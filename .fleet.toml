@@ -46,6 +46,8 @@ runtime_write_ratchet_doc = { src = "docs/ratchets/safety/runtime-write-ratchet.
 request_budget_ratchet_doc = { src = "docs/ratchets/web/request-budget-ratchet.md", sha = "8720322", dest = "docs/ratchets/web/request-budget-ratchet.md" }
 personal_data_ratchet_doc = { src = "docs/ratchets/safety/personal-data-ratchet.md", sha = "8720322", dest = "docs/ratchets/safety/personal-data-ratchet.md" }
 glossary_ratchet_doc = { src = "docs/ratchets/writing/glossary-ratchet.md", sha = "8720322", dest = "docs/ratchets/writing/glossary-ratchet.md" }
+port_host_ratchet_doc = { src = "docs/ratchets/machine/port-host-ratchet.md", sha = "de45032e921213d76be5b5deb5b2468c784ba83c", dest = "docs/ratchets/machine/port-host-ratchet.md" }
+clean_tree_ratchet_doc = { src = "docs/ratchets/machine/clean-tree-ratchet.md", sha = "de45032e921213d76be5b5deb5b2468c784ba83c", dest = "docs/ratchets/machine/clean-tree-ratchet.md" }
 fleet_glossary = { src = "docs/fleet-glossary.md", sha = "c1db5cbeafae0131e5fd1b8cc5288eaaf8f7af4a", dest = "docs/fleet-glossary.md" }
 
 # Ratchet tables: each is one baseline-and-ratchet stage of scripts/verify-before-ship.ps1.
@@ -106,6 +108,17 @@ enabled = true
 
 [glossary_ratchet]
 enabled = true
+
+# No resolvers: the repo has no config resolver, so every port written in code is counted.
+[port_host_ratchet]
+enabled = true
+
+# The smoke boots the workshop's teaching app, the one server here, on a free port. It holds
+# its data in memory and calls nothing outside the process.
+[clean_tree_ratchet]
+enabled    = true
+smoke      = ["{python}", "-m", "starter.app.main", "--port", "{port}"]
+ready_path = "/api/tools"
 
 # ---------------------------------------------------------------------------
 # Security ratchet. fleet_ratchets.security_ratchet runs maintained scanners (ruff's
