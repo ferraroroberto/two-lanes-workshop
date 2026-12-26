@@ -34,6 +34,8 @@ Each `.fleet.toml` ratchet table is one stage; a count may only go down against 
 - `docs/ratchets/web/request-budget-ratchet.md`
 - `docs/ratchets/safety/personal-data-ratchet.md`
 - `docs/ratchets/writing/glossary-ratchet.md`
+- `docs/ratchets/machine/port-host-ratchet.md`
+- `docs/ratchets/machine/clean-tree-ratchet.md`
 
 `fleet_ratchets.run_ratchets` runs these, then `pytest`; the gate adds the starter's own tests (`starter/tests`), the deck freshness check, the vault check and `ruff`. A change that makes the workshop prove more about itself adds a test or a gate stage.
 

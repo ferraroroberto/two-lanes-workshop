@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "entries": [
+    {"key": "src/workshop/dryrun/answers.py", "counts": {"port-literal": 1, "hub-literal": 1}},
+    {"key": "src/workshop/selfcheck.py", "counts": {"port-literal": 1}}
+  ]
+}
