@@ -84,3 +84,18 @@ def test_a_lane_that_cannot_start_says_why(tmp_path: Path) -> None:
     with pytest.raises(DidNotStart, match="boom in lane"):
         with LaneApp(tmp_path, Path(sys.executable)):
             pass
+
+
+def test_a_lane_runs_its_own_app_whatever_pythonpath_it_inherits(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A regular `app` package on PYTHONPATH outranks a lane's `app` folder that has no `__init__.py`."""
+    other, lane = tmp_path / "other", tmp_path / "lane"
+    (other / "app").mkdir(parents=True)
+    (other / "app" / "__init__.py").write_text("", encoding="utf-8")
+    (lane / "app").mkdir(parents=True)
+    (lane / "app" / "main.py").write_text("raise RuntimeError('boom in lane')\n", encoding="utf-8")
+    monkeypatch.setenv("PYTHONPATH", str(other))
+    with pytest.raises(DidNotStart, match="boom in lane"):
+        with LaneApp(lane, Path(sys.executable)):
+            pass
