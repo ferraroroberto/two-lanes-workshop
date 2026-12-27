@@ -56,6 +56,12 @@ class Reply:
             return None
 
 
+def _lane_env() -> dict[str, str]:
+    """This process's environment without PYTHONPATH: a lane's app imports from its own folder and its Python."""
+    env = {name: value for name, value in os.environ.items() if name != "PYTHONPATH"}
+    return {**env, "PYTHONDONTWRITEBYTECODE": "1"}
+
+
 class LaneApp:
     def __init__(self, folder: Path, python: Path, start_timeout: float = 30, port: int = 0) -> None:
         """`port` 0 takes a free one at each start."""
@@ -93,7 +99,7 @@ class LaneApp:
         with tempfile.TemporaryFile() as errors:
             self._process = subprocess.Popen(
                 [str(self.python), "-m", "uvicorn", "app.main:app", "--port", str(self.port)],
-                cwd=self.folder, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
+                cwd=self.folder, env=_lane_env(),
                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=errors, creationflags=NO_WINDOW,
             )
             try:
