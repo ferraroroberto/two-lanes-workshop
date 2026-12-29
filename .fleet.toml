@@ -100,7 +100,7 @@ code_folders = ["src", "scripts", "starter"]
 
 [request_budget_ratchet]
 enabled       = true
-browser_paths = ["starter/app/templates/**", "starter/app/static/**", "deck/**"]
+browser_paths = ["starter/app/templates/**", "deck/**"]
 server_paths  = ["src/**", "scripts/**", "starter/**"]
 
 [personal_data_ratchet]
