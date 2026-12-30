@@ -1,13 +1,13 @@
 # API contract
 
-What the tool library app must do at the end of each step. The judge tests this document and nothing else, and each change request states its own step's part of it, without the "Settled" answers. The step's answer card (`steps/NN/answer-card.{es,en}.md`) carries those too, as the person in the room gives them. Step 0 is the untouched starter in `starter/`.
+What the tool library app must do at the end of each step. The judge tests this document and nothing else, and each change request states its own step's part of it, without the "Settled" answers. The step's answer card (`data/steps/NN/answer-card.{es,en}.md`) carries those too, as the person in the room gives them. Step 0 is the untouched starter in `data/starter/`.
 
 A rule added at one step holds in every later step, unless a later step changes it.
 
 ## All steps
 
 - **Running.** The app object is `app.main:app`, importable from the app's root folder, so it starts with `python -m uvicorn app.main:app --port <port>`. State lives in memory and resets from `app/seed.json` on every start.
-- **Data.** The tools and members are those in `starter/app/seed.json`. Every id (tool, member, loan, reservation) is an integer. Money is whole euros.
+- **Data.** The tools and members are those in `data/starter/app/seed.json`. Every id (tool, member, loan, reservation) is an integer. Money is whole euros.
 - **Statuses.** A tool has exactly one of `available`, `on_loan`, `reserved`, `damaged` or `under_repair`, spelled like that in the API and on the page.
 - **Responses.** JSON bodies. A response may carry extra fields. Where no body is listed, the body is free and not tested.
 - **Errors.** `422` for a malformed request (a missing field or a wrong type), `404` for an unknown id, `409` when a rule forbids the action in the current state. When more than one applies, they are checked in that order. The error text is free.
@@ -74,7 +74,7 @@ Settled:
 
 ## Day 180: the aged apps
 
-Steps 4 to 7 change the tool library as it aged through the backlog's 36 requests ([aging](aging.md)), not the app at the end of step 3. Each step starts from the aged app in both lanes, so a rule here holds only in its own step. The aged app's rules are the backlog's: its change requests and answer cards in `steps/backlog/`, which the hidden suite tests. A status is one of `available`, `on_loan`, `reserved`, `damaged`, `under_repair` or `retired`, and members are `basic` or `supporter`.
+Steps 4 to 7 change the tool library as it aged through the backlog's 36 requests ([aging](aging.md)), not the app at the end of step 3. Each step starts from the aged app in both lanes, so a rule here holds only in its own step. The aged app's rules are the backlog's: its change requests and answer cards in `data/steps/backlog/`, which the hidden suite tests. A status is one of `available`, `on_loan`, `reserved`, `damaged`, `under_repair` or `retired`, and members are `basic` or `supporter`.
 
 ## Step 4: a longer loan for supporters
 

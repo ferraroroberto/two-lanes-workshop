@@ -174,7 +174,7 @@ def test_the_packages_line_asks_pip_for_an_install_with_no_network(
 
 
 def _app(shop: Workshop, main: str) -> None:
-    app = shop.clone / "starter" / "app"
+    app = shop.clone / "data" / "starter" / "app"
     app.mkdir(parents=True)
     (app / "main.py").write_text(main, encoding="utf-8")
 
@@ -257,8 +257,8 @@ def test_a_commit_hook_that_would_stop_setup_is_found(
     (tmp_path / "gitconfig").write_text(f"[core]\n\thooksPath = {hooks.as_posix()}\n", encoding="utf-8")
     monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(tmp_path / "gitconfig"))
     monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-    (shop.clone / "starter").mkdir()
-    (shop.clone / "starter" / "README.md").write_text("starter\n", encoding="utf-8")
+    (shop.clone / "data" / "starter").mkdir(parents=True)
+    (shop.clone / "data" / "starter" / "README.md").write_text("starter\n", encoding="utf-8")
 
     assert sc.check_commits(shop).state == state
     assert list(shop.home.iterdir()) == []
@@ -321,7 +321,7 @@ def test_no_vs_code_is_a_fail(shop: Workshop, monkeypatch: pytest.MonkeyPatch) -
 
 
 def test_the_wrapper_runs_the_command_and_says_so_when_python_is_missing() -> None:
-    wrapper = (CLONE_ROOT / "selfcheck.bat").read_text(encoding="utf-8")
+    wrapper = (CLONE_ROOT / "scripts/selfcheck.bat").read_text(encoding="utf-8")
 
     assert "%PY% -m src.workshop selfcheck" in wrapper
     assert f"> {sc.RESULT_FILE}" in wrapper and "NOT READY" in wrapper
@@ -331,17 +331,18 @@ def test_the_email_asks_for_the_same_things_in_both_languages() -> None:
     spanish, english = (CLONE_ROOT / "docs" / "prework-email.md").read_text(encoding="utf-8").split("## English")
 
     for text in (spanish, english):
-        for part in ("git clone https://github.com/ferraroroberto/two-lanes-workshop", "selfcheck.bat",
+        for part in ("git clone https://github.com/ferraroroberto/two-lanes-workshop", "scripts\\selfcheck.bat",
                      "<SUBMISSION-LINK>", "20"):
             assert part in text
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="the wrapper is a Windows batch file")
 def test_without_a_usable_python_the_wrapper_still_writes_not_ready(tmp_path: Path) -> None:
-    (tmp_path / "selfcheck.bat").write_bytes((CLONE_ROOT / "selfcheck.bat").read_bytes())
+    (tmp_path / "scripts").mkdir()
+    (tmp_path / "scripts/selfcheck.bat").write_bytes((CLONE_ROOT / "scripts/selfcheck.bat").read_bytes())
     system = Path(os.environ["SystemRoot"]) / "System32"
     done = subprocess.run(
-        [str(system / "cmd.exe"), "/c", str(tmp_path / "selfcheck.bat")],
+        [str(system / "cmd.exe"), "/c", str(tmp_path / "scripts/selfcheck.bat")],
         env={"SystemRoot": os.environ["SystemRoot"], "PATH": str(tmp_path)}, cwd=tmp_path,
         stdin=subprocess.DEVNULL, capture_output=True, timeout=60, check=False,
         creationflags=subprocess.CREATE_NO_WINDOW,

@@ -1,10 +1,10 @@
 # The judge
 
-`judge.bat N` scores both workshop lanes for step `N` (0 to 7, or `final`) the same way, and prints three things: the [score line](score-line.md), a plain-language summary and the numbers behind both. The code is `src/workshop/judge/`; the command is `python -m src.workshop judge N [--explain]`.
+`scripts\judge.bat N` scores both workshop lanes for step `N` (0 to 7, or `final`) the same way, and prints three things: the [score line](score-line.md), a plain-language summary and the numbers behind both. The code is `src/workshop/judge/`; the command is `python -m src.workshop judge N [--explain]`.
 
 ## What one run does
 
-1. **The judge pack.** Step 0's contract tests ship in the clone (`src/workshop/judge/step0/`), so step 0 needs no password. From step 1 the judge opens the step's zip in `vault/`, `judge-01.zip` to `judge-07.zip` or `judge-final.zip`, through the vault module and asks for the slide's password once. Every run also includes step 0's tests, so a run is cumulative: step N tests steps 0 to N.
+1. **The judge pack.** Step 0's contract tests ship in the clone (`src/workshop/judge/step0/`), so step 0 needs no password. From step 1 the judge opens the step's zip in `data/vault/`, `judge-01.zip` to `judge-07.zip` or `judge-final.zip`, through the vault module and asks for the slide's password once. Every run also includes step 0's tests, so a run is cumulative: step N tests steps 0 to N.
 2. **Each lane, A then B.** The judge measures the code, starts the app once for the page check, then runs the pack's tests. Every test gets a **fresh copy of the app** on a free port, so one failure never spills into the next test. A few copies start ahead while a test runs. Every copy is stopped before the judge moves on. Each copy is reached over one keep-alive connection that the start-up poll, the page check and the test share, and the judge closes it with a reset, so a full pass leaves almost no sockets in TIME_WAIT on the machine.
 3. **The output.** It prints the score line, the summary and the numbers. It copies the score line for steps 1 to 7, asks how many prompts each lane took, and appends the run to `results.jsonl`.
 
@@ -20,7 +20,7 @@ The judge never changes a lane. It reads files, runs the app with `PYTHONDONTWRI
 | **Status spellings** | Every string literal in the code, and every quoted string in a template, that names a status. A literal is compared after case, spaces and hyphens are set aside, so `On loan` and `on_loan` are one spelling and `borrowed` is another. The score line gives **the most spellings any one status has**: `1 status` when each status is written one way. |
 | **Cost** | Prompts sent, as the participant reports them after each step. `judge final` adds them up; a step with no answer is `not confirmed`. |
 
-The statuses counted are Day 1's five, plus `retired`, which the aged apps' backlog adds, and `lost`, which Day 180 adds. The synonyms (`borrowed`, `loaned`, `checked_out`, `out` and their Spanish counterparts for `on_loan`; `broken` for `damaged`; `in_repair`, `maintenance` for `under_repair`, and more) live in `src/workshop/page.py`, which `bug.bat` shares.
+The statuses counted are Day 1's five, plus `retired`, which the aged apps' backlog adds, and `lost`, which Day 180 adds. The synonyms (`borrowed`, `loaned`, `checked_out`, `out` and their Spanish counterparts for `on_loan`; `broken` for `damaged`; `in_repair`, `maintenance` for `under_repair`, and more) live in `src/workshop/page.py`, which `scripts\bug.bat` shares.
 
 ## The summary
 

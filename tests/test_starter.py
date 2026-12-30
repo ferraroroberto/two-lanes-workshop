@@ -1,6 +1,6 @@
 """The starter every workshop lane is copied from: its seed, its size, its pins, its launch port.
 
-Its own tests travel with it, in `starter/tests`; these cover what the workshop needs from it.
+Its own tests travel with it, in `data/starter/tests`; these cover what the workshop needs from it.
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ import urllib.request
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-STARTER = REPO_ROOT / "starter"
+STARTER = REPO_ROOT / "data" / "starter"
 NO_WINDOW = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
 # The default opener would send a loopback request through a network proxy.
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))

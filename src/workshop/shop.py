@@ -12,7 +12,7 @@ CLONE_ROOT = Path(__file__).resolve().parents[2]
 LANES = ("a", "b")
 #: The day's two rounds, in the order they are opened; each holds both workshop lanes.
 ROUNDS = ("day1", "day180")
-#: Rounds that come sealed in the vault. Day 1 is made from `starter/`, which the clone already shows.
+#: Rounds that come sealed in the vault. Day 1 is made from `data/starter/`, which the clone already shows.
 SEALED_ROUNDS = ("day180",)
 ROUND_TITLES = {"day1": "Day 1", "day180": "Day 180"}
 #: Steps from this one on are worked in the Day 180 round, as is the final judge.

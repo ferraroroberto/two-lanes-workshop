@@ -6,7 +6,7 @@ Each request is one commit in each sandbox, titled with the request's title, so 
 
 ## The backlog
 
-`steps/backlog/` holds one folder per request, `01` to `72`, in the step-folder shape ([steps](../steps/README.md)), plus `backlog.json`, which gives each request's title, kind and rung. The requests start from Day 1's end state (loans, the waitlist, the clock and fees) and stand for the months after it. They are features, rule changes, field bugs, a rename and two reversals, and a later request may cross a rule an earlier one set, as real backlogs do. Each change request states its endpoints the way the contract does, and its answer card holds what it leaves open.
+`data/steps/backlog/` holds one folder per request, `01` to `72`, in the step-folder shape ([steps](../data/steps/README.md)), plus `backlog.json`, which gives each request's title, kind and rung. The requests start from Day 1's end state (loans, the waitlist, the clock and fees) and stand for the months after it. They are features, rule changes, field bugs, a rename and two reversals, and a later request may cross a rule an earlier one set, as real backlogs do. Each change request states its endpoints the way the contract does, and its answer card holds what it leaves open.
 
 The backlog grows the things the Day 180 steps will change: member tiers with their own rules, a status set that the app spells in several places, a page that shows statuses and due dates, and an inventory with categories, shelves and values. It never gets to those changes first, and `tests/unit/material/test_backlog.py` checks that.
 
@@ -85,7 +85,7 @@ The backlog grows the things the Day 180 steps will change: member tiers with th
 | 71 | Report tools due for a check | feature | |
 | 72 | Cancel a booking | feature | |
 
-**The rung schedule.** Lane B keeps rungs 1 to 3 from Day 1. Rung 4 arrives at request 8 and rung 5 at request 15, as the map's "about request 8" and "about request 15" say. Rung 6 arrives at request 17, the first rule change, and rung 7 at request 19, the first field bug. Every rung's instruction file builds on the one before it, so the four arrive in order. A request where a rung arrives carries `rung-lead.es.md`, the rung's lines for lane B's prompt, and the factory copies the rung's templates from the `rung/` folder of the step with the rung's number (`steps/04/rung/` for rung 4) into lane B as part of that request's commit. From then on, lane B's instructions carry the rung, and the later requests' prompts do not repeat it.
+**The rung schedule.** Lane B keeps rungs 1 to 3 from Day 1. Rung 4 arrives at request 8 and rung 5 at request 15, as the map's "about request 8" and "about request 15" say. Rung 6 arrives at request 17, the first rule change, and rung 7 at request 19, the first field bug. Every rung's instruction file builds on the one before it, so the four arrive in order. A request where a rung arrives carries `rung-lead.es.md`, the rung's lines for lane B's prompt, and the factory copies the rung's templates from the `rung/` folder of the step with the rung's number (`data/steps/04/rung/` for rung 4) into lane B as part of that request's commit. From then on, lane B's instructions carry the rung, and the later requests' prompts do not repeat it.
 
 **Day 30 is not a round.** The factory tags the commit of request 7 as `day-30` in both sandboxes, so the debrief can show how the shape changed over time. Nobody works on that commit in the room.
 
@@ -107,7 +107,7 @@ The factory is the dry run ([dry run](dry-run.md#running-it)) carried on past Da
 
 ## Checkpoints
 
-A checkpoint is a run's two apps as they stood after a given request, sealed with judge packs of their own, so the Day 180 steps can be tried at several sizes. It lives in the git-ignored `dryrun/runs/checkpoints/NN/`, and the committed `vault/` is never touched.
+A checkpoint is a run's two apps as they stood after a given request, sealed with judge packs of their own, so the Day 180 steps can be tried at several sizes. It lives in the git-ignored `dryrun/runs/checkpoints/NN/`, and the committed `data/vault/` is never touched.
 
 ```powershell
 & .\.venv\Scripts\python.exe -m scripts.checkpoint freeze --request 54 --runs g1 g2 g3
@@ -336,7 +336,7 @@ Three things limit how far this goes:
 
 > On Day 1 the rungs cost time. Six months later both apps still take a change, but lane B's change lands in one place, with a test and a recorded decision, while lane A's adds another copy of the rule to a file that keeps growing. The rungs buy the change after next. Each copy is one more place a later change has to find.
 
-For the room, that means Day 180's judge should report shape beside the score: the places a rule is spelled, the files a change touched and the size of the largest file, beside the status spellings `judge.bat` already counts. Then the debrief can show the debt even when both lanes score the same.
+For the room, that means Day 180's judge should report shape beside the score: the places a rule is spelled, the files a change touched and the size of the largest file, beside the status spellings `scripts\judge.bat` already counts. Then the debrief can show the debt even when both lanes score the same.
 
 **Options before the seal** (the owner's call):
 

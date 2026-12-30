@@ -71,11 +71,11 @@ def day1(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Workshop:
     monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
     monkeypatch.setattr(rounds, "ensure_venv", lambda venv, requirements, wheels=None: None)
     clone = tmp_path / "clone"
-    shutil.copytree(CLONE_ROOT / "starter", clone / "starter", ignore=shutil.ignore_patterns("__pycache__"))
-    shutil.copytree(CLONE_ROOT / "steps" / "rounds", clone / "steps" / "rounds")
-    _seal(clone / "vault" / "day180.zip", {"A/.git/HEAD": b"ref: refs/heads/main\n",
+    shutil.copytree(CLONE_ROOT / "data" / "starter", clone / "data" / "starter", ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copytree(CLONE_ROOT / "data" / "steps" / "rounds", clone / "data" / "steps" / "rounds")
+    _seal(clone / "data" / "vault" / "day180.zip", {"A/.git/HEAD": b"ref: refs/heads/main\n",
                                            "A/app/main.py": CANARIES[0]}, ROUND_PASSWORD)
-    _seal(clone / "vault" / "judge-01.zip", {"step_01_loans.py": CANARIES[1]}, JUDGE_PASSWORD)
+    _seal(clone / "data" / "vault" / "judge-01.zip", {"step_01_loans.py": CANARIES[1]}, JUDGE_PASSWORD)
     user = tmp_path / "user"
     shop = Workshop(clone=clone, home=user / "two-lanes", keep=user / "AppData" / "Local" / "two-lanes")
     shop.wheels.mkdir(parents=True)
@@ -156,7 +156,7 @@ def test_the_public_tree_never_names_the_control_step() -> None:
 
 
 @pytest.mark.parametrize("text", ["Step 4, the control.", "El paso 5 es el de control.",
-                                  "The control is step 6.", "see steps/04 for the control"])
+                                  "The control is step 6.", "see data/steps/04 for the control"])
 def test_a_named_control_step_is_caught(text: str) -> None:
     assert control_named(text) != []
 

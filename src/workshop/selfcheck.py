@@ -64,9 +64,9 @@ QUESTIONS = (
     ),
     (
         "Autopilot allowed",
-        "Abre en VS Code la carpeta two-lanes\\day1\\A de tu carpeta de usuario (la crea .\\open.bat day1), confía en ella "
+        "Abre en VS Code la carpeta two-lanes\\day1\\A de tu carpeta de usuario (la crea .\\scripts\\open.bat day1), confía en ella "
         "y abre un chat nuevo. ¿El nivel de permisos sigue en Autopilot?",
-        "In VS Code, open the folder two-lanes\\day1\\A in your user folder (.\\open.bat day1 makes it), trust it and open "
+        "In VS Code, open the folder two-lanes\\day1\\A in your user folder (.\\scripts\\open.bat day1 makes it), trust it and open "
         "a new chat. Does the permission level stay on Autopilot?",
     ),
     (
@@ -141,7 +141,7 @@ def check_app(shop: Workshop) -> Result:
         return Result(APP_CHECK, FAIL, f"port {APP_PORT} is already in use: close that program and run this again")
     python = venv_python(shop.clone / ".venv")
     try:
-        with LaneApp(shop.clone / "starter", python, port=APP_PORT) as app:
+        with LaneApp(shop.clone / "data" / "starter", python, port=APP_PORT) as app:
             reply = app.request("GET", "/api/tools")
     except (DidNotStart, OSError) as exc:
         log.warning("⚠️ the app did not start: %s", exc)
@@ -200,7 +200,7 @@ def check_wheels(shop: Workshop) -> Result:
     if not any(shop.wheels.glob("*.whl")):
         return Result(WHEELS_CHECK, FAIL, "run .\\setup.bat, with the network")
     python = venv_python(shop.clone / ".venv")
-    requirements = shop.clone / "starter" / "requirements.txt"
+    requirements = shop.clone / "data" / "starter" / "requirements.txt"
     try:
         done = run([str(python), "-m", "pip", "install", "--dry-run", "-q", "--disable-pip-version-check",
                     "--no-index", "--find-links", str(shop.wheels), "-r", str(requirements)], timeout=300)
@@ -214,14 +214,14 @@ def check_wheels(shop: Workshop) -> Result:
 
 
 def check_commits(shop: Workshop) -> Result:
-    """Make a throwaway sandbox exactly as `open.bat day1` does, to meet the same hooks and signing."""
+    """Make a throwaway sandbox exactly as `scripts\\open.bat day1` does, to meet the same hooks and signing."""
     make_folder(shop.home)
     with tempfile.TemporaryDirectory(dir=shop.home, prefix=".selfcheck-") as scratch:
         try:
             make_sandbox(shop.clone, Path(scratch) / "A")
         except WorkshopError as exc:
             log.warning("⚠️ %s", exc)
-            return Result(COMMIT_CHECK, FAIL, "a git hook or signing setting would stop .\\open.bat; "
+            return Result(COMMIT_CHECK, FAIL, "a git hook or signing setting would stop .\\scripts\\open.bat; "
                           "see docs/prework.md")
     return Result(COMMIT_CHECK, PASS)
 

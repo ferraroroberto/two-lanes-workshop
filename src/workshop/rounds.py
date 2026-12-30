@@ -78,7 +78,7 @@ def make_round(shop: Workshop, *, ask: Ask = ask_password) -> None:
     title = ROUND_TITLES[shop.day]
     files: Optional[dict[str, bytes]] = None
     if shop.day in SEALED_ROUNDS:
-        files = unlock(shop.clone / "vault" / f"{shop.day}.zip", shop.keys, ask=ask,
+        files = unlock(shop.clone / "data" / "vault" / f"{shop.day}.zip", shop.keys, ask=ask,
                        prompt=f"Password from the {title} slide: ")
         _check_sealed(files, f"{shop.day}.zip")
     staging = shop.home / f".opening-{shop.day}"
@@ -90,7 +90,7 @@ def make_round(shop: Workshop, *, ask: Ask = ask_password) -> None:
                 make_sandbox(shop.clone, target)
             else:
                 unpack_lane(files, name.upper(), target)
-        put_bytes(staging / "GUIDE.md", (shop.clone / "steps" / "rounds" / f"{shop.day}.md").read_bytes())
+        put_bytes(staging / "GUIDE.md", (shop.clone / "data" / "steps" / "rounds" / f"{shop.day}.md").read_bytes())
         move_folder(staging, shop.round_folder)
     except OSError as exc:
         remove_folder(staging)
@@ -103,7 +103,7 @@ def make_round(shop: Workshop, *, ask: Ask = ask_password) -> None:
 
 def make_sandbox(clone: Path, folder: Path) -> None:
     """A copy of the starter with its own git repository and one commit, `starter`."""
-    copy_folder(clone / "starter", folder, leave_out=_LEFT_OUT)
+    copy_folder(clone / "data" / "starter", folder, leave_out=_LEFT_OUT)
     init_repository(folder)
     commit_all(folder, "starter")
 

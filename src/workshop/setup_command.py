@@ -23,7 +23,7 @@ def setup(shop: Workshop) -> int:
     refuse_inside_clone(shop)
     ensure_venv(shop.clone / ".venv", shop.clone / "requirements.txt")
     download_wheels(shop)
-    log.info("✅ installed. On the day, `.\\open.bat day1` opens the first round.")
+    log.info("✅ installed. On the day, `.\\scripts\\open.bat day1` opens the first round.")
     return 0
 
 
@@ -40,7 +40,7 @@ def download_wheels(shop: Workshop) -> None:
     python = venv_python(shop.clone / ".venv")
     log.info("ℹ️ downloading the app's packages into %s", shop.wheels)
     done = run([str(python), "-m", "pip", "download", "-q", "--disable-pip-version-check", "--dest", str(shop.wheels),
-                "-r", str(shop.clone / "starter" / "requirements.txt")], timeout=900, capture=False)
+                "-r", str(shop.clone / "data" / "starter" / "requirements.txt")], timeout=900, capture=False)
     if done.returncode != 0:
         raise WorkshopError("the app's packages could not be downloaded; the lines above say why. "
                             "A network proxy is the usual cause.")

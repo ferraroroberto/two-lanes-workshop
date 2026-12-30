@@ -40,7 +40,7 @@ def _padding() -> str:
 def _lane(shop: Workshop, name: str, fixture: Optional[str] = None, *, pad: bool = False,
           main: Optional[str] = None) -> Path:
     lane = shop.lane(name)
-    shutil.copytree(CLONE_ROOT / "starter", lane, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
+    shutil.copytree(CLONE_ROOT / "data" / "starter", lane, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
     if fixture:
         shutil.copytree(FIXTURES / fixture, lane, dirs_exist_ok=True)
     if pad:
@@ -104,8 +104,8 @@ def test_the_messy_lane_gets_the_golden_score_line_and_summary(
         shop: Workshop, started: list[subprocess.Popen], caplog: pytest.LogCaptureFixture) -> None:
     _lane(shop, "a", "messy", pad=True)
     _lane(shop, "b", "clean")
-    (shop.clone / "vault").mkdir(parents=True)
-    with pyzipper.AESZipFile(shop.clone / "vault" / "judge-02.zip", "w", encryption=pyzipper.WZ_AES) as archive:
+    (shop.clone / "data" / "vault").mkdir(parents=True)
+    with pyzipper.AESZipFile(shop.clone / "data" / "vault" / "judge-02.zip", "w", encryption=pyzipper.WZ_AES) as archive:
         archive.setpassword(PASSWORD.encode())
         for test in sorted((FIXTURES / "pack").glob("step_*.py")):
             archive.writestr(f"tests/{test.name}", test.read_bytes())

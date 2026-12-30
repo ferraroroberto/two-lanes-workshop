@@ -10,7 +10,7 @@ One prompt per image of the deck's illustration set, written in English. The ima
 | `step-04.md` to `step-07.md` | `step-04.png` to `step-07.png` | Day 180 steps 4 to 7 |
 | `fast-forward.md` | `fast-forward.png` | The fast-forward and where the aged apps came from |
 
-Each file has a **Scene** (what the picture shows), then **Lane A** and **Lane B** (what each crew does in it). The scene comes from the step's `steps/0N/slide.json` and `change-request.en.md`.
+Each file has a **Scene** (what the picture shows), then **Lane A** and **Lane B** (what each crew does in it). The scene comes from the step's `data/steps/0N/slide.json` and `change-request.en.md`.
 
 ## Assembling the prompt
 
@@ -27,7 +27,7 @@ The scene lines describe only what can be seen, never a rule or a sentence a cap
 - Model `flux2_klein` for the finals as well as the drafts: the crew was picked from its drafts, and it keeps each crew's colour and the lane contrast where `flux1_local` turned hats yellow and mixed the lanes. Models load on demand; never restart the hub, and if a model will not load, report the exact error.
 - Size `4k` (3840×2160, sampled at 1920×1088 then upscaled by the hub) for a final image; `widescreen` (1344×768) for a quick try.
 - The hub takes no seed, so each call is a new draw. Generate a few, keep the one with the right colours and no lettering, and discard the rest.
-- Save the final file as `deck/assets/step-0N.png` (or `fast-forward.png`) after reducing it to a 256-colour PNG (about 1 to 2 MB instead of 10 MB or more), which keeps the flat colours of these pictures.
+- Save the final file as `data/deck/assets/step-0N.png` (or `fast-forward.png`) after reducing it to a 256-colour PNG (about 1 to 2 MB instead of 10 MB or more), which keeps the flat colours of these pictures.
 
 ## Rules for every image
 

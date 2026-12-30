@@ -7,7 +7,7 @@ The fleet glossary's "lane" is a coding-agent session working an issue. The work
 **Workshop lane**: One of the two sides every participant runs, each with its own Copilot session on the same model. Lane A is vibe coding; lane B adds one rung per step.\
 _Spellings_: lane A, lane B
 
-**Round**: One of the day's two halves, Day 1 and Day 180, each worked in both workshop lanes. A round exists on disk only once `open.bat` opens it, as a folder holding its two sandboxes and its guide.
+**Round**: One of the day's two halves, Day 1 and Day 180, each worked in both workshop lanes. A round exists on disk only once `scripts\open.bat` opens it, as a folder holding its two sandboxes and its guide.
 
 **Day 1**: The first round: both workshop lanes build the app from the starter.\
 _Spellings_: day1 (its folder and command argument)
@@ -24,7 +24,7 @@ _Spellings_: day180 (its folder and command argument), day-180 (the git tag on t
 **Change request**: The text that states what a step must add to the app, pasted identically into both workshop lanes. The bare word `task` stays allowed for the workshop's title ("same model, same task, different structure"), so only phrases that point at one are avoided.\
 _Avoid_: ticket, a task, the task, this task, each task
 
-**Backlog**: The aging factory's ordered change requests, standing for half a year of a tool library, in `steps/backlog/`.
+**Backlog**: The aging factory's ordered change requests, standing for half a year of a tool library, in `data/steps/backlog/`.
 
 **Aging factory**: The dry run carried on past Day 1 through the backlog, which produces the Day 180 apps with their git history (`docs/aging.md`).
 

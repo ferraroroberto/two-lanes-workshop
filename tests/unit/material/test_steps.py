@@ -13,7 +13,7 @@ import pytest
 
 from src.workshop.shop import CLONE_ROOT, NO_WINDOW
 
-STEPS = CLONE_ROOT / "steps"
+STEPS = CLONE_ROOT / "data" / "steps"
 NUMBERS = range(1, 8)
 LANGUAGES = ("es", "en")
 INSTRUCTIONS = Path(".github") / "copilot-instructions.md"
@@ -140,7 +140,7 @@ windows_only = pytest.mark.skipif(sys.platform != "win32", reason="gate.bat is a
 def _lane_b(tmp_path: Path, *steps: int) -> Path:
     """The starter with the named steps' rungs copied in, as lane B has it."""
     lane = tmp_path / "lane-b"
-    shutil.copytree(CLONE_ROOT / "starter", lane, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
+    shutil.copytree(CLONE_ROOT / "data" / "starter", lane, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
     for step in steps:
         shutil.copytree(_folder(step) / "rung", lane, dirs_exist_ok=True)
     return lane

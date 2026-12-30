@@ -7,7 +7,7 @@
 after that request, the earlier run on a tie. It copies that run's two lanes as they stood then into
 the git-ignored `dryrun/runs/checkpoints/54/day180/`. Write the places records there, then `seal`
 builds the checkpoint's own vault beside them, with the packs and the passwords of the shipped one.
-The committed `vault/` is never touched. Exit codes as in `scripts.freeze_day180`.
+The committed `data/vault/` is never touched. Exit codes as in `scripts.freeze_day180`.
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ from src.workshop.shop import CLONE_ROOT, DAY180_FIRST_STEP, WorkshopError
 log = logging.getLogger("workshop")
 
 SOURCE = CLONE_ROOT / "facilitator" / "source"
-GUIDE = Path("steps") / "rounds" / f"{material.DAY180}.md"
+GUIDE = Path("data") / "steps" / "rounds" / f"{material.DAY180}.md"
 
 
 def median_run(scores: dict[str, int]) -> str:
@@ -80,14 +80,14 @@ def seal(folder: Path, source_folder: Path, clone: Path = CLONE_ROOT) -> int:
         raise WorkshopError("these places are not in the aged apps: " + "; ".join(missing))
     zips = material.contents(source, clone)
     wanted = [material.DAY180_ZIP, *(f"judge-{step:02d}.zip" for step in range(DAY180_FIRST_STEP, LAST_STEP + 1))]
-    for part in (folder / "vault", (folder / GUIDE).parent):
+    for part in (folder / "data" / "vault", (folder / GUIDE).parent):
         # runtime-write-exempt: the checkpoint's own git-ignored folder, asked for by number
         part.mkdir(parents=True, exist_ok=True)
     for name in wanted:
-        material.seal(folder / "vault" / name, zips[name], passwords[material.password_key(name)])
+        material.seal(folder / "data" / "vault" / name, zips[name], passwords[material.password_key(name)])
     # runtime-write-exempt: the checkpoint's own git-ignored folder, asked for by number
     (folder / GUIDE).write_bytes((clone / GUIDE).read_bytes())
-    log.info("✅ checkpoint sealed in %s: %s", folder / "vault", ", ".join(wanted))
+    log.info("✅ checkpoint sealed in %s: %s", folder / "data" / "vault", ", ".join(wanted))
     return 0
 
 

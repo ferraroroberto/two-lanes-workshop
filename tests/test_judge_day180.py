@@ -36,7 +36,7 @@ def shop(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Workshop:
 def _aged_lane(shop: Workshop, name: str, *, tag: bool = True) -> Path:
     """The aged app, committed and tagged as the Day 180 sandbox opens."""
     lane = shop.lane(name)
-    shutil.copytree(CLONE_ROOT / "starter", lane, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
+    shutil.copytree(CLONE_ROOT / "data" / "starter", lane, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
     shutil.copytree(FIXTURES / "aged", lane, dirs_exist_ok=True)
     init_repository(lane)
     commit_all(lane, "aged")
@@ -46,8 +46,8 @@ def _aged_lane(shop: Workshop, name: str, *, tag: bool = True) -> Path:
 
 
 def _seal_pack(shop: Workshop, *, places: bool = True) -> None:
-    (shop.clone / "vault").mkdir(parents=True)
-    with pyzipper.AESZipFile(shop.clone / "vault" / "judge-04.zip", "w", encryption=pyzipper.WZ_AES) as archive:
+    (shop.clone / "data" / "vault").mkdir(parents=True)
+    with pyzipper.AESZipFile(shop.clone / "data" / "vault" / "judge-04.zip", "w", encryption=pyzipper.WZ_AES) as archive:
         archive.setpassword(PASSWORD.encode())
         for path in sorted((FIXTURES / "day180").iterdir()):
             if places or path.name != "places.json":

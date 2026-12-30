@@ -204,7 +204,7 @@ def score_rescues(root: Path, source: dict[str, bytes], passwords: dict[str, str
 
 
 def check_round(files: dict[str, bytes], work: Path, report: Report) -> None:
-    """The sealed round opens as `open.bat day180` opens it: each lane whole, tagged, with nothing uncommitted."""
+    """The sealed round opens as `scripts\\open.bat day180` opens it: each lane whole, tagged, with nothing uncommitted."""
     for lane in ("A", "B"):
         target = work / "day180" / lane
         try:
@@ -240,10 +240,10 @@ def check_no_password_committed(clone: Path, passwords: dict[str, str], report: 
 
 
 def check_vault(root: Path, clone: Path, passwords: dict[str, str]) -> Report:
-    """Check the zips in `root/vault` against the source they hold and the clone's rung templates."""
+    """Check the zips in `root/data/vault` against the source they hold and the clone's rung templates."""
     report = Report()
-    check_names(root / "vault", report)
-    opened = open_all(root / "vault", passwords, report)
+    check_names(root / "data" / "vault", report)
+    opened = open_all(root / "data" / "vault", passwords, report)
     check_current(opened, clone, report)
     # Scoring a vault that is already wrong would only bury the first cause.
     if report.failed or len(opened) != len(material.zip_names()):

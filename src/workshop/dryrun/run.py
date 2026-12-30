@@ -275,7 +275,7 @@ def _nobody_types(prompt: str) -> str:
 
 
 def step_text(number: int, file_name: str) -> str:
-    return (CLONE_ROOT / "steps" / f"{number:02d}" / file_name).read_text(encoding="utf-8").strip()
+    return (CLONE_ROOT / "data" / "steps" / f"{number:02d}" / file_name).read_text(encoding="utf-8").strip()
 
 
 def head(lane: Path) -> str:

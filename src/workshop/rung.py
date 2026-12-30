@@ -21,7 +21,7 @@ def copy_rung(shop: Workshop, step: int) -> int:
 
 
 def _templates(clone: Path, step: int) -> list[Path]:
-    source = clone / "steps" / f"{step:02d}" / "rung"
+    source = clone / "data" / "steps" / f"{step:02d}" / "rung"
     templates = sorted(p for p in source.rglob("*") if p.is_file() and "__pycache__" not in p.parts)
     if not templates:
         raise WorkshopError(f"this clone has no rung templates for step {step}. Try `git pull`.")
@@ -30,10 +30,10 @@ def _templates(clone: Path, step: int) -> list[Path]:
 
 def place_rung(clone: Path, step: int, lane: Path) -> None:
     """Copy step `step`'s rung templates into `lane`, which the caller has checked is lane B."""
-    source = clone / "steps" / f"{step:02d}" / "rung"
+    source = clone / "data" / "steps" / f"{step:02d}" / "rung"
     for template in _templates(clone, step):
         relative = template.relative_to(source)
-        earlier = _earlier_versions(clone / "steps", step, relative)
+        earlier = _earlier_versions(clone / "data" / "steps", step, relative)
         _place(template.read_bytes(), lane / relative, relative.as_posix(), earlier)
 
 

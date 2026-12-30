@@ -49,7 +49,7 @@ def load_pack(shop: Workshop, label: str, *, ask: Ask = ask_password) -> dict[st
         # The next step's rescue is sealed with this slide's password too.
         zip_name, prompt = f"judge-{step:02d}.zip", f"Password from the step {step} slide: "
         same = (f"rescue-{step + 1:02d}.zip",) if step < LAST_RESCUE else ()
-    pack = unlock(shop.clone / "vault" / zip_name, shop.keys, prompt=prompt, ask=ask, same_password_as=same)
+    pack = unlock(shop.clone / "data" / "vault" / zip_name, shop.keys, prompt=prompt, ask=ask, same_password_as=same)
     # Only the file name is kept, so nothing in a zip can choose where it is written.
     tests = {PurePosixPath(name).name: data for name, data in pack.items() if _is_test_file(PurePosixPath(name).name)}
     for name, data in pack.items():
