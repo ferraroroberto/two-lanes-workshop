@@ -426,6 +426,7 @@ def _fake_day180_judge(shop, step, **options):
     return 0
 
 
+@pytest.mark.windows_only
 def test_each_day180_step_starts_from_the_aged_commit_in_both_lanes(isolated: Path,
                                                                      monkeypatch: pytest.MonkeyPatch) -> None:
     from src.workshop.dryrun import day180

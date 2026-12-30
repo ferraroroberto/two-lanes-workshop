@@ -30,7 +30,10 @@ def connects(monkeypatch: pytest.MonkeyPatch) -> list[tuple]:
 
     def counting(self: socket.socket, address: tuple) -> None:
         if address[0] == "127.0.0.1":
+            result = real(self, address)
+            # Only a connection that was made: the boot wait's refused tries are not reuse.
             seen.append(address)
+            return result
         return real(self, address)
 
     monkeypatch.setattr(socket.socket, "connect", counting)
