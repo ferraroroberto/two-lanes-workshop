@@ -86,7 +86,9 @@ rules   = ["no-window", "no-drive-path", "subprocess-timeout"]
 
 [runtime_write_ratchet]
 enabled      = true
-code_folders = ["src", "scripts", "data/starter"]
+# Only top-level names are taken. The rung templates are lane material, not this repo's runtime code.
+code_folders = ["src", "scripts", "data"]
+exclude      = ["data/steps/**"]
 
 [request_budget_ratchet]
 enabled       = true
