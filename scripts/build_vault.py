@@ -1,6 +1,6 @@
 """Facilitator only: seal the vault from `facilitator/source/`, or check the one that is committed.
 
-    python -m scripts.build_vault                  build, check, and only then replace vault/
+    python -m scripts.build_vault                  build, check, and only then replace data/vault/
     python -m scripts.build_vault --check          check the committed zips (the gate's vault stage)
     python -m scripts.build_vault --new-passwords  write facilitator/passwords.env once
 
@@ -44,24 +44,24 @@ def build(clone: Path) -> int:
                             f"{material.PASSWORDS_VAR} at yours.")
     source = clone / "facilitator" / "source"
     if not source.is_dir():
-        raise WorkshopError(f"{source} is missing. It is inside vault/{material.SOLUTIONS_ZIP}.")
+        raise WorkshopError(f"{source} is missing. It is inside data/vault/{material.SOLUTIONS_ZIP}.")
     passwords = material.read_passwords(path)
     zips = material.contents(material.read_tree(source), clone)
     with tempfile.TemporaryDirectory(prefix="vault-build-", ignore_cleanup_errors=True) as temp:
-        built = Path(temp) / "vault"
+        built = Path(temp) / "data" / "vault"
         # runtime-write-exempt: a temporary folder, until every zip has been checked
-        built.mkdir()
+        built.mkdir(parents=True)
         for name, files in zips.items():
             material.seal(built / name, files, passwords[material.password_key(name)])
         report = vault_check.check_vault(Path(temp), clone, passwords)
         code = _verdict(report)
         if code:
-            log.error("❌ vault/ was not touched")
+            log.error("❌ data/vault/ was not touched")
             return code
         for name in material.zip_names():
             # runtime-write-exempt: the facilitator's build of the committed zips, asked for by name
-            (clone / "vault" / name).write_bytes((built / name).read_bytes())
-    log.info("✅ %d zips written to vault/. Commit them; never the source or the passwords.", len(zips))
+            (clone / "data" / "vault" / name).write_bytes((built / name).read_bytes())
+    log.info("✅ %d zips written to data/vault/. Commit them; never the source or the passwords.", len(zips))
     return 0
 
 

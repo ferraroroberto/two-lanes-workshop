@@ -72,13 +72,13 @@ def checkpoint_folder(request: Optional[int]) -> Optional[Path]:
     if request is None:
         return None
     folder = CHECKPOINTS / f"{request:02d}"
-    if not (folder / "vault" / f"{ROUND}.zip").is_file():
+    if not (folder / "data" / "vault" / f"{ROUND}.zip").is_file():
         raise WorkshopError(f"{folder} holds no sealed checkpoint: seal it with scripts.checkpoint first.")
     return folder
 
 
 def back_to_aged(lane: Path, commit: str) -> None:
-    """The lane at its aged commit with nothing else in it, as `reset.bat` leaves it."""
+    """The lane at its aged commit with nothing else in it, as `scripts\\reset.bat` leaves it."""
     log.info("ℹ️ %s: back to the aged commit %s", lane.name, commit[:8])
     git(lane, "reset", "-q", "--hard", commit)
     git(lane, "clean", "-q", "-fd")

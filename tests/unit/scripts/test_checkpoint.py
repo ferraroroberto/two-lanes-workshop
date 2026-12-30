@@ -47,6 +47,6 @@ def test_a_day_180_run_refuses_a_checkpoint_that_is_not_sealed(tmp_path: Path, m
     assert day180.checkpoint_folder(None) is None
     with pytest.raises(WorkshopError, match="no sealed checkpoint"):
         day180.checkpoint_folder(54)
-    (tmp_path / "54" / "vault").mkdir(parents=True)
-    (tmp_path / "54" / "vault" / "day180.zip").write_bytes(b"")
+    (tmp_path / "54" / "data" / "vault").mkdir(parents=True)
+    (tmp_path / "54" / "data" / "vault" / "day180.zip").write_bytes(b"")
     assert day180.checkpoint_folder(54) == tmp_path / "54"

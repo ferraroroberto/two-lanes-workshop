@@ -64,6 +64,6 @@ def test_the_layout_links_the_map() -> None:
 def test_no_day1_step_text_names_the_later_round() -> None:
     named = [path.relative_to(CLONE_ROOT).as_posix()
              for step in DAY1_STEPS
-             for path in sorted((CLONE_ROOT / "steps" / f"{step:02d}").rglob("*"))
+             for path in sorted((CLONE_ROOT / "data" / "steps" / f"{step:02d}").rglob("*"))
              if path.is_file() and LATER_ROUND.search(path.read_text(encoding="utf-8"))]
     assert named == []

@@ -32,7 +32,7 @@ if TYPE_CHECKING:
 
 log = logging.getLogger("workshop")
 
-BACKLOG = CLONE_ROOT / "steps" / "backlog"
+BACKLOG = CLONE_ROOT / "data" / "steps" / "backlog"
 #: The app must stay readable in the room: past this many lines the factory stops and reports.
 SIZE_BUDGET = 4000
 DAY_30_TAG = "day-30"

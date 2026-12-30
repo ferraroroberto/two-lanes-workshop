@@ -403,7 +403,7 @@ def _no_picker(message: str, lines: list[str]) -> list[int]:
 # --- the Day 180 dry run: every step from the aged commit ---
 
 def _open_aged(shop, day, **options) -> int:
-    """Stands for `open.bat day180`: two aged lanes, each with its commit tagged day-180."""
+    """Stands for `scripts\\open.bat day180`: two aged lanes, each with its commit tagged day-180."""
     from src.workshop.lanes import commit_all, init_repository
 
     for name in ("a", "b"):

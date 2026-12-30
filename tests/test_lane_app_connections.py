@@ -11,7 +11,7 @@ from src.workshop.judge.runner import run_tests
 from src.workshop.lane_app import LaneApp
 from src.workshop.shop import CLONE_ROOT
 
-STARTER = CLONE_ROOT / "starter"
+STARTER = CLONE_ROOT / "data" / "starter"
 PACK = {"step_00_reuse.py": (
     "def test_first(api):\n"
     "    for _ in range(4):\n"

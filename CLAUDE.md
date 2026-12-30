@@ -37,7 +37,7 @@ Each `.fleet.toml` ratchet table is one stage; a count may only go down against 
 - `docs/ratchets/machine/port-host-ratchet.md`
 - `docs/ratchets/machine/clean-tree-ratchet.md`
 
-`fleet_ratchets.run_ratchets` runs these, then `pytest`; the gate adds the starter's own tests (`starter/tests`), the deck freshness check, the vault check and `ruff`. A change that makes the workshop prove more about itself adds a test or a gate stage.
+`fleet_ratchets.run_ratchets` runs these, then `pytest`; the gate adds the starter's own tests (`data/starter/tests`), the deck freshness check, the vault check and `ruff`. A change that makes the workshop prove more about itself adds a test or a gate stage.
 
 Vendored files (the `[vendored]` table in `.fleet.toml`) are never edited in this repo.
 

@@ -21,7 +21,7 @@ FIRST, LAST = 2, DAY180_FIRST_STEP - 1
 def rescue(shop: Workshop, step: int, *, ask: Ask = ask_password) -> int:
     if step >= DAY180_FIRST_STEP:
         raise WorkshopError("Day 180 has no rescue: each of its steps starts from the aged app. "
-                            "`.\\reset.bat b` puts lane B back there. Lane B was not touched.")
+                            "`.\\scripts\\reset.bat b` puts lane B back there. Lane B was not touched.")
     if not FIRST <= step <= LAST:
         raise WorkshopError(f"there is a rescue for steps {FIRST} to {LAST}; step 1 starts from the starter.")
     shop = shop.for_step(str(step))
@@ -29,7 +29,7 @@ def rescue(shop: Workshop, step: int, *, ask: Ask = ask_password) -> int:
     previous = step - 1
     # Opened and checked first, so a wrong password or a bad zip leaves the lane as it was.
     files = unlock(
-        shop.clone / "vault" / f"rescue-{step:02d}.zip", shop.keys, ask=ask,
+        shop.clone / "data" / "vault" / f"rescue-{step:02d}.zip", shop.keys, ask=ask,
         prompt=f"Password from the step {previous} slide: ",
         same_password_as=(f"judge-{previous:02d}.zip",),
     )

@@ -30,8 +30,8 @@ def shop(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Workshop:
     monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(tmp_path / "gitconfig"))
     monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
     clone = tmp_path / "clone"
-    shutil.copytree(CLONE_ROOT / "starter", clone / "starter", ignore=shutil.ignore_patterns("__pycache__"))
-    shutil.copytree(CLONE_ROOT / "steps" / "rounds", clone / "steps" / "rounds")
+    shutil.copytree(CLONE_ROOT / "data" / "starter", clone / "data" / "starter", ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copytree(CLONE_ROOT / "data" / "steps" / "rounds", clone / "data" / "steps" / "rounds")
     # Installing packages is pip's job; what open does with the sandboxes is under test.
     monkeypatch.setattr(rounds, "ensure_venv", lambda venv, requirements, wheels=None: None)
     monkeypatch.setattr(rounds, "open_lanes", lambda shop: pytest.fail("--no-open opened a window"))
@@ -55,7 +55,7 @@ def _settings(shop: Workshop, name: str) -> dict:
 
 
 def _vault(shop: Workshop, name: str, files: dict[str, bytes], password: str = PASSWORD) -> None:
-    folder = shop.clone / "vault"
+    folder = shop.clone / "data" / "vault"
     folder.mkdir(exist_ok=True)
     with pyzipper.AESZipFile(folder / name, "w", encryption=pyzipper.WZ_AES) as archive:
         archive.setpassword(password.encode())
@@ -234,7 +234,7 @@ def test_steps_pick_their_round() -> None:
 
 
 def test_rung_goes_to_lane_b_only_and_keeps_a_changed_file(shop: Workshop) -> None:
-    rung = shop.clone / "steps" / "03" / "rung"
+    rung = shop.clone / "data" / "steps" / "03" / "rung"
     (rung / ".github").mkdir(parents=True)
     (rung / ".github" / "copilot-instructions.md").write_bytes(b"template\n")
     (rung / "gate.bat").write_bytes(b"@echo gate\n")
@@ -256,7 +256,7 @@ def test_rung_goes_to_lane_b_only_and_keeps_a_changed_file(shop: Workshop) -> No
 
 def test_rung_updates_a_file_left_as_an_earlier_rung_shipped_it(shop: Workshop) -> None:
     for step, words in ((2, b"rung two\n"), (3, b"rung three\n")):
-        folder = shop.clone / "steps" / f"{step:02d}" / "rung" / ".github"
+        folder = shop.clone / "data" / "steps" / f"{step:02d}" / "rung" / ".github"
         folder.mkdir(parents=True)
         (folder / "copilot-instructions.md").write_bytes(words)
     day1 = _open(shop)
@@ -317,11 +317,11 @@ def test_rescue_refuses_a_zip_that_writes_outside_the_lane(shop: Workshop) -> No
 
 def test_rescue_without_a_lane_does_not_reach_for_a_repository_above_it(shop: Workshop) -> None:
     shop.lane("b").mkdir(parents=True)
-    with pytest.raises(WorkshopError, match="open.bat day1"):
+    with pytest.raises(WorkshopError, match=r"scripts\\open\.bat day1"):
         rescue(shop, 3, ask=lambda prompt: PASSWORD)
 
 
 @pytest.mark.parametrize("step", [4, 7])
 def test_day180_has_no_rescue_and_points_to_reset(shop: Workshop, step: int) -> None:
-    with pytest.raises(WorkshopError, match="Day 180 has no rescue.*reset.bat b"):
+    with pytest.raises(WorkshopError, match=r"Day 180 has no rescue.*scripts\\reset\.bat b"):
         rescue(shop, step, ask=lambda prompt: pytest.fail("asked for a password"))

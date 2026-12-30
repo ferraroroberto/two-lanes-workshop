@@ -95,8 +95,8 @@ if (-not (Test-Path $py)) {
 $pyAbs = (Resolve-Path $py).Path
 $env:PYTHONDONTWRITEBYTECODE = "1"
 Invoke-Stage "ratchets and tests" { & $pyAbs -m fleet_ratchets.run_ratchets --tests $pyAbs -m pytest -q tests }
-# A separate run: starter/ ships with its own pytest.ini, as the workshop lanes receive it.
-Invoke-Stage "starter tests" { & $pyAbs -m pytest -q -p no:cacheprovider starter/tests }
+# A separate run: data/starter/ ships with its own pytest.ini, as the workshop lanes receive it.
+Invoke-Stage "starter tests" { & $pyAbs -m pytest -q -p no:cacheprovider data/starter/tests }
 # Rebuilds the decks in memory: a step edited without them is a stale slide in the room.
 Invoke-Stage "deck" { & $pyAbs -m scripts.build_deck --check }
 # Opens every zip and scores every sealed checkpoint; without the passwords it is "not confirmed".

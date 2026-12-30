@@ -2,15 +2,15 @@
 %% the dry run and the scoreboard connect. Paths: docs/layout.md.
 flowchart LR
     subgraph clone["Clone (this repo)"]
-        starter["starter/<br/>the app both lanes start from"]
-        steps["steps/<br/>change requests, prompts, rungs"]
+        starter["data/starter/<br/>the app both lanes start from"]
+        steps["data/steps/<br/>change requests, prompts, rungs"]
         cli["src/workshop<br/>CLI behind the .bat wrappers"]
         judge["src/workshop/judge<br/>contract tests, page check, metrics,<br/>Day 180 places and regressions"]
-        vault["vault/<br/>encrypted judge, rescue and solution zips,<br/>and the sealed Day 180 round"]
+        vault["data/vault/<br/>encrypted judge, rescue and solution zips,<br/>and the sealed Day 180 round"]
         dryrun["src/workshop/dryrun<br/>Copilot CLI harness"]
         build["scripts/<br/>vault build, Day 180 freeze, gate"]
         deckbuild["scripts/build_deck.py"]
-        deck["deck/<br/>EN and ES slides"]
+        deck["data/deck/<br/>EN and ES slides"]
     end
 
     subgraph home["Participant's folder, outside the clone: one folder per opened round"]

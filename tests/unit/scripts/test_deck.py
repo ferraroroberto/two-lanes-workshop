@@ -14,15 +14,15 @@ from scripts import build_deck
 from scripts import vault_material as material
 from src.workshop.shop import CLONE_ROOT, EXIT_NOT_CONFIRMED, run
 
-DECK = CLONE_ROOT / "deck"
+DECK = CLONE_ROOT / "data" / "deck"
 GUIDE = CLONE_ROOT / "docs" / "facilitator-guide.md"
 PASSWORDS = {key: f"fixture-{key.lower()}-00" for key in material.PASSWORD_KEYS}
 
 
 def _clone(tmp_path: Path) -> Path:
     clone = tmp_path / "clone"
-    shutil.copytree(DECK, clone / "deck", ignore=shutil.ignore_patterns(build_deck.PASSWORDS_SCRIPT))
-    shutil.copytree(CLONE_ROOT / "steps", clone / "steps")
+    shutil.copytree(DECK, clone / "data" / "deck", ignore=shutil.ignore_patterns(build_deck.PASSWORDS_SCRIPT))
+    shutil.copytree(CLONE_ROOT / "data" / "steps", clone / "data" / "steps")
     return clone
 
 
@@ -59,7 +59,7 @@ def _rounds() -> dict[str, range]:
 
 
 def _step_source(step: int) -> dict[str, Any]:
-    return json.loads((CLONE_ROOT / "steps" / f"{step:02d}" / "slide.json").read_text(encoding="utf-8"))
+    return json.loads((CLONE_ROOT / "data" / "steps" / f"{step:02d}" / "slide.json").read_text(encoding="utf-8"))
 
 
 def test_the_two_rounds_cover_every_step_once() -> None:
@@ -131,7 +131,7 @@ def test_a_changed_step_leaves_the_decks_stale_until_they_are_rebuilt(tmp_path: 
     clone = _clone(tmp_path)
     assert build_deck.stale(clone) == []
 
-    slide = clone / "steps" / "03" / "slide.json"
+    slide = clone / "data" / "steps" / "03" / "slide.json"
     content = json.loads(slide.read_text(encoding="utf-8"))
     content["change_request"]["en"] = "A different request."
     slide.write_text(json.dumps(content), encoding="utf-8")
@@ -143,7 +143,7 @@ def test_a_changed_step_leaves_the_decks_stale_until_they_are_rebuilt(tmp_path: 
 
 def test_a_windows_checkout_with_crlf_is_not_stale(tmp_path: Path) -> None:
     clone = _clone(tmp_path)
-    shell = clone / "deck" / "slideshow_es.html"
+    shell = clone / "data" / "deck" / "slideshow_es.html"
     shell.write_bytes(shell.read_text(encoding="utf-8").replace("\n", "\r\n").encode("utf-8"))
 
     assert build_deck.stale(clone) == []
@@ -157,11 +157,11 @@ def test_passwords_go_only_into_the_ignored_script(tmp_path: Path, monkeypatch: 
 
     assert build_deck.write_passwords(clone) == 0
 
-    script = (clone / "deck" / build_deck.PASSWORDS_SCRIPT).read_text(encoding="utf-8")
+    script = (clone / "data" / "deck" / build_deck.PASSWORDS_SCRIPT).read_text(encoding="utf-8")
     assert [key for key, value in PASSWORDS.items() if value not in script] == ["FACILITATOR"]
     # A rebuild with the script in place still puts no password in a committed file.
     build_deck.write(clone)
-    committed = [path for path in (clone / "deck").iterdir()
+    committed = [path for path in (clone / "data" / "deck").iterdir()
                  if path.is_file() and path.name != build_deck.PASSWORDS_SCRIPT]
     assert [path.name for path in committed
             if any(value in path.read_text(encoding="utf-8") for value in PASSWORDS.values())] == []
@@ -172,11 +172,11 @@ def test_without_a_passwords_file_it_is_not_confirmed(tmp_path: Path, monkeypatc
     monkeypatch.setenv(material.PASSWORDS_VAR, str(tmp_path / "nowhere.env"))
 
     assert build_deck.write_passwords(clone) == EXIT_NOT_CONFIRMED
-    assert not (clone / "deck" / build_deck.PASSWORDS_SCRIPT).exists()
+    assert not (clone / "data" / "deck" / build_deck.PASSWORDS_SCRIPT).exists()
 
 
 def test_the_local_deck_files_are_git_ignored() -> None:
-    for name in (f"deck/{build_deck.PASSWORDS_SCRIPT}", "deck/assets/scoreboard-qr.png"):
+    for name in (f"data/deck/{build_deck.PASSWORDS_SCRIPT}", "data/deck/assets/scoreboard-qr.png"):
         assert run(["git", "-C", str(CLONE_ROOT), "check-ignore", "-q", name], timeout=30).returncode == 0, name
 
 

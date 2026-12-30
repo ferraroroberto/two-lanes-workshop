@@ -20,7 +20,7 @@ The day has two rounds. **Day 1**: both workshop lanes build the tool library fr
 
 ## Day 180 steps
 
-Numbered on from Day 1, so `judge.bat N` keeps working.
+Numbered on from Day 1, so `scripts\judge.bat N` keeps working.
 
 - **Step 4, a rule that lives in many places.** Changes the loan period for one member tier.
 - **Step 5, a new status.** Changes the tool statuses: a tool can be lost.
@@ -33,7 +33,7 @@ Step 4 is also where the design expected rung 6 to pay. Lane B's aged app writes
 
 ## Day 1 start state
 
-Day 1 starts from `starter/`: about 50 lines of app with seed data and two read endpoints, no history and no structure. That is "zero" for the day. A blank folder would spend most of step 1 on boilerplate that teaches nothing.
+Day 1 starts from `data/starter/`: about 50 lines of app with seed data and two read endpoints, no history and no structure. That is "zero" for the day. A blank folder would spend most of step 1 on boilerplate that teaches nothing.
 
 ## What the factory grows
 

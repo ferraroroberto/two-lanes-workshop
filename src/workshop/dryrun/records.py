@@ -14,7 +14,7 @@ from src.workshop.shop import CLONE_ROOT, WorkshopError
 RUNS = CLONE_ROOT / "dryrun" / "runs"
 #: The aging round's frozen apps, each with a vault of its own, beside the runs they came from.
 CHECKPOINTS = RUNS / "checkpoints"
-CODE_FOLDERS = tuple(CLONE_ROOT / name for name in ("src", "scripts", "starter", "steps", "vault"))
+CODE_FOLDERS = tuple(CLONE_ROOT / name for name in ("src", "scripts", "data/starter", "data/steps", "data/vault"))
 
 
 def _outside_code(path: Path) -> Path:

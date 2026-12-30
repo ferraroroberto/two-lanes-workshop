@@ -9,7 +9,7 @@ from src.workshop.shop import CLONE_ROOT
 
 RECORD = "docs/dry-run.md"
 #: Every page that quotes the recorded result, with how many times it tells it (one per language).
-CLAIMS = {"README.md": 1, "docs/facilitator-guide.md": 1, "docs/prework.md": 2, "deck/slides.json": 2}
+CLAIMS = {"README.md": 1, "docs/facilitator-guide.md": 1, "docs/prework.md": 2, "data/deck/slides.json": 2}
 CAUGHT_B, CAUGHT_A = r"42, 39 (?:and|y) 40", r"30, 29 (?:and|y) 32"
 #: What has to be said with the result: the runs, request 54's lean, and that aging was not shown.
 LIMITS = {

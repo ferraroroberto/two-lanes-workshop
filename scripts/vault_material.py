@@ -1,7 +1,7 @@
 """What each vault zip holds, which password seals it, and where the passwords live.
 
 Everything is built from one tree, `facilitator/source/` (or its copy inside `solutions.zip`)
-plus the rung templates in `steps/`, so a check can tell a stale zip from a current one.
+plus the rung templates in `data/steps/`, so a check can tell a stale zip from a current one.
 A Day 180 judge pack is the step's own tests, the aging factory's hidden suite and the step's
 places record; the Day 180 round is the shipped run's two aged sandboxes, git history included.
 """
@@ -206,7 +206,7 @@ def _request_of(suite_file: str) -> int:
 
 
 def _round(source: dict[str, bytes]) -> dict[str, bytes]:
-    """The Day 180 round: the two aged sandboxes under `A/` and `B/`, as `open.bat day180` unpacks them."""
+    """The Day 180 round: the two aged sandboxes under `A/` and `B/`, as `scripts\\open.bat day180` unpacks them."""
     files = {f"{lane}/{name}": data for lane in ("A", "B") for name, data in subtree(source, f"{DAY180}/{lane}").items()}
     if not all(f"{lane}/.git/HEAD" in files for lane in ("A", "B")):
         raise WorkshopError(f"the source has no aged sandboxes with their git history in {DAY180}/A and {DAY180}/B.")
@@ -217,7 +217,7 @@ def _rescue(source: dict[str, bytes], clone: Path, step: int) -> dict[str, bytes
     """Lane B at the start of step N: solution N-1 plus the templates of rungs 1 to N-1."""
     files = dict(solution(source, step - 1))
     for number in range(1, step):
-        files.update(read_tree(clone / "steps" / f"{number:02d}" / "rung"))
+        files.update(read_tree(clone / "data" / "steps" / f"{number:02d}" / "rung"))
     return files
 
 

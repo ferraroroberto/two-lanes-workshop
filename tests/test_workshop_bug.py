@@ -71,7 +71,7 @@ def test_a_form_label_is_not_read_as_a_status() -> None:
 
 def test_a_lane_without_the_endpoints_is_not_confirmed() -> None:
     """The untouched starter answers 404 to every action, so agreement cannot be claimed."""
-    with LaneApp(CLONE_ROOT / "starter", Path(sys.executable)) as app:
+    with LaneApp(CLONE_ROOT / "data" / "starter", Path(sys.executable)) as app:
         seen = replay(app)
     assert (seen.page, seen.api_word) == ("available", "available")
     assert seen.verdict == NOT_CONFIRMED
