@@ -179,6 +179,7 @@ def _function(name: str, lines: int) -> str:
     return f"def {name}() -> int:\n" + "    x = 0\n" * (lines - 2) + "    return x\n"
 
 
+@pytest.mark.windows_only
 def test_the_ratchet_holds_new_and_recorded_sizes(tmp_path: Path) -> None:
     lane = _lane_b(tmp_path, 5)
     ratchet = (sys.executable, "ratchet.py")
